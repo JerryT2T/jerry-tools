@@ -1,5 +1,6 @@
 {
   "name": "jerry-tools",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
   "description": "Public hub for JerryT2T's tools, games and apps. Static, crawled, zero dependencies.",
@@ -8,5 +9,7 @@
     "build": "node scripts/build.mjs",
     "preview": "node scripts/crawl.mjs --all && node scripts/build.mjs --all"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
