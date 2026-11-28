@@ -77,7 +77,7 @@ function summarize(body) {
       .replace(/\(#\d+\)|#\d+/g, '')
       .replace(/^(feat|fix|chore|docs|perf|refactor)(\([^)]*\))?:\s*/i, '')
       .replace(/[*_`]/g, '').trim();
-    if (line.length < 4) continue;
+    if (line.length < 4 || /^download|\.(exe|zip|msi|tar\.gz|appimage)\b/i.test(line)) continue;
     line = line[0].toUpperCase() + line.slice(1);
     return line.length > 140 ? line.slice(0, 137).trimEnd() + '…' : line;
   }
@@ -195,7 +195,7 @@ async function crawlItem(item) {
   }
 
   if (item.release) {
-    const rel = await gh(`repos/${item.release.repo}/releases?per_page=30`);
+    const rel = await gh(`repos/${item.release.repo}/releases?per_page=100`);
     const tagRe = item.release.tag ? new RegExp(item.release.tag) : null;
     const list = (rel || []).filter((x) => !x.draft && (item.release.prerelease || !x.prerelease) && (!tagRe || tagRe.test(x.tag_name)));
     if (list[0]) {
@@ -205,6 +205,7 @@ async function crawlItem(item) {
       out.released = latest.published_at;
       out.prerelease = latest.prerelease;
       out.releaseUrl = latest.html_url;
+      out.releaseCount = list.length; // capped at 100 by the API page size
       if (asset) {
         out.download = { url: asset.browser_download_url, name: asset.name, size: asset.size, label: item.release.label || '' };
         const h = await check(asset.browser_download_url.replace('/download/', '/download/'));

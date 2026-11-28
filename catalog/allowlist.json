@@ -2,14 +2,9 @@
   "$comment": "The ONLY owned data of this site. An item appears on the public hub only with \"approved\": true. Everything else (descriptions, icons, versions, releases, status) is crawled by scripts/crawl.mjs. 'about' is used only where nothing can be crawled (private source).",
   "categories": [
     {
-      "id": "featured",
-      "de": "Highlights",
-      "en": "Highlights"
-    },
-    {
-      "id": "pc",
-      "de": "Windows & PC",
-      "en": "Windows & PC"
+      "id": "friends",
+      "de": "Apps für Freunde",
+      "en": "Apps for friends"
     },
     {
       "id": "games",
@@ -17,14 +12,14 @@
       "en": "Games"
     },
     {
-      "id": "friends",
-      "de": "Apps für Freunde",
-      "en": "Apps for friends"
-    },
-    {
       "id": "smarthome",
       "de": "Smart Home",
       "en": "Smart Home"
+    },
+    {
+      "id": "pc",
+      "de": "Windows & PC",
+      "en": "Windows & PC"
     },
     {
       "id": "ai",

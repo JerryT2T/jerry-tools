@@ -18,7 +18,7 @@ a{color:inherit}
 .wrap{width:min(1180px,100% - 32px);margin-inline:auto}
 .aurora{position:fixed;inset:-20vh -10vw auto;height:80vh;pointer-events:none;z-index:0;filter:blur(70px);opacity:.55;
   background:radial-gradient(40% 50% at 20% 30%,rgba(139,92,246,.45),transparent 70%),radial-gradient(35% 45% at 80% 20%,rgba(34,211,238,.32),transparent 70%),radial-gradient(30% 40% at 55% 60%,rgba(99,102,241,.3),transparent 70%)}
-@media (prefers-color-scheme:light){.aurora{opacity:.35}}
+@media (prefers-color-scheme:light){.aurora{opacity:.35}:root{--grad:linear-gradient(100deg,#6d28d9 0%,#4f46e5 45%,#0e7490 100%)}.foot{color:var(--tx2)}}
 main,header,footer{position:relative;z-index:1}
 
 /* top bar */
@@ -74,7 +74,7 @@ h1{font-size:clamp(34px,5.6vw,62px);line-height:1.04;letter-spacing:-.035em;marg
 .news li+li{border-top:1px solid var(--line)}
 .news a{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;padding:11px 4px;text-decoration:none;border-radius:10px}
 .news a:hover{background:var(--card-h)}
-.nico .ico,.nico .mono{width:32px;height:32px;border-radius:9px}.nico .ico{padding:4px}
+.nico .ico,.nico .mono{width:32px;height:32px;border-radius:9px}
 .ntext{min-width:0}
 .ntext strong{font-weight:600;font-size:14.5px}
 .ntext em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);margin-left:8px}
@@ -108,7 +108,7 @@ h1{font-size:clamp(34px,5.6vw,62px);line-height:1.04;letter-spacing:-.035em;marg
 .card:target{border-color:var(--acc);box-shadow:0 0 0 3px rgba(139,92,246,.25)}
 .card header{display:flex;gap:14px;align-items:center}
 .ico,.mono{width:56px;height:56px;border-radius:14px;flex:none}
-.ico{object-fit:contain;background:#f4f5fa;padding:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.ico{object-fit:cover}
 .fhead .ico,.fhead .mono{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .hd{min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .card h3{margin:0;font-size:17px;letter-spacing:-.01em}
@@ -138,3 +138,23 @@ h1{font-size:clamp(34px,5.6vw,62px);line-height:1.04;letter-spacing:-.035em;marg
 .foot a{color:var(--tx2)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media (max-width:560px){.hero{padding-top:44px}.stats{gap:24px}nav a:not(.cvlink){display:none}.feat{min-height:440px}.fbody{padding:20px}.news a{grid-template-columns:32px 1fr}.news time{display:none}}
+.pulse.warn{background:var(--warn);animation:none}
+.fine{margin:-4px 0 0;font-size:12px;color:var(--tx3);line-height:1.45}
+.feat .fine{color:rgba(255,255,255,.55);margin-top:10px}
+.more{margin-top:40px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.more summary{display:flex;align-items:center;gap:10px;padding:16px 20px;cursor:pointer;list-style:none;font-weight:600;color:var(--tx2)}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+.more[open] summary::before{transform:rotate(45deg)}
+.more summary i{font-style:normal;font-size:12px;color:var(--tx3);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.more summary:hover{color:var(--tx)}
+.more summary:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px;border-radius:var(--r)}
+.more>.fine{padding:0 20px 6px;margin:0}
+.plist{list-style:none;margin:0;padding:4px 12px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:2px 16px}
+.plist li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:9px 8px;border-radius:10px}
+.plist li:target{background:var(--card-h)}
+.plist .ico,.plist .mono{width:36px;height:36px;border-radius:10px}
+.plist strong{display:block;font-size:14px}
+.plist span{display:block;font-size:13px;color:var(--tx2);line-height:1.4}
+.plist em{font-style:normal;font-size:11.5px;color:var(--tx3);white-space:nowrap}
+@media (max-width:560px){.plist em{display:none}.plist li{grid-template-columns:36px 1fr}}

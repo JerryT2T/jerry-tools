@@ -29,6 +29,9 @@ const items = allow.items.filter((i) => ALL || i.approved === true).map((i) => {
   const c = crawled[i.id] || {};
   const st = status[i.id] || { state: 'none' };
   const it = { ...c, ...i, description: i.about || c.description || '', status: st };
+  // Legal boilerplate from the crawled text moves into a small footnote.
+  const nm = it.description.match(/\s*(Not affiliated with[^.]*\.?)/i);
+  if (nm) { it.note = nm[1].trim(); it.description = it.description.replace(nm[0], '').trim(); }
   it.month = monthOf(it);
   it.isPrivate = !i.website && !c.repoUrl && !c.download;
   it.updated = [c.released, c.pushed].filter(Boolean).sort().pop() || '';
@@ -39,7 +42,12 @@ const items = allow.items.filter((i) => ALL || i.approved === true).map((i) => {
   return it;
 });
 const cats = allow.categories.filter((c) => c.id !== 'featured');
-const byCat = (id) => items.filter((i) => i.category === id);
+const isPublic = (i) => !i.isPrivate;
+// Category grids show usable items; featured ones live in the highlight row, private ones in a compact list.
+const byCat = (id) => items.filter((i) => i.category === id && isPublic(i) && !i.featured);
+const privateItems = items.filter((i) => i.isPrivate);
+const DAY = 864e5;
+const recentReleases = items.reduce((n, i) => n + (i.releases || []).filter((r) => Date.now() - new Date(r.date) < 90 * DAY).length, 0);
 
 // ---------- news ----------
 const news = [];
@@ -64,7 +72,7 @@ const icon = (it, size = 56) => it.icon ? `<img class="ico" src="${esc(it.icon)}
 // ---------- status ----------
 function statusBadge(it) {
   const s = it.status.state;
-  if (s === 'none') return '';
+  if (s === 'none' || s === 'up') return ''; // only problems are worth a badge
   const label = { up: 'Online', partial: 'Teilweise gestört', down: 'Offline' }[s];
   return `<span class="st st-${s}" title="${esc(label)} seit ${esc(fmtDate(it.status.since))}"><i></i>${label}</span>`;
 }
@@ -85,7 +93,11 @@ function actions(it) {
   if (it.hacsUrl) a.push(btn(it.hacsUrl, 'In HACS hinzufügen', a.length ? 'sec' : 'pri', 'ha'));
   if (it.repoUrl) a.push(btn(it.repoUrl, 'GitHub', a.length ? 'ghost' : 'pri', 'gh'));
   if (!a.length) a.push(`<span class="priv">${ICONS.lock}Privates Projekt · nur Vorstellung</span>`);
-  return `<div class="acts">${a.join('')}</div>`;
+  const notes = [];
+  if (it.download) notes.push(`${esc(it.download.name.split('.').pop().toUpperCase())} · ${fmtSize(it.download.size)} · direkt aus dem GitHub-Release · unsigniert, Windows fragt evtl. einmal nach`);
+  if (it.risk) notes.push('Auf eigene Gefahr · keine Finanz- oder Anlageberatung');
+  if (it.note) notes.push(esc(it.note));
+  return `<div class="acts">${a.join('')}</div>${notes.map((n) => `<p class="fine">${n}</p>`).join('')}`;
 }
 function metaLine(it) {
   const m = [];
@@ -139,7 +151,8 @@ const FAVICON = 'data:image/svg+xml,' + encodeURIComponent(LOGO.replace('width="
 const counts = {
   items: items.length,
   releases: items.reduce((n, i) => n + (i.releases?.length || 0), 0),
-  live: items.filter((i) => i.website || i.download || i.repoUrl).length,
+  live: items.filter(isPublic).length,
+  recent: recentReleases,
   online: items.filter((i) => i.status.state === 'up').length,
   checked: items.filter((i) => i.status.state !== 'none').length,
 };
@@ -160,10 +173,10 @@ const hub = `<!doctype html><html lang="de"><head><meta charset="utf-8">
 </div></header>
 <main>
 <section class="hero wrap">
-  <p class="eyebrow"><span class="pulse"></span>${counts.online} von ${counts.checked} Diensten online · zuletzt neu <time datetime="${esc(lastChange)}" data-rel>${esc(fmtDate(lastChange))}</time></p>
+  <p class="eyebrow"><span class="pulse${counts.online < counts.checked ? ' warn' : ''}"></span>${counts.online < counts.checked ? `${counts.checked - counts.online} Dienst(e) gestört` : 'Alles online'} · zuletzt aktualisiert <time datetime="${esc(lastChange)}" data-rel>${esc(fmtDate(lastChange))}</time></p>
   <h1>Selbstgebaute Tools, Games &amp; Apps.<br><span class="grad">Mit KI entwickelt, frei zum Ausprobieren.</span></h1>
-  <p class="lead">Windows-Helfer, Game-Companions, Web-Apps für Freundesgruppen und Smart-Home-Integrationen. Alles hier aktualisiert sich selbst aus GitHub-Releases und Live-Checks.</p>
-  <div class="stats"><div><b>${counts.items}</b><span>Projekte</span></div><div><b>${counts.live}</b><span>zum Nutzen</span></div><div><b>${counts.releases}</b><span>aktuelle Releases</span></div></div>
+  <p class="lead">Web-Apps für Freundesgruppen, Game-Companions, Smart-Home-Integrationen und Windows-Helfer. Alles hier aktualisiert sich selbst aus GitHub-Releases und Live-Checks. Keine Cookies, kein Tracking.</p>
+  <div class="stats"><div><b>${counts.live}</b><span>zum Nutzen</span></div><div><b>${counts.recent}</b><span>Releases in 90 Tagen</span></div><div><b>${counts.items}</b><span>Projekte insgesamt</span></div></div>
 </section>
 ${feats.length ? `<section class="wrap feats" aria-label="Highlights">${feats.map(featured).join('')}</section>` : ''}
 <section class="wrap split" id="neu">
@@ -173,17 +186,21 @@ ${feats.length ? `<section class="wrap feats" aria-label="Highlights">${feats.ma
       <li><b>${ICONS.open}Öffnen</b><span>Web-Apps laufen direkt im Browser, auch auf dem Handy.</span></li>
       <li><b>${ICONS.dl}Download</b><span>Windows-Tools kommen als .exe oder .zip direkt aus GitHub-Releases. Windows SmartScreen fragt evtl. einmal nach.</span></li>
       <li><b>${ICONS.ha}HACS</b><span>Smart-Home-Integrationen installierst du mit einem Klick über HACS in Home Assistant.</span></li>
-      <li><b>${ICONS.lock}Privat</b><span>Manche Projekte stelle ich nur vor. Interesse? Frag mich direkt.</span></li>
+      <li><b>${ICONS.lock}Privat</b><span>Manche Projekte stelle ich unten nur kurz vor. Interesse? Frag mich direkt.</span></li>
     </ul></div>
 </section>
 <section class="wrap" id="alle">
   <div class="filters" role="toolbar" aria-label="Filter">
-    <button class="on" data-f="all">Alle <i>${items.length}</i></button>
+    <button class="on" data-f="all">Alle <i>${items.filter((i) => isPublic(i) && !i.featured).length}</i></button>
     ${cats.filter((c) => byCat(c.id).length).map((c) => `<button data-f="${c.id}">${esc(c.de)} <i>${byCat(c.id).length}</i></button>`).join('')}
     <label class="search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" placeholder="Suchen…" aria-label="Projekte durchsuchen"></label>
   </div>
   ${cats.filter((c) => byCat(c.id).length).map((c) => `<div class="cat" data-cat="${c.id}"><h2>${esc(c.de)}</h2><div class="grid">${byCat(c.id).map(card).join('')}</div></div>`).join('')}
   <p class="empty" hidden id="nores">Nichts gefunden.</p>
+  ${privateItems.length ? `<details class="more"><summary><span>Weitere Projekte · nur Vorstellung</span><i>${privateItems.length}</i></summary>
+    <p class="fine">Private Projekte ohne Download. Interesse? Frag mich direkt.</p>
+    <ul class="plist">${privateItems.map((it) => `<li id="${esc(it.id)}">${icon(it, 36)}<div><strong>${esc(it.name)}</strong><span>${esc(it.description)}</span></div><em>${esc(cats.find((c) => c.id === it.category)?.de || '')}</em></li>`).join('')}</ul>
+  </details>` : ''}
 </section>
 </main>
 <footer class="wrap foot">
@@ -194,32 +211,54 @@ ${feats.length ? `<section class="wrap feats" aria-label="Highlights">${feats.ma
 </body></html>`;
 
 // ---------- CV (English, one A4 page) ----------
-const cvRows = [...items].sort((a, b) => (a.month || '9999').localeCompare(b.month || '9999'));
+const looksGerman = (t) => /[äöüß]|\b(und|mit|für|der|die|das)\b/i.test(t);
+const enText = (it) => (looksGerman(it.description) ? (it.title && it.title !== it.name && !looksGerman(it.title) ? it.title : '') : it.description);
+const clip = (t, n) => (t.length > n ? t.slice(0, t.lastIndexOf(' ', n - 1)) + '…' : t);
 const cvCat = (id) => cats.find((c) => c.id === id)?.en || '';
-const cvState = (it) => it.download ? `Release ${esc(it.version || '')}` : it.website ? 'Live web app' : it.hacsUrl ? 'HACS integration' : it.repoUrl ? 'Open source' : 'Private';
-const cvLink = (it) => { const u = it.website || it.repoUrl || it.releaseUrl; if (!u) return ''; const label = it.website ? new URL(u).hostname : u.includes('github.com') ? 'github.com/' + u.split('/').slice(3, 5).join('/').replace(/^[^/]+\//, '…/') : u; return `<a href="${esc(u)}">${esc(label)} ↗</a>`; };
-const months = [...new Set(cvRows.map((i) => i.month).filter(Boolean))].sort();
-const span = months.length ? `${fmtDate(months[0] + '-01', 'en-GB', { month: 'short', year: 'numeric' })} – ${fmtDate(new Date().toISOString(), 'en-GB', { month: 'short', year: 'numeric' })}` : '';
-const catCount = new Set(items.map((i) => i.category)).size;
+const relCount = (it) => (it.releaseCount ? `${it.releaseCount}${it.releaseCount >= 100 ? '+' : ''} release${it.releaseCount === 1 ? '' : 's'}` : '');
+const cvState = (it) => it.website ? 'Live web app' : it.download ? `Download ${esc(it.version || '')}` : it.hacsUrl ? 'HACS integration' : it.repoUrl ? 'Open source' : 'Private';
+const cvLink = (it) => {
+  const u = it.website || it.repoUrl || it.releaseUrl;
+  if (!u) return '';
+  const label = it.website ? new URL(u).hostname.replace(/\.vercel\.app$/, '.vercel.app') : u.split('/')[4] || u;
+  return `<a href="${esc(u)}">${esc(label)} ↗</a>`;
+};
+const mLabel = (m) => (m ? fmtDate(m + '-01', 'en-GB', { month: 'short', year: 'numeric' }) : '');
+const months = [...new Set(items.map((i) => i.month).filter(Boolean))].sort();
+const first = months[0];
+const monthSpan = first ? Math.max(1, Math.round((Date.now() - new Date(first + '-01')) / (30.44 * DAY))) : 0;
+const shipped = items.reduce((n, i) => n + (i.releaseCount || 0), 0);
+const shippedCapped = items.some((i) => i.releaseCount >= 100);
+const langs = [...new Set(items.map((i) => i.language).filter(Boolean))];
+const score = (i) => (enText(i) ? 0 : -500) + (i.featured ? 1000 : 0) + (i.releaseCount || 0) + (i.website ? 20 : 0) + (i.hacsUrl ? 5 : 0);
+const highlights = items.filter(isPublic).sort((a, b) => score(b) - score(a)).slice(0, 4);
+const rest = items.filter((i) => !highlights.includes(i)).sort((a, b) => (a.month || '9999').localeCompare(b.month || '9999'));
 const cv = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${HANDLE} · AI-built software portfolio</title>
-<meta name="description" content="Portfolio of software designed and shipped with AI pair-programming.">
+<meta name="description" content="Software designed, built and shipped with AI pair-programming since ${esc(mLabel(first))}.">
 <link rel="icon" href="${FAVICON}"><style>${CV_CSS}</style></head><body>
 <div class="bar"><a href="/">← Hub</a><button onclick="print()">Print / PDF</button></div>
 <article class="sheet">
   <header class="cvh">
-    <div class="who">${LOGO.replace('width="30" height="30"', 'width="40" height="40"')}<div><h1>${HANDLE}</h1><p>Software built with AI · ${esc(span)}</p></div></div>
-    <ul class="kpi"><li><b>${counts.items}</b>projects</li><li><b>${counts.releases}</b>recent releases</li><li><b>${catCount}</b>domains</li></ul>
+    <div class="who">${LOGO.replace('width="30" height="30"', 'width="42" height="42"')}<div><h1>${HANDLE}</h1><p>AI-built software portfolio · ${esc(mLabel(first))} – ${esc(fmtDate(new Date().toISOString(), 'en-GB', { month: 'short', year: 'numeric' }))}</p></div></div>
+    <ul class="kpi"><li><b>${counts.live}</b>public products</li><li><b>${shipped}${shippedCapped ? '+' : ''}</b>releases shipped</li><li><b>${monthSpan}</b>months</li></ul>
   </header>
-  <p class="sum">Product ideas taken end to end with AI pair-programming (Claude Code): concept, architecture, implementation, tests, releases and auto-update pipelines. Desktop tools for Windows, game companions and mods, web apps for friend groups, and Home Assistant integrations.</p>
-  <table class="tl"><thead><tr><th>Since</th><th>Project</th><th>What it does</th><th>State</th></tr></thead><tbody>
-  ${cvRows.map((it) => `<tr><td class="m">${esc(it.month ? fmtDate(it.month + '-01', 'en-GB', { month: 'short', year: 'numeric' }) : '')}</td>
+  <p class="sum"><strong>How I work:</strong> I own the product end to end: idea, specification, architecture decisions, review of every change, testing and release. Claude Code is my AI pair-programmer and writes most of the code. Every project ships with CI, versioned releases and, where it fits, auto-update pipelines.${langs.length ? ` <span class="langs">Languages in public repos: ${esc(langs.join(', '))}.</span>` : ''}</p>
+  <h2>Highlights</h2>
+  <div class="hl">${highlights.map((it) => `<section>
+    <div class="hlh">${icon(it, 30)}<div><strong>${esc(it.name)}</strong><span>${esc(cvCat(it.category))} · since ${esc(mLabel(it.month))}</span></div></div>
+    <p>${esc(clip(enText(it), 125))}</p>
+    <div class="hlm"><span>${[cvState(it), relCount(it)].filter(Boolean).join(' · ')}</span>${cvLink(it)}</div>
+  </section>`).join('')}</div>
+  <h2>All projects</h2>
+  <table class="tl"><thead><tr><th>Started</th><th>Project</th><th>What it does</th><th>State</th></tr></thead><tbody>
+  ${rest.map((it) => `<tr><td class="m">${esc(mLabel(it.month))}</td>
     <td class="p"><strong>${esc(it.name)}</strong><span>${esc(cvCat(it.category))}${it.language ? ' · ' + esc(it.language) : ''}</span></td>
-    <td class="d">${esc(it.description)}</td>
+    <td class="d">${esc(clip(enText(it), 120))}</td>
     <td class="s"><span>${cvState(it)}</span>${cvLink(it)}</td></tr>`).join('')}
   </tbody></table>
-  <footer class="cvf"><span>Live version: ${esc(SITE.replace(/^https?:\/\//, ''))}/cv</span><span>Generated from public sources · ${esc(fmtDate(new Date().toISOString(), 'en-GB'))}</span></footer>
+  <footer class="cvf"><span>Private = source not public; details on request via github.com/${HANDLE}</span><span>Auto-generated from public sources · ${esc(fmtDate(new Date().toISOString(), 'en-GB'))} · ${esc(SITE.replace(/^https?:\/\//, ''))}/cv</span></footer>
 </article></body></html>`;
 
 // ---------- Atom feed ----------
