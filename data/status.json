@@ -1,1 +1,112 @@
-{}
+{
+  "verse-companion": {
+    "state": "up",
+    "since": "2026-11-28T23:49:11.900Z",
+    "checks": {
+      "website": true,
+      "download": true
+    }
+  },
+  "hatchit": {
+    "state": "up",
+    "since": "2026-11-28T23:49:11.902Z",
+    "checks": {
+      "website": true
+    }
+  },
+  "stretchtimer": {
+    "state": "up",
+    "since": "2026-11-28T23:49:11.902Z",
+    "checks": {
+      "website": true
+    }
+  },
+  "astro-profile-switcher": {
+    "state": "up",
+    "since": "2026-11-28T23:49:11.902Z",
+    "checks": {
+      "repo": true,
+      "download": true
+    }
+  },
+  "disk-performance-analyzer": {
+    "state": "up",
+    "since": "2026-11-28T23:49:11.902Z",
+    "checks": {
+      "repo": true,
+      "download": true
+    }
+  },
+  "auto-unpack-downloads": {
+    "state": "none",
+    "since": "2026-11-28T23:49:11.902Z",
+    "checks": {}
+  },
+  "onedrive-linker": {
+    "state": "none",
+    "since": "2026-11-28T23:49:11.902Z",
+    "checks": {}
+  },
+  "anno-multiplayer-mod": {
+    "state": "none",
+    "since": "2026-11-28T23:49:11.902Z",
+    "checks": {}
+  },
+  "paladins-macros": {
+    "state": "none",
+    "since": "2026-11-28T23:49:11.902Z",
+    "checks": {}
+  },
+  "hll-overlay": {
+    "state": "none",
+    "since": "2026-11-28T23:49:11.902Z",
+    "checks": {}
+  },
+  "squadline": {
+    "state": "none",
+    "since": "2026-11-28T23:49:11.902Z",
+    "checks": {}
+  },
+  "ha-lightcompanion": {
+    "state": "up",
+    "since": "2026-11-28T23:49:11.902Z",
+    "checks": {
+      "repo": true
+    }
+  },
+  "ha-youtube-music": {
+    "state": "up",
+    "since": "2026-11-28T23:49:11.902Z",
+    "checks": {
+      "repo": true
+    }
+  },
+  "ha-customapps": {
+    "state": "up",
+    "since": "2026-11-28T23:49:11.902Z",
+    "checks": {
+      "repo": true
+    }
+  },
+  "ha-finance": {
+    "state": "up",
+    "since": "2026-11-28T23:49:11.902Z",
+    "checks": {
+      "repo": true
+    }
+  },
+  "ha-bcontroller": {
+    "state": "up",
+    "since": "2026-11-28T23:49:11.902Z",
+    "checks": {
+      "repo": true
+    }
+  },
+  "dotclaude": {
+    "state": "up",
+    "since": "2026-11-28T23:49:11.902Z",
+    "checks": {
+      "repo": true
+    }
+  }
+}

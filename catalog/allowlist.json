@@ -27,5 +27,163 @@
       "en": "AI & Dev"
     }
   ],
-  "items": []
+  "items": [
+    {
+      "id": "verse-companion",
+      "approved": true,
+      "featured": true,
+      "category": "games",
+      "name": "Verse Companion",
+      "website": "https://versecompanion-alpha.vercel.app",
+      "release": {
+        "repo": "StarOrga/Verse-Companion-Binaries",
+        "tag": "^v\\d",
+        "asset": "Setup.*\\.exe$",
+        "prerelease": true,
+        "label": "Desktop-App"
+      },
+      "since": "2026-03"
+    },
+    {
+      "id": "hatchit",
+      "approved": true,
+      "featured": true,
+      "category": "friends",
+      "name": "HatchIt",
+      "website": "https://hatchit.vercel.app",
+      "since": "2026-04",
+      "stage": "stable"
+    },
+    {
+      "id": "stretchtimer",
+      "approved": true,
+      "category": "friends",
+      "name": "StretchTimer",
+      "website": "https://stretchtimer-one.vercel.app",
+      "since": "2026-09",
+      "stage": "beta"
+    },
+    {
+      "id": "astro-profile-switcher",
+      "approved": true,
+      "category": "pc",
+      "name": "Astro Profile Switcher",
+      "repo": "JerryT2T/astro-profile-switcher-releases",
+      "release": {
+        "repo": "JerryT2T/astro-profile-switcher-releases",
+        "asset": "\\.exe$"
+      },
+      "since": "2026-10",
+      "about": "Tiny Windows tray app that switches the onboard EQ preset of Astro A50 headsets automatically, depending on what you are doing."
+    },
+    {
+      "id": "disk-performance-analyzer",
+      "approved": true,
+      "category": "pc",
+      "name": "Disk Performance Analyzer",
+      "repo": "JerryT2T/diskPerformanceAnalyzer",
+      "release": {
+        "repo": "JerryT2T/diskPerformanceAnalyzer",
+        "asset": "win-x64\\.zip$"
+      }
+    },
+    {
+      "id": "auto-unpack-downloads",
+      "approved": true,
+      "category": "pc",
+      "name": "AutoUnpackDownloads",
+      "since": "2026-03",
+      "about": "Windows tray app that watches the Downloads folder and unpacks finished archives automatically.",
+      "stage": "beta"
+    },
+    {
+      "id": "onedrive-linker",
+      "approved": true,
+      "category": "pc",
+      "name": "OneDriveLinker",
+      "since": "2026-03",
+      "about": "Windows helper that links any local folder into OneDrive via a symbolic link, so it syncs without moving it.",
+      "stage": "stable"
+    },
+    {
+      "id": "anno-multiplayer-mod",
+      "approved": true,
+      "category": "games",
+      "name": "Entwined (Anno 1800 Multiplayer Mod)",
+      "since": "2026-06",
+      "about": "Unofficial Anno 1800 mod for geopolitics, trade and contained conflict between players. Work in progress.",
+      "stage": "alpha"
+    },
+    {
+      "id": "paladins-macros",
+      "approved": true,
+      "category": "games",
+      "name": "Paladins Macros",
+      "since": "2026-11",
+      "about": "Windows tray app with champion-aware toggle macros for Paladins.",
+      "stage": "beta"
+    },
+    {
+      "id": "hll-overlay",
+      "approved": true,
+      "category": "games",
+      "name": "HLL Artillery Overlay",
+      "since": "2026-07",
+      "about": "Screen-reading artillery calculator overlay for Hell Let Loose.",
+      "stage": "beta"
+    },
+    {
+      "id": "squadline",
+      "approved": true,
+      "category": "games",
+      "name": "Squadline",
+      "since": "2026-10",
+      "about": "Squad-focused custom game mode for Battlefield 6 Portal.",
+      "stage": "alpha"
+    },
+    {
+      "id": "ha-lightcompanion",
+      "approved": true,
+      "category": "smarthome",
+      "name": "Light Companion",
+      "repo": "JerryT2T/homeassistant-lightcompanion"
+    },
+    {
+      "id": "ha-youtube-music",
+      "approved": true,
+      "category": "smarthome",
+      "name": "YouTube Music Connector",
+      "repo": "JerryT2T/homeassistant-youtube-music-connector"
+    },
+    {
+      "id": "ha-customapps",
+      "approved": true,
+      "category": "smarthome",
+      "name": "Custom Apps Framework",
+      "repo": "JerryT2T/homeassistant-customapps"
+    },
+    {
+      "id": "ha-finance",
+      "approved": true,
+      "category": "smarthome",
+      "name": "Finance",
+      "repo": "JerryT2T/homeassistant-finance",
+      "risk": true
+    },
+    {
+      "id": "ha-bcontroller",
+      "approved": true,
+      "category": "smarthome",
+      "name": "B-Controller",
+      "repo": "JerryT2T/homeassistant-bcontroller",
+      "risk": true
+    },
+    {
+      "id": "dotclaude",
+      "approved": true,
+      "category": "ai",
+      "name": "dotclaude",
+      "repo": "JerryT2T/dotclaude"
+    }
+  ]
 }
