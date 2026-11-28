@@ -1,0 +1,14 @@
+# jerry-tools
+
+Static public hub, see README.md.
+
+## Hard rules
+- Public site: no personal information (no real name, address, email, finance details), handle `JerryT2T` only.
+- Only items with `"approved": true` in `catalog/allowlist.json` may appear; unapproved candidates live only in the git-ignored `catalog/candidates.local.json` (never commit candidate names). Jerry approves each item once, explicitly. Never flip `approved` without his message.
+- Never link or mirror anything from private repos. Private items are showcase-only.
+- Owned data stays minimal: links and categories in the allowlist; everything else is crawled.
+- Keep Vercel usage minimal: static output only, no functions, no extra deploys (crawler commits only on change).
+- `npm run preview` writes to `.preview/` (ignored) and builds unapproved items: never deploy that build.
+
+## Language
+UI of the hub: German. CV view (`/cv`): English, must fit exactly one A4 page (check with a print-to-PDF page count).

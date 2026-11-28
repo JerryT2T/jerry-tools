@@ -1,0 +1,49 @@
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html{background:#e9ebf2}
+body{margin:0;font:9.4pt/1.42 "Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:#151829;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:#4f46e5;text-decoration:none}
+.bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;width:210mm;max-width:100%;margin:0 auto;padding:14px 4px;font-size:13px}
+.bar a{color:#4b5170}
+.bar button{font:inherit;font-weight:600;color:#fff;background:linear-gradient(100deg,#7c3aed,#4f46e5);border:0;border-radius:9px;padding:8px 16px;cursor:pointer}
+.sheet{width:210mm;min-height:297mm;max-width:100%;margin:0 auto 40px;background:#fff;padding:15mm 15mm 12mm;box-shadow:0 20px 60px -20px rgba(30,35,80,.35);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.sheet::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(100deg,#8b5cf6,#6366f1,#22d3ee)}
+.cvh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:9pt;border-bottom:1px solid #e4e6ef}
+.who{display:flex;gap:12px;align-items:center}
+.who h1{margin:0;font-size:22pt;letter-spacing:-.03em;line-height:1}
+.who p{margin:3pt 0 0;color:#5a6080;font-size:10pt}
+.kpi{list-style:none;margin:0;padding:0;display:flex;gap:16pt}
+.kpi li{color:#6b7190;font-size:8pt;text-transform:uppercase;letter-spacing:.08em;text-align:right}
+.kpi b{display:block;font-size:17pt;color:#151829;letter-spacing:-.03em;text-transform:none;line-height:1.05;background:linear-gradient(100deg,#7c3aed,#0891b2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sum{margin:9pt 0 6pt;color:#343a58;font-size:9.2pt}
+.sum strong{color:#151829}
+.sum .langs{color:#6b7190}
+h2{font-size:7.6pt;text-transform:uppercase;letter-spacing:.12em;color:#7c3aed;margin:8pt 0 5pt;font-weight:700}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:6pt}
+.hl section{border:1px solid #e7e8f2;border-radius:8pt;padding:7pt 8pt;background:linear-gradient(180deg,#fbfbff,#fff);break-inside:avoid}
+.hlh{display:flex;gap:7pt;align-items:center}
+.hlh .ico,.hlh .mono{width:22pt;height:22pt;border-radius:6pt;object-fit:cover;flex:none}
+.hlh strong{display:block;font-size:10pt;line-height:1.2}
+.hlh span{font-size:7.6pt;color:#7a80a0}
+.hl p{margin:4pt 0;font-size:8.4pt;color:#343a58;line-height:1.38}
+.hlm{display:flex;justify-content:space-between;gap:6pt;font-size:7.8pt}
+.hlm span{font-weight:600;color:#151829}
+.hlm a{white-space:nowrap}
+
+.tl{width:100%;border-collapse:collapse;table-layout:fixed}
+.tl th{text-align:left;font-size:7.4pt;text-transform:uppercase;letter-spacing:.1em;color:#8a90aa;font-weight:700;padding:0 6pt 4pt 0;border-bottom:1px solid #e4e6ef}
+.tl th:nth-child(1){width:15mm}.tl th:nth-child(2){width:44mm}.tl th:nth-child(4){width:38mm}
+.tl td{vertical-align:top;padding:5pt 6pt 5pt 0;border-bottom:1px solid #f0f1f6}
+.tl tr{break-inside:avoid}
+.tl .m{color:#6b7190;font-variant-numeric:tabular-nums;font-size:8.4pt;white-space:nowrap}
+.tl .p strong{display:block;font-size:9.6pt;line-height:1.25}
+.tl .p span{color:#7a80a0;font-size:7.8pt}
+.tl .d{color:#343a58;font-size:8.6pt}
+.tl .s span{display:block;font-weight:600;font-size:8.4pt}
+.tl .s a{font-size:7.6pt;overflow-wrap:anywhere;color:#4f46e5}
+.cvf{margin-top:auto;padding-top:8pt;display:flex;justify-content:space-between;color:#8a90aa;font-size:7.6pt;border-top:1px solid #e4e6ef}
+@media screen and (max-width:820px){.hl{grid-template-columns:1fr}.sheet{padding:20px 16px}.cvh{flex-direction:column;align-items:flex-start}.kpi li{text-align:left}.tl th:nth-child(4),.tl td.s{display:none}.tl th:nth-child(2){width:34%}.tl th:nth-child(1){width:16%}}
+@media print{html{background:#fff}.bar{display:none}.sheet{margin:0;box-shadow:none;width:210mm;height:297mm;min-height:0}}
+
+.sg{font-style:normal;font-size:6.8pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:0 3pt;border-radius:3pt;border:.6pt solid currentColor;margin-left:3pt;vertical-align:1pt}
+.sg-alpha{color:#b45309}.sg-beta{color:#0369a1}.sg-stable{color:#047857}

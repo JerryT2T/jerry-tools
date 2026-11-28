@@ -1,0 +1,609 @@
+{
+  "items": {
+    "verse-companion": {
+      "id": "verse-companion",
+      "title": "Verse Companion – unofficial fan tool for Star Citizen",
+      "description": "Verse Companion – unofficial fan tool for Star Citizen: Verse News, codex, hangar and loadout tools. Not affiliated with the Cloud Imperium group of companies.",
+      "icon": "/crawled/verse-companion-icon.png",
+      "image": "/crawled/verse-companion-og.png",
+      "version": "v0.111.1",
+      "released": "2026-11-27T22:03:19Z",
+      "prerelease": true,
+      "releaseUrl": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.111.1",
+      "releaseCount": 12,
+      "download": {
+        "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/download/v0.111.1/SCC-Standalone-Setup-v0.111.1.exe",
+        "name": "SCC-Standalone-Setup-v0.111.1.exe",
+        "size": 641469945,
+        "label": "Desktop-App"
+      },
+      "releases": [
+        {
+          "tag": "v0.111.1",
+          "date": "2026-11-27T22:03:19Z",
+          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.111.1",
+          "pre": true,
+          "summary": "A \"Check now\" from a developer build no longer shows up as a failed update in the installed app's update history."
+        },
+        {
+          "tag": "v0.107.0",
+          "date": "2026-11-08T20:53:39Z",
+          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.107.0",
+          "pre": false,
+          "summary": "The Companion's levels now tell how you two become a team: Radio silence, First contact, Getting to know you, In sync, Inseparable (Germa…"
+        },
+        {
+          "tag": "v0.101.0-alpha.1",
+          "date": "2026-11-07T17:06:16Z",
+          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.101.0-alpha.1",
+          "pre": true,
+          "summary": ""
+        },
+        {
+          "tag": "v0.100.0",
+          "date": "2026-11-06T20:58:26Z",
+          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.100.0",
+          "pre": false,
+          "summary": "New Companion view: your companion as a small robot with the core in its chest. Everything fits on one page, and only the current answer…"
+        },
+        {
+          "tag": "v0.99.0-alpha.1",
+          "date": "2026-11-05T16:47:06Z",
+          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.99.0-alpha.1",
+          "pre": true,
+          "summary": ""
+        },
+        {
+          "tag": "v0.96.0",
+          "date": "2026-11-01T17:36:59Z",
+          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.96.0",
+          "pre": false,
+          "summary": "Settings → Updates now defaults to Automatic: the app follows the highest ring your account unlocks (admin: Alpha, collaborator: Beta, ev…"
+        },
+        {
+          "tag": "v0.50.0",
+          "date": "2026-09-02T21:47:17Z",
+          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.50.0",
+          "pre": false,
+          "summary": "Neben dem App-Logo sitzt ein kleines Abzeichen, das zeigt, wenn ein Update laedt oder bereitsteht. Bewusst kein Popup und kein Fenster: S…"
+        },
+        {
+          "tag": "v0.49.2",
+          "date": "2026-08-29T22:30:18Z",
+          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.49.2",
+          "pre": false,
+          "summary": "Der Wechsel auf \"Input Actions\" ruckelte — beim ersten Mal deutlich, danach als Mikroruckler. Ursache war nicht JavaScript, sondern reine…"
+        }
+      ]
+    },
+    "hatchit": {
+      "id": "hatchit",
+      "title": "Hatch it!",
+      "description": "Hatch it! — Plan vacations, LAN parties, and hangouts with your crew.",
+      "icon": "/crawled/hatchit-icon.png"
+    },
+    "stretchtimer": {
+      "id": "stretchtimer",
+      "title": "StretchTimer",
+      "description": "Geführte Dehn- und Mobilisationsübungen mit Sprachansagen.",
+      "icon": "/crawled/stretchtimer-icon.png"
+    },
+    "astro-profile-switcher": {
+      "id": "astro-profile-switcher",
+      "repoUrl": "https://github.com/JerryT2T/astro-profile-switcher-releases",
+      "description": "Binary releases of Astro Profile Switcher (Windows tray app for the Astro A50 Gen 4). Source is private.",
+      "topics": [],
+      "stars": 0,
+      "created": "2026-10-28T15:35:20Z",
+      "pushed": "2026-11-24T22:21:11Z",
+      "hacs": false,
+      "version": "v0.4.0",
+      "released": "2026-11-24T22:21:12Z",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/tag/v0.4.0",
+      "releaseCount": 5,
+      "download": {
+        "url": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/download/v0.4.0/astro-profile-switcher.exe",
+        "name": "astro-profile-switcher.exe",
+        "size": 671232,
+        "label": ""
+      },
+      "releases": [
+        {
+          "tag": "v0.4.0",
+          "date": "2026-11-24T22:21:12Z",
+          "url": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/tag/v0.4.0",
+          "pre": false,
+          "summary": ""
+        },
+        {
+          "tag": "v0.3.0",
+          "date": "2026-10-28T18:56:44Z",
+          "url": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/tag/v0.3.0",
+          "pre": false,
+          "summary": ""
+        },
+        {
+          "tag": "v0.2.2",
+          "date": "2026-10-28T17:16:57Z",
+          "url": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/tag/v0.2.2",
+          "pre": false,
+          "summary": ""
+        },
+        {
+          "tag": "v0.2.1",
+          "date": "2026-10-28T15:44:34Z",
+          "url": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/tag/v0.2.1",
+          "pre": false,
+          "summary": ""
+        },
+        {
+          "tag": "v0.2.0",
+          "date": "2026-10-28T15:41:08Z",
+          "url": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/tag/v0.2.0",
+          "pre": false,
+          "summary": ""
+        }
+      ]
+    },
+    "disk-performance-analyzer": {
+      "id": "disk-performance-analyzer",
+      "repoUrl": "https://github.com/JerryT2T/diskPerformanceAnalyzer",
+      "description": "Task-Manager-style disk activity monitor for Windows: requests/s and throughput per disk, and the processes behind it",
+      "language": "C#",
+      "topics": [],
+      "license": "MIT",
+      "stars": 0,
+      "created": "2026-09-18T14:40:28Z",
+      "pushed": "2026-10-20T13:01:25Z",
+      "hacs": false,
+      "intro": "Task-Manager-style disk activity monitor for Windows and Linux: see how busy each physical disk is — requests per second and throughput — and which processes and files are causing it. Not a capacity tool; it never counts gigabytes.",
+      "version": "v0.3.0",
+      "released": "2026-09-18T16:23:31Z",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JerryT2T/diskPerformanceAnalyzer/releases/tag/v0.3.0",
+      "releaseCount": 3,
+      "download": {
+        "url": "https://github.com/JerryT2T/diskPerformanceAnalyzer/releases/download/v0.3.0/DiskPerformanceAnalyzer-0.3.0-win-x64.zip",
+        "name": "DiskPerformanceAnalyzer-0.3.0-win-x64.zip",
+        "size": 43106636,
+        "label": ""
+      },
+      "releases": [
+        {
+          "tag": "v0.3.0",
+          "date": "2026-09-18T16:23:31Z",
+          "url": "https://github.com/JerryT2T/diskPerformanceAnalyzer/releases/tag/v0.3.0",
+          "pre": false,
+          "summary": ""
+        },
+        {
+          "tag": "v0.2.0",
+          "date": "2026-09-18T15:32:46Z",
+          "url": "https://github.com/JerryT2T/diskPerformanceAnalyzer/releases/tag/v0.2.0",
+          "pre": false,
+          "summary": ""
+        },
+        {
+          "tag": "v0.1.0",
+          "date": "2026-09-18T14:42:55Z",
+          "url": "https://github.com/JerryT2T/diskPerformanceAnalyzer/releases/tag/v0.1.0",
+          "pre": false,
+          "summary": ""
+        }
+      ]
+    },
+    "auto-unpack-downloads": {
+      "id": "auto-unpack-downloads"
+    },
+    "onedrive-linker": {
+      "id": "onedrive-linker"
+    },
+    "anno-multiplayer-mod": {
+      "id": "anno-multiplayer-mod"
+    },
+    "paladins-macros": {
+      "id": "paladins-macros"
+    },
+    "hll-overlay": {
+      "id": "hll-overlay"
+    },
+    "squadline": {
+      "id": "squadline"
+    },
+    "ha-lightcompanion": {
+      "id": "ha-lightcompanion",
+      "repoUrl": "https://github.com/JerryT2T/homeassistant-lightcompanion",
+      "description": "Home Assistant integration: chat and voice light control with AI-planned effects that follow a theme or the music from Music Assistant.",
+      "language": "Python",
+      "topics": [
+        "hacs",
+        "home-assistant",
+        "homeassistant-integration",
+        "lighting",
+        "music-assistant"
+      ],
+      "license": "MIT",
+      "stars": 1,
+      "created": "2026-03-09T18:16:22Z",
+      "pushed": "2026-11-23T22:23:14Z",
+      "hacs": true,
+      "intro": "Home Assistant integration that turns chat or voice (\"disco like the music, but dark colors\") into a validated light plan and plays it with a local effect engine on the lights of one area (room). It can follow the music playing in that room through Music…",
+      "version": "v1.2.0",
+      "released": "2026-11-23T22:23:29Z",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v1.2.0",
+      "releaseCount": 7,
+      "releases": [
+        {
+          "tag": "v1.2.0",
+          "date": "2026-11-23T22:23:29Z",
+          "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v1.2.0",
+          "pre": false,
+          "summary": "1. HACS -> Integrations -> three-dot menu -> Custom repositories"
+        },
+        {
+          "tag": "v1.0.2",
+          "date": "2026-11-08T13:49:45Z",
+          "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v1.0.2",
+          "pre": false,
+          "summary": "1. HACS -> Integrations -> three-dot menu -> Custom repositories"
+        },
+        {
+          "tag": "v1.0.0",
+          "date": "2026-11-01T21:57:01Z",
+          "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v1.0.0",
+          "pre": false,
+          "summary": "1. HACS -> Integrations -> three-dot menu -> Custom repositories"
+        },
+        {
+          "tag": "v0.5.1",
+          "date": "2026-04-12T12:32:52Z",
+          "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v0.5.1",
+          "pre": false,
+          "summary": "Simplified hacs.json to fix HACS update detection — removed non-standard domains field and redundant settings that could prevent HACS fro…"
+        },
+        {
+          "tag": "v0.5.0",
+          "date": "2026-04-12T11:47:38Z",
+          "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v0.5.0",
+          "pre": false,
+          "summary": "Light Companion now works with any Home Assistant conversation agent — not just OpenAI. Supported providers:"
+        },
+        {
+          "tag": "v0.4.1",
+          "date": "2026-04-11T15:57:31Z",
+          "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v0.4.1",
+          "pre": false,
+          "summary": "Fix panel height overflow when embedded in Home Assistant shell"
+        },
+        {
+          "tag": "v0.4.0",
+          "date": "2026-04-10T16:36:40Z",
+          "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v0.4.0",
+          "pre": false,
+          "summary": "All reusable patterns (LLM JSON parsing, panel registration, config helpers, entity serialization) now come from the ha-customapps shared…"
+        }
+      ]
+    },
+    "ha-youtube-music": {
+      "id": "ha-youtube-music",
+      "repoUrl": "https://github.com/JerryT2T/homeassistant-youtube-music-connector",
+      "description": "Custom Home Assistant integration for browsing YouTube Music, playing results on compatible media players, and controlling playback from a sidebar app and Lovelace widget.",
+      "language": "Python",
+      "topics": [],
+      "license": "MIT",
+      "stars": 1,
+      "created": "2026-03-16T13:00:36Z",
+      "pushed": "2026-10-20T13:07:55Z",
+      "hacs": true,
+      "intro": "Custom Home Assistant integration for browsing YouTube Music, playing results on compatible media players, and controlling playback from a sidebar app and Lovelace widget.",
+      "icon": "/crawled/ha-youtube-music-icon.png",
+      "version": "v0.7.11",
+      "released": "2026-04-20T22:01:32Z",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JerryT2T/homeassistant-youtube-music-connector/releases/tag/v0.7.11",
+      "releaseCount": 23,
+      "releases": [
+        {
+          "tag": "v0.7.11",
+          "date": "2026-04-20T22:01:32Z",
+          "url": "https://github.com/JerryT2T/homeassistant-youtube-music-connector/releases/tag/v0.7.11",
+          "pre": false,
+          "summary": "Add-on build failure on Docker 29 / strict BuildKit: The companion add-on Dockerfile declared ARG BUILDFROM without a default, and the re…"
+        },
+        {
+          "tag": "v0.7.10",
+          "date": "2026-04-20T21:14:22Z",
+          "url": "https://github.com/JerryT2T/homeassistant-youtube-music-connector/releases/tag/v0.7.10",
+          "pre": false,
+          "summary": "Volume slider fill in now-playing card: The colored fill was invisible on Chromium (only a blue thumb on a grey track). Reworked with a p…"
+        },
+        {
+          "tag": "v0.7.5",
+          "date": "2026-04-02T23:46:15Z",
+          "url": "https://github.com/JerryT2T/homeassistant-youtube-music-connector/releases/tag/v0.7.5",
+          "pre": false,
+          "summary": "Setup failure with pytubefix 10.x: Added explicit nodejs-wheel-binaries requirement so HA Core can resolve the Node.js dependency needed…"
+        },
+        {
+          "tag": "v0.7.4",
+          "date": "2026-03-22T20:58:57Z",
+          "url": "https://github.com/JerryT2T/homeassistant-youtube-music-connector/releases/tag/v0.7.4",
+          "pre": false,
+          "summary": "Wrap device chips instead of horizontal scroll on mobile"
+        },
+        {
+          "tag": "v0.7.3",
+          "date": "2026-03-21T03:37:38Z",
+          "url": "https://github.com/JerryT2T/homeassistant-youtube-music-connector/releases/tag/v0.7.3",
+          "pre": false,
+          "summary": "Browser Auth Assistant instructions: music.youtube.com is now a clickable link, added F12 keyboard hint, added Chromium-specific step for…"
+        },
+        {
+          "tag": "v0.7.2",
+          "date": "2026-03-21T03:21:39Z",
+          "url": "https://github.com/JerryT2T/homeassistant-youtube-music-connector/releases/tag/v0.7.2",
+          "pre": false,
+          "summary": "Volume targeting wrong device after restart: First device click now replaces the synced default selection instead of adding to it, preven…"
+        },
+        {
+          "tag": "v0.7.1",
+          "date": "2026-03-21T02:55:00Z",
+          "url": "https://github.com/JerryT2T/homeassistant-youtube-music-connector/releases/tag/v0.7.1",
+          "pre": false,
+          "summary": "After add-on updates, a repair issue now appears in Settings > System > Repairs with a one-click restart button — replacing the notificat…"
+        },
+        {
+          "tag": "v0.7.0",
+          "date": "2026-03-21T02:26:37Z",
+          "url": "https://github.com/JerryT2T/homeassistant-youtube-music-connector/releases/tag/v0.7.0",
+          "pre": false,
+          "summary": "Each target media player now gets its own independent playback stream with separate queue, history, autoplay, shuffle, and repeat mode. P…"
+        }
+      ]
+    },
+    "ha-customapps": {
+      "id": "ha-customapps",
+      "repoUrl": "https://github.com/JerryT2T/homeassistant-customapps",
+      "description": "Shared framework for Home Assistant custom integrations, add-ons, and dashboard panels",
+      "language": "Python",
+      "topics": [],
+      "license": "MIT",
+      "stars": 0,
+      "created": "2026-04-07T17:18:03Z",
+      "pushed": "2026-10-20T13:05:15Z",
+      "hacs": false,
+      "intro": "Shared framework for building Home Assistant custom integrations, companion add-ons, and sidebar dashboard panels.",
+      "version": "v0.3.0",
+      "released": "2026-04-11T07:02:09Z",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JerryT2T/homeassistant-customapps/releases/tag/v0.3.0",
+      "releaseCount": 4,
+      "releases": [
+        {
+          "tag": "v0.3.0",
+          "date": "2026-04-11T07:02:09Z",
+          "url": "https://github.com/JerryT2T/homeassistant-customapps/releases/tag/v0.3.0",
+          "pre": false,
+          "summary": "In your HA integration manifest.json:"
+        },
+        {
+          "tag": "v0.2.1",
+          "date": "2026-04-09T22:21:40Z",
+          "url": "https://github.com/JerryT2T/homeassistant-customapps/releases/tag/v0.2.1",
+          "pre": false,
+          "summary": "In your HA integration manifest.json:"
+        },
+        {
+          "tag": "v0.2.0",
+          "date": "2026-04-09T20:38:49Z",
+          "url": "https://github.com/JerryT2T/homeassistant-customapps/releases/tag/v0.2.0",
+          "pre": false,
+          "summary": "In your HA integration manifest.json:"
+        },
+        {
+          "tag": "v0.1.1",
+          "date": "2026-04-09T18:13:17Z",
+          "url": "https://github.com/JerryT2T/homeassistant-customapps/releases/tag/v0.1.1",
+          "pre": false,
+          "summary": "In your HA integration manifest.json:"
+        }
+      ]
+    },
+    "ha-finance": {
+      "id": "ha-finance",
+      "repoUrl": "https://github.com/JerryT2T/homeassistant-finance",
+      "description": "Home Assistant integration for personal finance: live bank data via Enable Banking (PSD2), household budgets, split models.",
+      "language": "Python",
+      "topics": [
+        "finance",
+        "hacs",
+        "home-assistant",
+        "homeassistant-integration",
+        "open-banking"
+      ],
+      "license": "MIT",
+      "stars": 1,
+      "created": "2026-03-24T15:31:35Z",
+      "pushed": "2026-11-08T18:27:35Z",
+      "hacs": true,
+      "intro": "Your personal finance command center — right inside Home Assistant.",
+      "icon": "/crawled/ha-finance-icon.svg",
+      "version": "v0.41.0",
+      "released": "2026-11-08T18:27:45Z",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JerryT2T/homeassistant-finance/releases/tag/v0.41.0",
+      "releaseCount": 68,
+      "releases": [
+        {
+          "tag": "v0.41.0",
+          "date": "2026-11-08T18:27:45Z",
+          "url": "https://github.com/JerryT2T/homeassistant-finance/releases/tag/v0.41.0",
+          "pre": false,
+          "summary": "Household → Year: a calendar year in twelve cycles with income, expenses, saved, savings rate, categories, fixed costs, split and the lar…"
+        },
+        {
+          "tag": "v0.40.1",
+          "date": "2026-11-08T13:49:16Z",
+          "url": "https://github.com/JerryT2T/homeassistant-finance/releases/tag/v0.40.1",
+          "pre": false,
+          "summary": "Repository links, issue tracker and code owner point to the renamed GitHub account JerryT2T"
+        },
+        {
+          "tag": "v0.38.0",
+          "date": "2026-11-02T17:45:52Z",
+          "url": "https://github.com/JerryT2T/homeassistant-finance/releases/tag/v0.38.0",
+          "pre": false,
+          "summary": "The booking-history import now also reads PDF bank statements - the text is extracted on your Home Assistant (no external call), every bo…"
+        },
+        {
+          "tag": "v0.37.0",
+          "date": "2026-11-02T08:56:30Z",
+          "url": "https://github.com/JerryT2T/homeassistant-finance/releases/tag/v0.37.0",
+          "pre": false,
+          "summary": "The contracts tab gets a search over name and payment purpose, filter chips for type and status (active, overdue, ended, candidate), a fi…"
+        },
+        {
+          "tag": "v0.22.0",
+          "date": "2026-10-29T13:53:37Z",
+          "url": "https://github.com/JerryT2T/homeassistant-finance/releases/tag/v0.22.0",
+          "pre": false,
+          "summary": "The panel is rebuilt to the visual-round concept — one screen with time horizons, the Person ⇄ Haushalt pill at the bottom, a gear for se…"
+        },
+        {
+          "tag": "v0.20.2",
+          "date": "2026-10-28T18:48:02Z",
+          "url": "https://github.com/JerryT2T/homeassistant-finance/releases/tag/v0.20.2",
+          "pre": false,
+          "summary": "Test: middle-name and look-alike cases in the own-name filter test"
+        },
+        {
+          "tag": "v0.20.1",
+          "date": "2026-10-28T18:41:13Z",
+          "url": "https://github.com/JerryT2T/homeassistant-finance/releases/tag/v0.20.1",
+          "pre": false,
+          "summary": "Test: 647 tests (own-transfer and own-name filters, owner kinds, freshness fallback, display name)"
+        },
+        {
+          "tag": "v0.20.0",
+          "date": "2026-10-28T18:24:20Z",
+          "url": "https://github.com/JerryT2T/homeassistant-finance/releases/tag/v0.20.0",
+          "pre": false,
+          "summary": "The Household tab runs on the household cycle instead of the calendar month (cycle starts at the highest income, or another person's high…"
+        }
+      ]
+    },
+    "ha-bcontroller": {
+      "id": "ha-bcontroller",
+      "repoUrl": "https://github.com/JerryT2T/homeassistant-bcontroller",
+      "description": "Home Assistant custom integration for autonomous crypto spot trading on Binance using Claude Haiku AI",
+      "language": "Python",
+      "topics": [
+        "binance",
+        "crypto",
+        "custom-integration",
+        "hacs",
+        "homeassistant",
+        "trading"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "created": "2026-04-09T19:21:43Z",
+      "pushed": "2026-10-20T13:04:30Z",
+      "hacs": true,
+      "intro": "Autonomous crypto spot trading for Home Assistant using Claude AI.",
+      "icon": "/crawled/ha-bcontroller-icon.png",
+      "version": "v0.1.0",
+      "released": "2026-04-09T22:22:09Z",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JerryT2T/homeassistant-bcontroller/releases/tag/v0.1.0",
+      "releaseCount": 1,
+      "releases": [
+        {
+          "tag": "v0.1.0",
+          "date": "2026-04-09T22:22:09Z",
+          "url": "https://github.com/JerryT2T/homeassistant-bcontroller/releases/tag/v0.1.0",
+          "pre": false,
+          "summary": "Initial release — autonomous crypto spot trading integration for Home Assistant."
+        }
+      ]
+    },
+    "dotclaude": {
+      "id": "dotclaude",
+      "repoUrl": "https://github.com/JerryT2T/dotclaude",
+      "description": "Complete DevOps automation plugin for Claude Code. 16 skills, 13 hooks, 10 agents — ship faster, safer, smarter.",
+      "language": "JavaScript",
+      "topics": [],
+      "license": "MIT",
+      "stars": 6,
+      "created": "2026-03-20T14:06:21Z",
+      "pushed": "2026-11-28T23:43:52Z",
+      "hacs": false,
+      "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
+      "version": "v0.362.1",
+      "released": "2026-11-07T23:47:32Z",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.362.1",
+      "releaseCount": 99,
+      "releases": [
+        {
+          "tag": "v0.362.1",
+          "date": "2026-11-07T23:47:32Z",
+          "url": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.362.1",
+          "pre": false,
+          "summary": "Concept auto notes stay on their element when the mock scales itself to fit or gets narrower over rounds (they hung at the canvas edge)."
+        },
+        {
+          "tag": "v0.361.3",
+          "date": "2026-11-07T12:39:58Z",
+          "url": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.361.3",
+          "pre": false,
+          "summary": "Concept analysis chat: attachments sent with a note now stand in that message's bubble, move back into the composer with the pen, go with…"
+        },
+        {
+          "tag": "v0.361.2",
+          "date": "2026-11-07T10:53:29Z",
+          "url": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.361.2",
+          "pre": false,
+          "summary": "Concept analysis input: no more tag chip (\"Frage 2 ×\") in the field. A note is sent inline into the open question's chat and stays there,…"
+        },
+        {
+          "tag": "v0.361.1",
+          "date": "2026-11-07T10:26:11Z",
+          "url": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.361.1",
+          "pre": false,
+          "summary": "Concept pages: the ☰ menu stays open after a click on an entry even when the page switch is slow; the 400 ms guard now starts after the s…"
+        },
+        {
+          "tag": "v0.360.0",
+          "date": "2026-11-06T16:02:00Z",
+          "url": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.360.0",
+          "pre": false,
+          "summary": "Concept analysis chat: a \"you are here\" tag beside the collapsed table of contents always names the open question, and the expanded list…"
+        },
+        {
+          "tag": "v0.330.7",
+          "date": "2026-10-29T19:22:56Z",
+          "url": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.330.7",
+          "pre": false,
+          "summary": "On the variant overview of a design round, the feedback dock now offers the note of the variant in the centre (and follows the carousel),…"
+        },
+        {
+          "tag": "v0.320.0",
+          "date": "2026-10-26T16:44:02Z",
+          "url": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.320.0",
+          "pre": false,
+          "summary": "The session title now shows the finger whenever the user has to allow something, also while a background agent waits on a tool permission…"
+        },
+        {
+          "tag": "v0.300.2",
+          "date": "2026-10-23T07:10:05Z",
+          "url": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.300.2",
+          "pre": false,
+          "summary": "A queued ship card no longer asks \"weiter in <branch>?\". A kept ship whose summary carries do-ship's (Queue n/N) suffix now renders the p…"
+        }
+      ]
+    }
+  }
+}
