@@ -1,5 +1,6 @@
 # jerry-tools
-n![version](https://img.shields.io/badge/version-0.0.0-8b5cf6)
+
+![version](https://img.shields.io/badge/version-0.0.0-8b5cf6)
 
 Public hub for the tools, games and apps of [JerryT2T](https://github.com/JerryT2T): downloads, web apps, Home Assistant integrations and a one-page CV view, kept current automatically.
 
