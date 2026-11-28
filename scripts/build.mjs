@@ -33,6 +33,9 @@ const items = allow.items.filter((i) => ALL || i.approved === true).map((i) => {
   const nm = it.description.match(/\s*(Not affiliated with[^.]*\.?)/i);
   if (nm) { it.note = nm[1].trim(); it.description = it.description.replace(nm[0], '').trim(); }
   it.month = monthOf(it);
+  // Maturity: explicit "stage" in the allowlist wins, else derived from the crawled release.
+  const major = +((c.version || '').match(/^v?(\d+)/)?.[1] ?? -1);
+  it.stage = i.stage || (c.prerelease ? 'alpha' : major >= 1 ? 'stable' : major === 0 ? 'beta' : '');
   it.isPrivate = !i.website && !c.repoUrl && !c.download;
   it.updated = [c.released, c.pushed].filter(Boolean).sort().pop() || '';
   if (c.hacs && c.repoUrl) {
@@ -67,6 +70,8 @@ function monogram(it, size = 56) {
   const letters = it.name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   return `<svg class="mono" viewBox="0 0 56 56" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="g-${it.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h} 80% 62%)"/><stop offset="1" stop-color="hsl(${(h + 50) % 360} 75% 45%)"/></linearGradient></defs><rect width="56" height="56" rx="14" fill="url(#g-${it.id})"/><text x="28" y="35.5" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="system-ui,Segoe UI,sans-serif">${esc(letters)}</text></svg>`;
 }
+const STAGE = { alpha: ['Alpha', 'früh, kann wackeln'], beta: ['Beta', 'benutzbar, wird noch ausgebaut'], stable: ['Stabil', 'ausgereift'] };
+const stageChip = (it) => it.stage ? `<span class="stage stage-${it.stage}" title="${esc(STAGE[it.stage][1])}">${STAGE[it.stage][0]}</span>` : '';
 const icon = (it, size = 56) => it.icon ? `<img class="ico" src="${esc(it.icon)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">` : monogram(it, size);
 
 // ---------- status ----------
@@ -101,7 +106,7 @@ function actions(it) {
 }
 function metaLine(it) {
   const m = [];
-  if (it.version) m.push(`<span class="chip">${esc(it.version)}${it.prerelease ? ' · Alpha' : ''}</span>`);
+  if (it.version) m.push(`<span class="chip">${esc(it.version)}</span>`);
   if (it.updated) m.push(`<span>aktualisiert <time datetime="${esc(it.updated)}" data-rel>${esc(fmtDate(it.updated))}</time></span>`);
   else if (it.month) m.push(`<span>seit ${esc(fmtDate(it.month + '-01', 'de-DE', { month: 'short', year: 'numeric' }))}</span>`);
   if (it.language) m.push(`<span>${esc(it.language)}</span>`);
@@ -110,7 +115,7 @@ function metaLine(it) {
 
 function card(it) {
   return `<article class="card" id="${esc(it.id)}" data-cat="${esc(it.category)}" data-q="${esc((it.name + ' ' + it.description + ' ' + (it.topics || []).join(' ')).toLowerCase())}">
-  <header>${icon(it)}<div class="hd"><h3>${esc(it.name)}</h3>${statusBadge(it)}</div></header>
+  <header>${icon(it)}<div class="hd"><h3>${esc(it.name)}</h3><div class="badges">${stageChip(it)}${statusBadge(it)}</div></div></header>
   <p>${esc(it.description)}</p>
   ${metaLine(it)}
   ${actions(it)}
@@ -123,7 +128,7 @@ function featured(it) {
   return `<article class="feat" id="${esc(it.id)}" data-cat="${esc(it.category)}" data-q="${esc((it.name + ' ' + it.description).toLowerCase())}">
   ${bg}<div class="fshade"></div>
   <div class="fbody">
-    <div class="fhead">${icon(it, 64)}<div><span class="kicker">${esc(cats.find((c) => c.id === it.category)?.de || '')}</span><h3>${esc(it.name)}</h3></div>${statusBadge(it)}</div>
+    <div class="fhead">${icon(it, 64)}<div><span class="kicker">${esc(cats.find((c) => c.id === it.category)?.de || '')}</span><h3>${esc(it.name)}</h3></div><div class="badges">${stageChip(it)}${statusBadge(it)}</div></div>
     <p>${esc(it.description)}</p>
     ${metaLine(it)}
     ${actions(it)}
@@ -199,7 +204,7 @@ ${feats.length ? `<section class="wrap feats" aria-label="Highlights">${feats.ma
   <p class="empty" hidden id="nores">Nichts gefunden.</p>
   ${privateItems.length ? `<details class="more"><summary><span>Weitere Projekte · nur Vorstellung</span><i>${privateItems.length}</i></summary>
     <p class="fine">Private Projekte ohne Download. Interesse? Frag mich direkt.</p>
-    <ul class="plist">${privateItems.map((it) => `<li id="${esc(it.id)}">${icon(it, 36)}<div><strong>${esc(it.name)}</strong><span>${esc(it.description)}</span></div><em>${esc(cats.find((c) => c.id === it.category)?.de || '')}</em></li>`).join('')}</ul>
+    <ul class="plist">${privateItems.map((it) => `<li id="${esc(it.id)}">${icon(it, 36)}<div><strong>${esc(it.name)} ${stageChip(it)}</strong><span>${esc(it.description)}</span></div><em>${esc(cats.find((c) => c.id === it.category)?.de || '')}</em></li>`).join('')}</ul>
   </details>` : ''}
 </section>
 </main>
@@ -216,6 +221,7 @@ const enText = (it) => (looksGerman(it.description) ? (it.title && it.title !== 
 const clip = (t, n) => (t.length > n ? t.slice(0, t.lastIndexOf(' ', n - 1)) + '…' : t);
 const cvCat = (id) => cats.find((c) => c.id === id)?.en || '';
 const relCount = (it) => (it.releaseCount ? `${it.releaseCount}${it.releaseCount >= 100 ? '+' : ''} release${it.releaseCount === 1 ? '' : 's'}` : '');
+const cvStage = (it) => ({ alpha: 'Alpha', beta: 'Beta', stable: 'Stable' }[it.stage] || '');
 const cvState = (it) => it.website ? 'Live web app' : it.download ? `Download ${esc(it.version || '')}` : it.hacsUrl ? 'HACS integration' : it.repoUrl ? 'Open source' : 'Private';
 const cvLink = (it) => {
   const u = it.website || it.repoUrl || it.releaseUrl;
@@ -249,14 +255,14 @@ const cv = `<!doctype html><html lang="en"><head><meta charset="utf-8">
   <div class="hl">${highlights.map((it) => `<section>
     <div class="hlh">${icon(it, 30)}<div><strong>${esc(it.name)}</strong><span>${esc(cvCat(it.category))} · since ${esc(mLabel(it.month))}</span></div></div>
     <p>${esc(clip(enText(it), 125))}</p>
-    <div class="hlm"><span>${[cvState(it), relCount(it)].filter(Boolean).join(' · ')}</span>${cvLink(it)}</div>
+    <div class="hlm"><span>${[cvStage(it), cvState(it), relCount(it)].filter(Boolean).join(' · ')}</span>${cvLink(it)}</div>
   </section>`).join('')}</div>
   <h2>All projects</h2>
   <table class="tl"><thead><tr><th>Started</th><th>Project</th><th>What it does</th><th>State</th></tr></thead><tbody>
   ${rest.map((it) => `<tr><td class="m">${esc(mLabel(it.month))}</td>
     <td class="p"><strong>${esc(it.name)}</strong><span>${esc(cvCat(it.category))}${it.language ? ' · ' + esc(it.language) : ''}</span></td>
     <td class="d">${esc(clip(enText(it), 120))}</td>
-    <td class="s"><span>${cvState(it)}</span>${cvLink(it)}</td></tr>`).join('')}
+    <td class="s"><span>${cvState(it)}${cvStage(it) ? ` <em class="sg sg-${it.stage}">${cvStage(it)}</em>` : ''}</span>${cvLink(it)}</td></tr>`).join('')}
   </tbody></table>
   <footer class="cvf"><span>Private = source not public; details on request via github.com/${HANDLE}</span><span>Auto-generated from public sources · ${esc(fmtDate(new Date().toISOString(), 'en-GB'))} · ${esc(SITE.replace(/^https?:\/\//, ''))}/cv</span></footer>
 </article></body></html>`;

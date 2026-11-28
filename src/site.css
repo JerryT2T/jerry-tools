@@ -158,3 +158,11 @@ h1{font-size:clamp(34px,5.6vw,62px);line-height:1.04;letter-spacing:-.035em;marg
 .plist span{display:block;font-size:13px;color:var(--tx2);line-height:1.4}
 .plist em{font-style:normal;font-size:11.5px;color:var(--tx3);white-space:nowrap}
 @media (max-width:560px){.plist em{display:none}.plist li{grid-template-columns:36px 1fr}}
+
+.badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fhead .badges{margin-left:auto}
+.stage{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:6px;border:1px solid currentColor;line-height:1.3}
+.stage-alpha{color:#f59e0b}.stage-beta{color:#38bdf8}.stage-stable{color:#34d399}
+@media (prefers-color-scheme:light){.stage-alpha{color:#b45309}.stage-beta{color:#0369a1}.stage-stable{color:#047857}}
+.feat .stage-alpha{color:#fbbf24}.feat .stage-beta{color:#7dd3fc}.feat .stage-stable{color:#6ee7b7}
+.plist strong .stage{font-size:9.5px;padding:0 5px;margin-left:4px;vertical-align:1px}

@@ -194,23 +194,25 @@ async function crawlItem(item) {
     }
   }
 
-  if (item.release) {
-    const rel = await gh(`repos/${item.release.repo}/releases?per_page=100`);
-    const tagRe = item.release.tag ? new RegExp(item.release.tag) : null;
-    const list = (rel || []).filter((x) => !x.draft && (item.release.prerelease || !x.prerelease) && (!tagRe || tagRe.test(x.tag_name)));
+  // Public repos without an explicit release config still get their latest version and notes.
+  const relCfg = item.release || (item.repo && status.repo ? { repo: item.repo } : null);
+  if (relCfg) {
+    const rel = await gh(`repos/${relCfg.repo}/releases?per_page=100`);
+    const tagRe = relCfg.tag ? new RegExp(relCfg.tag) : null;
+    const list = (rel || []).filter((x) => !x.draft && (relCfg.prerelease || !x.prerelease) && (!tagRe || tagRe.test(x.tag_name)));
     if (list[0]) {
       const latest = list[0];
-      const asset = latest.assets.find((a) => new RegExp(item.release.asset, 'i').test(a.name));
+      const asset = relCfg.asset ? latest.assets.find((a) => new RegExp(relCfg.asset, 'i').test(a.name)) : null;
       out.version = latest.tag_name.replace(/^.*?v(?=\d)/, 'v');
       out.released = latest.published_at;
       out.prerelease = latest.prerelease;
       out.releaseUrl = latest.html_url;
       out.releaseCount = list.length; // capped at 100 by the API page size
       if (asset) {
-        out.download = { url: asset.browser_download_url, name: asset.name, size: asset.size, label: item.release.label || '' };
+        out.download = { url: asset.browser_download_url, name: asset.name, size: asset.size, label: relCfg.label || '' };
         const h = await check(asset.browser_download_url.replace('/download/', '/download/'));
         status.download = h.up;
-      } else status.download = false;
+      } else if (relCfg.asset) status.download = false;
       out.releases = list.slice(0, 8).map((x) => ({
         tag: x.tag_name.replace(/^.*?v(?=\d)/, 'v'), date: x.published_at, url: x.html_url, pre: x.prerelease, summary: summarize(x.body),
       }));
