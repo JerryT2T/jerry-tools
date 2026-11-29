@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here.
 
+## [0.2.0] — 2026-11-29
+
+### Added
+- Hub available in eight languages (de, en, es, fr, pt, zh, hi, ar) with a language menu; first visits follow the browser language.
+- Right-to-left layout for Arabic.
+
+### Changed
+- News summaries skip install instructions and commit prefixes.
+
 ## [0.1.0] — 2026-11-29
 
 ### Added

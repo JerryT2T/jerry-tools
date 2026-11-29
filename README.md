@@ -1,6 +1,6 @@
 # jerry-tools
 
-**Version: 0.1.0**
+**Version: 0.2.0**
 
 Public hub for the tools, games and apps of [JerryT2T](https://github.com/JerryT2T): downloads, web apps, Home Assistant integrations and a one-page CV view, kept current automatically.
 
