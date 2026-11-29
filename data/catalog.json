@@ -240,21 +240,21 @@
           "date": "2026-11-23T22:23:29Z",
           "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v1.2.0",
           "pre": false,
-          "summary": "1. HACS -> Integrations -> three-dot menu -> Custom repositories"
+          "summary": "Several rooms per chat, rooms from the text, opt-in special"
         },
         {
           "tag": "v1.0.2",
           "date": "2026-11-08T13:49:45Z",
           "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v1.0.2",
           "pre": false,
-          "summary": "1. HACS -> Integrations -> three-dot menu -> Custom repositories"
+          "summary": "Make the frame pacing test robust under load"
         },
         {
           "tag": "v1.0.0",
           "date": "2026-11-01T21:57:01Z",
           "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v1.0.0",
           "pre": false,
-          "summary": "1. HACS -> Integrations -> three-dot menu -> Custom repositories"
+          "summary": "Light Companion 1.0 — card, AI light plans, music effects"
         },
         {
           "tag": "v0.5.1",
@@ -476,14 +476,14 @@
           "date": "2026-10-28T18:48:02Z",
           "url": "https://github.com/JerryT2T/homeassistant-finance/releases/tag/v0.20.2",
           "pre": false,
-          "summary": "Test: middle-name and look-alike cases in the own-name filter test"
+          "summary": "Middle-name and look-alike cases in the own-name filter test"
         },
         {
           "tag": "v0.20.1",
           "date": "2026-10-28T18:41:13Z",
           "url": "https://github.com/JerryT2T/homeassistant-finance/releases/tag/v0.20.1",
           "pre": false,
-          "summary": "Test: 647 tests (own-transfer and own-name filters, owner kinds, freshness fallback, display name)"
+          "summary": "647 tests (own-transfer and own-name filters, owner kinds, freshness fallback, display name)"
         },
         {
           "tag": "v0.20.0",
@@ -538,14 +538,14 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-11-28T23:43:52Z",
+      "pushed": "2026-11-29T00:10:35Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.362.1",
       "released": "2026-11-07T23:47:32Z",
       "prerelease": false,
       "releaseUrl": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.362.1",
-      "releaseCount": 100,
+      "releaseCount": 99,
       "releases": [
         {
           "tag": "v0.362.1",

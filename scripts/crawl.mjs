@@ -69,13 +69,13 @@ function summarize(body) {
   if (!body) return '';
   for (let line of body.split(/\r?\n/)) {
     line = line.trim();
-    if (!line || /^#|^\*\*full changelog|^<!--|^---/i.test(line)) continue;
+    if (!line || /^#|^\*\*full changelog|^<!--|^---|^\d+\.\s|->/i.test(line)) continue; // headings, install steps
     line = line.replace(/^[-*]\s+/, '')
       .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
       .replace(/\s+by @[\w-]+( in \S+)?/gi, '')
       .replace(/https?:\/\/\S+/g, '')
       .replace(/\(#\d+\)|#\d+/g, '')
-      .replace(/^(feat|fix|chore|docs|perf|refactor)(\([^)]*\))?:\s*/i, '')
+      .replace(/^(feat|fix|chore|docs|perf|refactor|test|ci|build|style)(\([^)]*\))?!?:\s*/i, '')
       .replace(/[*_`]/g, '').trim();
     if (line.length < 4 || /^download|\.(exe|zip|msi|tar\.gz|appimage)\b/i.test(line)) continue;
     line = line[0].toUpperCase() + line.slice(1);

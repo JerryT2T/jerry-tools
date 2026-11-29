@@ -1,6 +1,22 @@
 (() => {
+  const lang = document.documentElement.lang || 'de';
+  const store = { get() { try { return localStorage.getItem('hub-lang'); } catch { return null; } }, set(v) { try { localStorage.setItem('hub-lang', v); } catch {} } };
+
+  // First visit on the German root: follow the browser language if we have it.
+  const langs = [...document.querySelectorAll('.lang a[data-lang]')].map((a) => a.dataset.lang);
+  if (lang === 'de' && location.pathname === '/' && !store.get()) {
+    const want = (navigator.languages || [navigator.language || '']).map((l) => l.slice(0, 2).toLowerCase()).find((l) => langs.includes(l));
+    if (want && want !== 'de') { location.replace('/' + want + '/' + location.hash); return; }
+  }
+  document.querySelectorAll('.lang a[data-lang]').forEach((a) => a.addEventListener('click', () => store.set(a.dataset.lang)));
+  const menu = document.querySelector('.lang');
+  if (menu) {
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+  }
+
   // Relative times ("vor 3 Tagen"), computed in the visitor's browser.
-  const rtf = new Intl.RelativeTimeFormat('de', { numeric: 'auto' });
+  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
   const steps = [[60, 'second'], [60, 'minute'], [24, 'hour'], [7, 'day'], [4.35, 'week'], [12, 'month'], [Infinity, 'year']];
   document.querySelectorAll('time[data-rel]').forEach((t) => {
     let d = (new Date(t.dateTime) - Date.now()) / 1000;
