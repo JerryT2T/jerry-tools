@@ -1,0 +1,90 @@
+{
+  "en": {
+    "title": "AI-built software portfolio", "metaDesc": "Software designed, built and shipped with AI pair-programming since {since}.",
+    "kpiProducts": "public products", "kpiReleases": "releases shipped", "kpiMonths": "months",
+    "howLabel": "How I work:", "how": "I own the product end to end: idea, specification, architecture decisions, review of every change, testing and release. Claude Code is my AI pair-programmer and writes most of the code. Every project ships with CI, versioned releases and, where it fits, auto-update pipelines.",
+    "langs": "Languages in public repos:", "highlights": "Highlights", "all": "All projects",
+    "thStarted": "Started", "thProject": "Project", "thWhat": "What it does", "thState": "State",
+    "since": "since", "web": "Live web app", "download": "Download", "hacs": "HACS integration", "oss": "Open source", "private": "Private",
+    "release": "release", "releases": "releases",
+    "footPrivate": "Private = source not public; details on request via github.com/{h}", "footGen": "Auto-generated from public sources",
+    "print": "Print / PDF", "back": "← Hub", "descNote": ""
+  },
+  "de": {
+    "title": "Software-Portfolio, gebaut mit KI", "metaDesc": "Software, entworfen, gebaut und ausgeliefert mit KI-Pair-Programming seit {since}.",
+    "kpiProducts": "öffentliche Produkte", "kpiReleases": "Releases ausgeliefert", "kpiMonths": "Monate",
+    "howLabel": "So arbeite ich:", "how": "Ich verantworte das Produkt von Anfang bis Ende: Idee, Spezifikation, Architekturentscheidungen, Review jeder Änderung, Tests und Release. Claude Code ist mein KI-Pair-Programmer und schreibt den Großteil des Codes. Jedes Projekt hat CI, versionierte Releases und, wo es passt, Auto-Update-Pipelines.",
+    "langs": "Sprachen in öffentlichen Repos:", "highlights": "Highlights", "all": "Alle Projekte",
+    "thStarted": "Start", "thProject": "Projekt", "thWhat": "Was es tut", "thState": "Stand",
+    "since": "seit", "web": "Live-Web-App", "download": "Download", "hacs": "HACS-Integration", "oss": "Open Source", "private": "Privat",
+    "release": "Release", "releases": "Releases",
+    "footPrivate": "Privat = Quellcode nicht öffentlich; Details auf Anfrage über github.com/{h}", "footGen": "Automatisch aus öffentlichen Quellen erzeugt",
+    "print": "Drucken / PDF", "back": "← Hub", "descNote": "Projektbeschreibungen in Originalsprache (Englisch)."
+  },
+  "es": {
+    "title": "Portafolio de software creado con IA", "metaDesc": "Software diseñado, desarrollado y publicado con programación en pareja con IA desde {since}.",
+    "kpiProducts": "productos públicos", "kpiReleases": "versiones publicadas", "kpiMonths": "meses",
+    "howLabel": "Cómo trabajo:", "how": "Me encargo del producto de principio a fin: idea, especificación, decisiones de arquitectura, revisión de cada cambio, pruebas y publicación. Claude Code es mi compañero de programación con IA y escribe la mayor parte del código. Cada proyecto incluye CI, versiones numeradas y, cuando encaja, actualizaciones automáticas.",
+    "langs": "Lenguajes en repos públicos:", "highlights": "Destacados", "all": "Todos los proyectos",
+    "thStarted": "Inicio", "thProject": "Proyecto", "thWhat": "Qué hace", "thState": "Estado",
+    "since": "desde", "web": "App web en vivo", "download": "Descarga", "hacs": "Integración HACS", "oss": "Código abierto", "private": "Privado",
+    "release": "versión", "releases": "versiones",
+    "footPrivate": "Privado = código no público; detalles a petición vía github.com/{h}", "footGen": "Generado automáticamente desde fuentes públicas",
+    "print": "Imprimir / PDF", "back": "← Hub", "descNote": "Descripciones de proyectos en su idioma original (inglés)."
+  },
+  "fr": {
+    "title": "Portfolio logiciel créé avec l’IA", "metaDesc": "Logiciels conçus, développés et livrés en binôme avec l’IA depuis {since}.",
+    "kpiProducts": "produits publics", "kpiReleases": "versions livrées", "kpiMonths": "mois",
+    "howLabel": "Ma méthode :", "how": "Je porte le produit de bout en bout : idée, spécification, choix d’architecture, revue de chaque modification, tests et mise en production. Claude Code est mon binôme de programmation IA et écrit l’essentiel du code. Chaque projet a sa CI, des versions numérotées et, quand c’est pertinent, des mises à jour automatiques.",
+    "langs": "Langages des dépôts publics :", "highlights": "À la une", "all": "Tous les projets",
+    "thStarted": "Début", "thProject": "Projet", "thWhat": "Ce qu’il fait", "thState": "État",
+    "since": "depuis", "web": "Appli web en ligne", "download": "Téléchargement", "hacs": "Intégration HACS", "oss": "Open source", "private": "Privé",
+    "release": "version", "releases": "versions",
+    "footPrivate": "Privé = code non public ; détails sur demande via github.com/{h}", "footGen": "Généré automatiquement à partir de sources publiques",
+    "print": "Imprimer / PDF", "back": "← Hub", "descNote": "Descriptions des projets dans leur langue d’origine (anglais)."
+  },
+  "pt": {
+    "title": "Portfólio de software feito com IA", "metaDesc": "Software projetado, desenvolvido e entregue com programação em par com IA desde {since}.",
+    "kpiProducts": "produtos públicos", "kpiReleases": "versões entregues", "kpiMonths": "meses",
+    "howLabel": "Como trabalho:", "how": "Cuido do produto de ponta a ponta: ideia, especificação, decisões de arquitetura, revisão de cada mudança, testes e lançamento. O Claude Code é meu par de programação com IA e escreve a maior parte do código. Todo projeto tem CI, versões numeradas e, quando faz sentido, atualizações automáticas.",
+    "langs": "Linguagens nos repos públicos:", "highlights": "Destaques", "all": "Todos os projetos",
+    "thStarted": "Início", "thProject": "Projeto", "thWhat": "O que faz", "thState": "Status",
+    "since": "desde", "web": "App web no ar", "download": "Download", "hacs": "Integração HACS", "oss": "Código aberto", "private": "Privado",
+    "release": "versão", "releases": "versões",
+    "footPrivate": "Privado = código não público; detalhes sob pedido via github.com/{h}", "footGen": "Gerado automaticamente a partir de fontes públicas",
+    "print": "Imprimir / PDF", "back": "← Hub", "descNote": "Descrições dos projetos no idioma original (inglês)."
+  },
+  "zh": {
+    "title": "AI 打造的软件作品集", "metaDesc": "自 {since} 起借助 AI 结对编程设计、开发并发布的软件。",
+    "kpiProducts": "公开产品", "kpiReleases": "已发布版本", "kpiMonths": "个月",
+    "howLabel": "工作方式：", "how": "我对产品全程负责：构想、需求、架构决策、每次改动的审查、测试与发布。Claude Code 是我的 AI 结对程序员，编写大部分代码。每个项目都配有 CI、版本化发布，并在合适时提供自动更新。",
+    "langs": "公开仓库使用的语言：", "highlights": "代表项目", "all": "全部项目",
+    "thStarted": "开始", "thProject": "项目", "thWhat": "功能", "thState": "状态",
+    "since": "始于", "web": "在线网页应用", "download": "下载", "hacs": "HACS 集成", "oss": "开源", "private": "私有",
+    "release": "个版本", "releases": "个版本",
+    "footPrivate": "私有 = 源码不公开；详情可通过 github.com/{h} 咨询", "footGen": "根据公开来源自动生成",
+    "print": "打印 / PDF", "back": "← 返回", "descNote": "项目简介为原始语言（英语）。"
+  },
+  "hi": {
+    "title": "AI से बना सॉफ़्टवेयर पोर्टफ़ोलियो", "metaDesc": "{since} से AI पेयर-प्रोग्रामिंग के साथ डिज़ाइन, विकसित और रिलीज़ किया गया सॉफ़्टवेयर।",
+    "kpiProducts": "सार्वजनिक प्रोडक्ट", "kpiReleases": "रिलीज़ किए गए वर्शन", "kpiMonths": "महीने",
+    "howLabel": "मेरा तरीका:", "how": "प्रोडक्ट की पूरी ज़िम्मेदारी मेरी है: आइडिया, स्पेसिफ़िकेशन, आर्किटेक्चर के फ़ैसले, हर बदलाव की समीक्षा, टेस्टिंग और रिलीज़। Claude Code मेरा AI पेयर-प्रोग्रामर है और ज़्यादातर कोड लिखता है। हर प्रोजेक्ट में CI, वर्शन वाले रिलीज़ और, जहाँ सही हो, ऑटो-अपडेट होते हैं।",
+    "langs": "सार्वजनिक रिपॉज़िटरी की भाषाएँ:", "highlights": "मुख्य प्रोजेक्ट", "all": "सभी प्रोजेक्ट",
+    "thStarted": "शुरुआत", "thProject": "प्रोजेक्ट", "thWhat": "यह क्या करता है", "thState": "स्थिति",
+    "since": "से", "web": "लाइव वेब ऐप", "download": "डाउनलोड", "hacs": "HACS इंटीग्रेशन", "oss": "ओपन सोर्स", "private": "निजी",
+    "release": "रिलीज़", "releases": "रिलीज़",
+    "footPrivate": "निजी = सोर्स कोड सार्वजनिक नहीं; विवरण github.com/{h} पर अनुरोध करें", "footGen": "सार्वजनिक स्रोतों से अपने-आप बना",
+    "print": "प्रिंट / PDF", "back": "← हब", "descNote": "प्रोजेक्ट विवरण मूल भाषा (अंग्रेज़ी) में हैं।"
+  },
+  "ar": {
+    "title": "ملف أعمال برمجي مبني بالذكاء الاصطناعي", "metaDesc": "برمجيات صُمّمت وطُوّرت ونُشرت بالبرمجة الثنائية مع الذكاء الاصطناعي منذ {since}.",
+    "kpiProducts": "منتجات عامة", "kpiReleases": "إصدارات منشورة", "kpiMonths": "أشهر",
+    "howLabel": "طريقة عملي:", "how": "أتولى المنتج من البداية إلى النهاية: الفكرة والمواصفات وقرارات البنية ومراجعة كل تغيير والاختبار والإصدار. Claude Code هو شريكي في البرمجة بالذكاء الاصطناعي ويكتب معظم الشيفرة. لكل مشروع تكامل مستمر وإصدارات مرقّمة وتحديثات تلقائية حيث يناسب ذلك.",
+    "langs": "لغات المستودعات العامة:", "highlights": "أبرز المشاريع", "all": "كل المشاريع",
+    "thStarted": "البداية", "thProject": "المشروع", "thWhat": "ماذا يفعل", "thState": "الحالة",
+    "since": "منذ", "web": "تطبيق ويب مباشر", "download": "تنزيل", "hacs": "تكامل HACS", "oss": "مفتوح المصدر", "private": "خاص",
+    "release": "إصدار", "releases": "إصدارات",
+    "footPrivate": "خاص = الشيفرة غير منشورة؛ التفاصيل عند الطلب عبر github.com/{h}", "footGen": "مولَّد تلقائيًا من مصادر عامة",
+    "print": "طباعة / PDF", "back": "→ الصفحة الرئيسية", "descNote": "أوصاف المشاريع بلغتها الأصلية (الإنجليزية)."
+  }
+}

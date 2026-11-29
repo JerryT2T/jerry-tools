@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [0.3.0] — 2026-11-29
+
+### Added
+- CV view in eight languages with a language bar; /cv/ stays English.
+
 ## [0.2.0] — 2026-11-29
 
 ### Added
