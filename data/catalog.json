@@ -6,20 +6,27 @@
       "description": "Verse Companion – unofficial fan tool for Star Citizen: Verse News, codex, hangar and loadout tools. Not affiliated with the Cloud Imperium group of companies.",
       "icon": "/crawled/verse-companion-icon.png",
       "image": "/crawled/verse-companion-og.png",
-      "version": "v0.107.0",
-      "released": "2026-11-08T20:53:39Z",
+      "version": "v0.111.0",
+      "released": "2026-11-29T10:08:30Z",
       "prerelease": false,
-      "releaseUrl": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.107.0",
-      "releaseCount": 12,
+      "releaseUrl": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.111.0",
+      "releaseCount": 13,
       "download": {
-        "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/download/v0.107.0/SCC-Standalone-Setup-v0.107.0.exe",
-        "name": "SCC-Standalone-Setup-v0.107.0.exe",
-        "size": 485417780,
+        "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/download/v0.111.0/SCC-Standalone-Setup-v0.111.0.exe",
+        "name": "SCC-Standalone-Setup-v0.111.0.exe",
+        "size": 488799723,
         "label": "Desktop-App",
         "channel": "stable",
-        "sha256": "2164a8fd77a176d51ff953b6c90b95a0ee38149cd619921972e98c39ab581da0"
+        "sha256": "bbd51d616500cd3713bb7d6642ecd98270d9a9f5a7fc26d2981d2c0801e33eff"
       },
       "releases": [
+        {
+          "tag": "v0.111.0",
+          "date": "2026-11-29T10:08:30Z",
+          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.111.0",
+          "pre": false,
+          "summary": "HQ: equipped gear (undersuit, helmet, weapons, tools) is read from Game.log (AttachmentReceived) and sent with the live state ÔÇö no scre…"
+        },
         {
           "tag": "v0.111.1",
           "date": "2026-11-27T22:03:19Z",
@@ -68,13 +75,6 @@
           "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.50.0",
           "pre": false,
           "summary": "Neben dem App-Logo sitzt ein kleines Abzeichen, das zeigt, wenn ein Update laedt oder bereitsteht. Bewusst kein Popup und kein Fenster: S…"
-        },
-        {
-          "tag": "v0.49.2",
-          "date": "2026-08-29T22:30:18Z",
-          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.49.2",
-          "pre": false,
-          "summary": "Der Wechsel auf \"Input Actions\" ruckelte — beim ersten Mal deutlich, danach als Mikroruckler. Ursache war nicht JavaScript, sondern reine…"
         }
       ],
       "channel": "stable"
@@ -170,7 +170,7 @@
       "releaseUrl": "https://github.com/JerryT2T/diskPerformanceAnalyzer/releases/tag/v0.3.0",
       "releaseCount": 3,
       "download": {
-        "url": "https://github.com/JerryT2T/diskPerformanceAnalyzer/releases/latest/download/DiskPerformanceAnalyzer-0.3.0-win-x64.zip",
+        "url": "https://github.com/JerryT2T/diskPerformanceAnalyzer/releases/download/v0.3.0/DiskPerformanceAnalyzer-0.3.0-win-x64.zip",
         "name": "DiskPerformanceAnalyzer-0.3.0-win-x64.zip",
         "size": 43106636,
         "label": "",
@@ -674,7 +674,7 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-11-29T10:01:03Z",
+      "pushed": "2026-11-29T11:40:35Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.362.1",

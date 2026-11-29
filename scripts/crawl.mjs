@@ -294,7 +294,9 @@ async function crawlItem(item) {
       if (asset) {
         // Stable AND the repo's own "latest" release: stable URL. Otherwise the versioned URL.
         let url = asset.browser_download_url;
-        if (!latest.prerelease && out.channel === 'stable' && !relCfg.tag) { // shared repos (tag filter) have a meaningless repo-wide latest
+        // Only versionless asset names: a versioned name changes per release, so /latest/download/<name> would break or point at the wrong file.
+        const versionless = !/(^|[^0-9])v?\d+\.\d+(\.\d+)?([-+.][0-9A-Za-z.-]+)?/.test(asset.name);
+        if (versionless && !latest.prerelease && out.channel === 'stable' && !relCfg.tag) { // shared repos (tag filter) have a meaningless repo-wide latest
           const repoLatest = await gh(`repos/${relCfg.repo}/releases/latest`).catch(() => null);
           if (repoLatest?.id === latest.id) url = `https://github.com/${relCfg.repo}/releases/latest/download/${encodeURIComponent(asset.name)}`;
         }

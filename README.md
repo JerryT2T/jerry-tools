@@ -37,9 +37,10 @@ Per item the crawler reads all release pages of `release.repo` (paginated, draft
 
 - `release.prerelease`: **allow a prerelease when no stable release exists.** Without it, prereleases are never offered. A stable release always wins over it.
 - `release.manifest` (default `latest.json`): if the chosen release has this asset, its `version` and `channel` are used, and its `assets[].sha256` as hash fallback.
-- Stable and the repo own "latest" release (repo without a `tag` filter): the button links `/releases/latest/download/<asset>`. Otherwise the versioned URL; prereleases show a channel label on the button.
+- Stable and the repo own "latest" release (repo without a `tag` filter): the button links `/releases/latest/download/<asset>` **only if the asset name is versionless** (no SemVer-looking part). Otherwise the versioned URL; prereleases show a channel label on the button.
 - If the chosen release has no asset matching `asset`, the download is removed (no stale link) and the status shows "partial".
 - SHA-256 under the button: asset `digest` from the API, else `SHA256SUMS.txt`, else `latest.json`.
+- Downloads are unsigned: Windows SmartScreen may warn once ("More info" > "Run anyway"). To verify a file, compare its hash with the one in `SHA256SUMS.txt` (release asset) or the hash shown under the button: `Get-FileHash .\<file> -Algorithm SHA256` in PowerShell.
 - Link check uses HEAD (ranged GET fallback), never a full download.
 - Footer "as of" is the last successful crawl (`_meta.crawledAt` in `data/status.json`).
 
