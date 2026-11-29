@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here.
 
+## [0.5.0] — 2026-11-29
+
+### Added
+- Downloads for AutoUnpackDownloads, OneDriveLinker, Paladins Macros, HLL Overlay and the TMM mod.
+
+### Fixed
+- Maturity badges in the showcase list no longer stretch.
+
 ## [0.4.0] — 2026-11-29
 
 ### Changed
