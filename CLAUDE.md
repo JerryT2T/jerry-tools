@@ -11,4 +11,4 @@ Static public hub, see README.md.
 - `npm run preview` writes to `.preview/` (ignored) and builds unapproved items: never deploy that build.
 
 ## Language
-UI of the hub: German source plus en, es, fr, pt, zh, hi, ar (strings in `src/i18n.json`, one static page per language under `/<lang>/`, Arabic is RTL). Crawled project texts stay in their source language. CV view (`/cv`): English, must fit exactly one A4 page (check with a print-to-PDF page count).
+UI of the hub: German source plus en, es, fr, pt, zh, hi, ar (strings in `src/i18n.json`, one static page per language under `/<lang>/`, Arabic is RTL). Crawled project texts stay in their source language. CV view: `/cv/` English (the link for resumes), `/<lang>/cv/` for the other 7 languages (strings in `src/i18n-cv.json`); every language must fit exactly one A4 page (check with a print-to-PDF page count).

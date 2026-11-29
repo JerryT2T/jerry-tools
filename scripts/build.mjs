@@ -182,7 +182,7 @@ function renderHub() {
 <div class="aurora" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
   <a class="brand" href="${langPath(LANG)}">${LOGO}<span>${HANDLE}<small>${esc(T.brandSub)}</small></span></a>
-  <nav><a href="#neu">${esc(T.navNew)}</a><a href="#alle">${esc(T.navAll)}</a>${langMenu()}<a href="/cv/" class="cvlink">CV <small>EN</small></a></nav>
+  <nav><a href="#neu">${esc(T.navNew)}</a><a href="#alle">${esc(T.navAll)}</a>${langMenu()}<a href="${cvPath(LANG)}" class="cvlink">CV</a></nav>
 </div></header>
 <main>
 <section class="hero wrap">
@@ -218,7 +218,7 @@ ${feats.length ? `<section class="wrap feats" aria-label="Highlights">${feats.ma
 </main>
 <footer class="wrap foot">
   <p>${esc(T.foot)}${T.descNote ? ` ${esc(T.descNote)}` : ''}</p>
-  <p><a href="/cv/">${esc(T.cvView)}</a> · <a href="/feed.xml">Feed</a> · <a href="https://github.com/${HANDLE}" rel="noopener" target="_blank">GitHub</a> · ${esc(T.asOf)} ${esc(fmtDate(new Date().toISOString()))}</p>
+  <p><a href="${cvPath(LANG)}">${esc(T.cvView)}</a> · <a href="/feed.xml">Feed</a> · <a href="https://github.com/${HANDLE}" rel="noopener" target="_blank">GitHub</a> · ${esc(T.asOf)} ${esc(fmtDate(new Date().toISOString()))}</p>
 </footer>
 <script>${JS}</script>
 </body></html>`;
@@ -228,21 +228,12 @@ function langMenu() {
   return `<details class="lang"><summary aria-label="${esc(T.language)}">${globe}<span>${LANG.toUpperCase()}</span></summary><ul>${LANGS.map((l) => `<li><a href="${langPath(l)}" hreflang="${l}" lang="${l}" data-lang="${l}"${l === LANG ? ' aria-current="true"' : ''}>${esc(I18N[l].name)}</a></li>`).join('')}</ul></details>`;
 }
 
-// ---------- CV (English, one A4 page) ----------
+// ---------- CV (one A4 page per language; /cv/ is English, the link people put in a resume) ----------
+const CVT = JSON.parse(await readFile(path.join(ROOT, 'src/i18n-cv.json'), 'utf8'));
+const cvPath = (l) => (l === 'en' ? '/cv/' : `/${l}/cv/`);
 const looksGerman = (t) => /[äöüß]|\b(und|mit|für|der|die|das)\b/i.test(t);
 const enText = (it) => (looksGerman(it.description) ? (it.title && it.title !== it.name && !looksGerman(it.title) ? it.title : '') : it.description);
 const clip = (t, n) => (t.length > n ? t.slice(0, t.lastIndexOf(' ', n - 1)) + '…' : t);
-const cvCat = (id) => cats.find((c) => c.id === id)?.en || '';
-const relCount = (it) => (it.releaseCount ? `${it.releaseCount}${it.releaseCount >= 100 ? '+' : ''} release${it.releaseCount === 1 ? '' : 's'}` : '');
-const cvStage = (it) => ({ alpha: 'Alpha', beta: 'Beta', stable: 'Stable' }[it.stage] || '');
-const cvState = (it) => it.website ? 'Live web app' : it.download ? `Download ${esc(it.version || '')}` : it.hacsUrl ? 'HACS integration' : it.repoUrl ? 'Open source' : 'Private';
-const cvLink = (it) => {
-  const u = it.website || it.repoUrl || it.releaseUrl;
-  if (!u) return '';
-  const label = it.website ? new URL(u).hostname.replace(/\.vercel\.app$/, '.vercel.app') : u.split('/')[4] || u;
-  return `<a href="${esc(u)}">${esc(label)} ↗</a>`;
-};
-const mLabel = (m) => (m ? fmtDate(m + '-01', 'en-GB', { month: 'short', year: 'numeric' }) : '');
 const months = [...new Set(items.map((i) => i.month).filter(Boolean))].sort();
 const first = months[0];
 const monthSpan = first ? Math.max(1, Math.round((Date.now() - new Date(first + '-01')) / (30.44 * DAY))) : 0;
@@ -252,33 +243,51 @@ const langs = [...new Set(items.map((i) => i.language).filter(Boolean))];
 const score = (i) => (enText(i) ? 0 : -500) + (i.featured ? 1000 : 0) + (i.releaseCount || 0) + (i.website ? 20 : 0) + (i.hacsUrl ? 5 : 0);
 const highlights = items.filter(isPublic).sort((a, b) => score(b) - score(a)).slice(0, 4);
 const rest = items.filter((i) => !highlights.includes(i)).sort((a, b) => (a.month || '9999').localeCompare(b.month || '9999'));
-const cv = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+
+function renderCv() {
+  const C = CVT[LANG];
+  const cvCat = (id) => (LANG === 'en' ? cats.find((c) => c.id === id)?.en : T.cats[id]) || '';
+  const relCount = (it) => (it.releaseCount ? `${it.releaseCount}${it.releaseCount >= 100 ? '+' : ''} ${it.releaseCount === 1 ? C.release : C.releases}` : '');
+  const cvStage = (it) => (it.stage ? (LANG === 'en' ? { alpha: 'Alpha', beta: 'Beta', stable: 'Stable' }[it.stage] : T[it.stage]) : '');
+  const cvState = (it) => esc(it.website ? C.web : it.download ? `${C.download} ${it.version || ''}` : it.hacsUrl ? C.hacs : it.repoUrl ? C.oss : C.private);
+  const cvLink = (it) => {
+    const u = it.website || it.repoUrl || it.releaseUrl;
+    if (!u) return '';
+    const label = it.website ? new URL(u).hostname : u.split('/')[4] || u;
+    return `<a href="${esc(u)}" dir="ltr">${esc(label)} ↗</a>`;
+  };
+  const mLabel = (m) => (m ? fmtDate(m + '-01', T.locale, { month: 'short', year: 'numeric' }) : '');
+  const now = fmtDate(new Date().toISOString(), T.locale, { month: 'short', year: 'numeric' });
+  const others = LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${cvPath(l)}">`).join('');
+  const switcher = `<nav class="langs" aria-label="${esc(T.language)}">${LANGS.map((l) => `<a href="${cvPath(l)}" hreflang="${l}" lang="${l}"${l === LANG ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</nav>`;
+  return `<!doctype html><html lang="${LANG}" dir="${T.dir}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${HANDLE} · AI-built software portfolio</title>
-<meta name="description" content="Software designed, built and shipped with AI pair-programming since ${esc(mLabel(first))}.">
+<title>${HANDLE} · ${esc(C.title)}</title>
+<meta name="description" content="${esc(tr(C.metaDesc, { since: mLabel(first) }))}">${others}
 <link rel="icon" href="${FAVICON}"><style>${CV_CSS}</style></head><body>
-<div class="bar"><a href="/">← Hub</a><button onclick="print()">Print / PDF</button></div>
+<div class="bar"><a href="${langPath(LANG === 'en' ? 'en' : LANG)}">${esc(C.back)}</a>${switcher}<button onclick="print()">${esc(C.print)}</button></div>
 <article class="sheet">
   <header class="cvh">
-    <div class="who">${LOGO.replace('width="30" height="30"', 'width="42" height="42"')}<div><h1>${HANDLE}</h1><p>AI-built software portfolio · ${esc(mLabel(first))} – ${esc(fmtDate(new Date().toISOString(), 'en-GB', { month: 'short', year: 'numeric' }))}</p></div></div>
-    <ul class="kpi"><li><b>${counts.live}</b>public products</li><li><b>${shipped}${shippedCapped ? '+' : ''}</b>releases shipped</li><li><b>${monthSpan}</b>months</li></ul>
+    <div class="who">${LOGO.replace('width="30" height="30"', 'width="42" height="42"')}<div><h1>${HANDLE}</h1><p>${esc(C.title)} · ${esc(mLabel(first))} – ${esc(now)}</p></div></div>
+    <ul class="kpi"><li><b>${counts.live}</b>${esc(C.kpiProducts)}</li><li><b>${shipped}${shippedCapped ? '+' : ''}</b>${esc(C.kpiReleases)}</li><li><b>${monthSpan}</b>${esc(C.kpiMonths)}</li></ul>
   </header>
-  <p class="sum"><strong>How I work:</strong> I own the product end to end: idea, specification, architecture decisions, review of every change, testing and release. Claude Code is my AI pair-programmer and writes most of the code. Every project ships with CI, versioned releases and, where it fits, auto-update pipelines.${langs.length ? ` <span class="langs">Languages in public repos: ${esc(langs.join(', '))}.</span>` : ''}</p>
-  <h2>Highlights</h2>
+  <p class="sum"><strong>${esc(C.howLabel)}</strong> ${esc(C.how)}${langs.length ? ` <span class="langs-used">${esc(C.langs)} <bdi>${esc(langs.join(', '))}</bdi>.</span>` : ''}</p>
+  <h2>${esc(C.highlights)}</h2>
   <div class="hl">${highlights.map((it) => `<section>
-    <div class="hlh">${icon(it, 30)}<div><strong>${esc(it.name)}</strong><span>${esc(cvCat(it.category))} · since ${esc(mLabel(it.month))}</span></div></div>
-    <p>${esc(clip(enText(it), 125))}</p>
-    <div class="hlm"><span>${[cvStage(it), cvState(it), relCount(it)].filter(Boolean).join(' · ')}</span>${cvLink(it)}</div>
+    <div class="hlh">${icon(it, 30)}<div><strong>${esc(it.name)}</strong><span>${esc(cvCat(it.category))} · ${esc(C.since)} ${esc(mLabel(it.month))}</span></div></div>
+    <p dir="auto">${esc(clip(enText(it), 125))}</p>
+    <div class="hlm"><span>${[esc(cvStage(it)), cvState(it), esc(relCount(it))].filter(Boolean).join(' · ')}</span>${cvLink(it)}</div>
   </section>`).join('')}</div>
-  <h2>All projects</h2>
-  <table class="tl"><thead><tr><th>Started</th><th>Project</th><th>What it does</th><th>State</th></tr></thead><tbody>
+  <h2>${esc(C.all)}</h2>
+  <table class="tl"><thead><tr><th>${esc(C.thStarted)}</th><th>${esc(C.thProject)}</th><th>${esc(C.thWhat)}</th><th>${esc(C.thState)}</th></tr></thead><tbody>
   ${rest.map((it) => `<tr><td class="m">${esc(mLabel(it.month))}</td>
     <td class="p"><strong>${esc(it.name)}</strong><span>${esc(cvCat(it.category))}${it.language ? ' · ' + esc(it.language) : ''}</span></td>
-    <td class="d">${esc(clip(enText(it), 120))}</td>
-    <td class="s"><span>${cvState(it)}${cvStage(it) ? ` <em class="sg sg-${it.stage}">${cvStage(it)}</em>` : ''}</span>${cvLink(it)}</td></tr>`).join('')}
+    <td class="d" dir="auto">${esc(clip(enText(it), 120))}</td>
+    <td class="s"><span>${cvState(it)}${cvStage(it) ? ` <em class="sg sg-${it.stage}">${esc(cvStage(it))}</em>` : ''}</span>${cvLink(it)}</td></tr>`).join('')}
   </tbody></table>
-  <footer class="cvf"><span>Private = source not public; details on request via github.com/${HANDLE}</span><span>Auto-generated from public sources · ${esc(fmtDate(new Date().toISOString(), 'en-GB'))} · ${esc(SITE.replace(/^https?:\/\//, ''))}/cv</span></footer>
+  <footer class="cvf"><span>${esc(tr(C.footPrivate, { h: HANDLE }))}${C.descNote ? ` · ${esc(C.descNote)}` : ''}</span><span>${esc(C.footGen)} · ${esc(fmtDate(new Date().toISOString(), T.locale))} · <bdi>${esc(SITE.replace(/^https?:\/\//, ''))}${cvPath(LANG)}</bdi></span></footer>
 </article></body></html>`;
+}
 
 // ---------- Atom feed ----------
 const feed = `<?xml version="1.0" encoding="utf-8"?>
@@ -295,8 +304,10 @@ for (const l of LANGS) {
   const dir = l === 'de' ? DIST : path.join(DIST, l);
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, 'index.html'), renderHub());
+  const cvDir = path.join(DIST, cvPath(l));
+  await mkdir(cvDir, { recursive: true });
+  await writeFile(path.join(cvDir, 'index.html'), renderCv());
 }
 T = I18N.de; LANG = 'de';
-await writeFile(path.join(DIST, 'cv/index.html'), cv);
 await writeFile(path.join(DIST, 'feed.xml'), feed);
 console.log(`built ${items.length} items, ${news.length} news${ALL ? ' (preview: ALL items, do not deploy)' : ''}`);
