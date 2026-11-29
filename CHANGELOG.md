@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [0.7.0] — 2026-11-29
+
+### Added
+- Games show which game they belong to (Star Citizen, Anno 1800, Paladins, Hell Let Loose, Battlefield 6), on the hub and in the CV.
+
 ## [0.6.0] — 2026-11-29
 
 ### Added
