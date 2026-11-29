@@ -167,7 +167,8 @@
       "name": "Squadline",
       "since": "2026-10",
       "about": "Squad-focused custom game mode for Battlefield 6 Portal.",
-      "stage": "alpha"
+      "stage": "alpha",
+      "privateRepo": "JerryT2T/squadline"
     },
     {
       "id": "ha-lightcompanion",

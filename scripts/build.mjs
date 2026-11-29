@@ -43,7 +43,9 @@ const items = allow.items.filter((i) => ALL || i.approved === true).map((i) => {
   // Maturity: explicit "stage" in the allowlist wins, else derived from the crawled release.
   const major = +((c.version || '').match(/^v?(\d+)/)?.[1] ?? -1);
   it.stage = i.stage || (c.prerelease ? 'alpha' : major >= 1 ? 'stable' : major === 0 ? 'beta' : '');
-  it.isPrivate = !i.website && !c.repoUrl && !c.download;
+  // A private repo (owned link, never crawled) is shown to collaborators; everyone else gets a 404.
+  if (i.privateRepo) it.privateRepoUrl = `https://github.com/${i.privateRepo}`;
+  it.isPrivate = !i.website && !c.repoUrl && !c.download && !it.privateRepoUrl;
   it.updated = [c.released, c.pushed].filter(Boolean).sort().pop() || '';
   if (c.hacs && c.repoUrl) {
     const [owner, repo] = i.repo.split('/');
@@ -103,9 +105,11 @@ function actions(it) {
   if (it.download) a.push(btn(it.download.url, `${esc(T.download)} ${esc(it.version || '')}`.trim(), it.website ? 'sec' : 'pri', 'dl', `title="${esc(it.download.name)} · ${fmtSize(it.download.size)}"`));
   if (it.hacsUrl) a.push(btn(it.hacsUrl, esc(T.hacs), a.length ? 'sec' : 'pri', 'ha'));
   if (it.repoUrl) a.push(btn(it.repoUrl, 'GitHub', a.length ? 'ghost' : 'pri', 'gh'));
+  if (it.privateRepoUrl) a.push(btn(it.privateRepoUrl, `GitHub ${ICONS.lock}`, a.length ? "ghost" : "pri", "gh", `title="${esc(T.privRepo)}"`));
   if (!a.length) a.push(`<span class="priv">${ICONS.lock}${esc(T.privOnly)}</span>`);
   const notes = [];
   if (it.download) notes.push(`${esc(it.download.name.split('.').pop().toUpperCase())} · ${fmtSize(it.download.size)} · ${esc(T.dlNote)}`);
+  if (it.privateRepoUrl) notes.push(esc(T.privRepo));
   if (it.risk) notes.push(esc(T.risk));
   if (it.note) notes.push(`<bdi>${esc(it.note)}</bdi>`);
   return `<div class="acts">${a.join('')}</div>${notes.map((n) => `<p class="fine">${n}</p>`).join('')}`;
@@ -254,7 +258,7 @@ function renderCv() {
   const cvStage = (it) => (it.stage ? (LANG === 'en' ? { alpha: 'Alpha', beta: 'Beta', stable: 'Stable' }[it.stage] : T[it.stage]) : '');
   const cvState = (it) => esc(it.website ? C.web : it.download ? `${C.download} ${it.version || ''}` : it.hacsUrl ? C.hacs : it.repoUrl ? C.oss : C.private);
   const cvLink = (it) => {
-    const u = it.website || it.repoUrl || it.releaseUrl;
+    const u = it.website || it.repoUrl || it.releaseUrl || it.privateRepoUrl;
     if (!u) return '';
     const label = it.website ? new URL(u).hostname : 'GitHub';
     return `<a href="${esc(u)}" dir="ltr">${esc(label)} ↗</a>`;

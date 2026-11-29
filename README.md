@@ -27,7 +27,7 @@ Add an entry to `catalog/allowlist.json` with `"approved": true` and push. Only 
   "release": { "repo": "JerryT2T/my-tool", "asset": "\.exe$" } }
 ```
 
-Fields: `website` (live URL, health-checked), `repo` (public repo to crawl), `release` (`repo`, `asset` regex, optional `tag` regex, `prerelease`, `label`), `since` (YYYY-MM, for private projects), `about` (one line, only when nothing public can be crawled), `featured`.
+Fields: `website` (live URL, health-checked), `repo` (public repo to crawl), `release` (`repo`, `asset` regex, optional `tag` regex, `prerelease`, `label`), `since` (YYYY-MM, for private projects), `about` (one line, only when nothing public can be crawled), `privateRepo` (`owner/name` of an approved private repo: linked with a lock and a 404 note, never crawled), `stage`, `risk`, `featured`.
 
 Private repositories are never crawled and never linked; they appear as "private, showcase only".
 
