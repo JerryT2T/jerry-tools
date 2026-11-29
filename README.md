@@ -24,7 +24,7 @@ Add an entry to `catalog/allowlist.json` with `"approved": true` and push. Only 
 ```json
 { "id": "my-tool", "approved": true, "category": "pc", "name": "My Tool",
   "repo": "JerryT2T/my-tool",
-  "release": { "repo": "JerryT2T/my-tool", "asset": "\.exe$" } }
+  "release": { "repo": "JerryT2T/my-tool", "asset": "\\.exe$" } }
 ```
 
 Fields: `website` (live URL, health-checked), `repo` (public repo to crawl), `release` (`repo`, `asset` regex, optional `tag` regex, `prerelease`, `manifest`, `label`; see Releases below), `since` (YYYY-MM, for private projects), `about` (one line, only when nothing public can be crawled), `game` (the game a games item belongs to, shown as a label), `privateRepo` (`owner/name` of an approved private repo: linked with a lock and a 404 note, never crawled), `stage`, `risk`, `featured`.

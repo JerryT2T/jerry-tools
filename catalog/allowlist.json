@@ -39,7 +39,7 @@
       "release": {
         "repo": "StarOrga/Verse-Companion-Binaries",
         "tag": "^v\\d",
-        "asset": "Setup.*\..exe$",
+        "asset": "Setup.*\\.exe$",
         "prerelease": true,
         "label": "Desktop-App"
       },
@@ -72,7 +72,7 @@
       "repo": "JerryT2T/astro-profile-switcher-releases",
       "release": {
         "repo": "JerryT2T/astro-profile-switcher-releases",
-        "asset": "\..exe$"
+        "asset": "\\.exe$"
       },
       "since": "2026-10",
       "about": "Tiny Windows tray app that switches the onboard EQ preset of Astro A50 headsets automatically, depending on what you are doing."
@@ -85,7 +85,7 @@
       "repo": "JerryT2T/diskPerformanceAnalyzer",
       "release": {
         "repo": "JerryT2T/diskPerformanceAnalyzer",
-        "asset": "win-x64\..zip$"
+        "asset": "win-x64\\.zip$"
       }
     },
     {
@@ -99,7 +99,7 @@
       "release": {
         "repo": "JerryT2T/jerry-tools-downloads",
         "tag": "^auto-unpack-downloads-v",
-        "asset": "\.zip$"
+        "asset": "\\.zip$"
       }
     },
     {
@@ -113,7 +113,7 @@
       "release": {
         "repo": "JerryT2T/jerry-tools-downloads",
         "tag": "^onedrive-linker-v",
-        "asset": "OneDriveLinker\.exe$"
+        "asset": "OneDriveLinker\\.exe$"
       }
     },
     {
@@ -128,7 +128,7 @@
       "release": {
         "repo": "JerryT2T/jerry-tools-downloads",
         "tag": "^anno-multiplayer-mod-v",
-        "asset": "\.zip$",
+        "asset": "\\.zip$",
         "prerelease": true,
         "label": "Mod"
       }
@@ -145,7 +145,7 @@
       "release": {
         "repo": "JerryT2T/jerry-tools-downloads",
         "tag": "^paladins-macros-v",
-        "asset": "\.zip$"
+        "asset": "\\.zip$"
       }
     },
     {
@@ -160,7 +160,7 @@
       "release": {
         "repo": "JerryT2T/jerry-tools-downloads",
         "tag": "^hll-overlay-v",
-        "asset": "Setup.*\.exe$",
+        "asset": "Setup.*\\.exe$",
         "prerelease": true
       }
     },
