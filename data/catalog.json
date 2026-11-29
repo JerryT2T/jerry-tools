@@ -6,16 +6,18 @@
       "description": "Verse Companion – unofficial fan tool for Star Citizen: Verse News, codex, hangar and loadout tools. Not affiliated with the Cloud Imperium group of companies.",
       "icon": "/crawled/verse-companion-icon.png",
       "image": "/crawled/verse-companion-og.png",
-      "version": "v0.111.1",
-      "released": "2026-11-27T22:03:19Z",
-      "prerelease": true,
-      "releaseUrl": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.111.1",
+      "version": "v0.107.0",
+      "released": "2026-11-08T20:53:39Z",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.107.0",
       "releaseCount": 12,
       "download": {
-        "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/download/v0.111.1/SCC-Standalone-Setup-v0.111.1.exe",
-        "name": "SCC-Standalone-Setup-v0.111.1.exe",
-        "size": 641469945,
-        "label": "Desktop-App"
+        "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/download/v0.107.0/SCC-Standalone-Setup-v0.107.0.exe",
+        "name": "SCC-Standalone-Setup-v0.107.0.exe",
+        "size": 485417780,
+        "label": "Desktop-App",
+        "channel": "stable",
+        "sha256": "2164a8fd77a176d51ff953b6c90b95a0ee38149cd619921972e98c39ab581da0"
       },
       "releases": [
         {
@@ -74,7 +76,8 @@
           "pre": false,
           "summary": "Der Wechsel auf \"Input Actions\" ruckelte — beim ersten Mal deutlich, danach als Mikroruckler. Ursache war nicht JavaScript, sondern reine…"
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "hatchit": {
       "id": "hatchit",
@@ -103,10 +106,12 @@
       "releaseUrl": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/tag/v0.4.0",
       "releaseCount": 5,
       "download": {
-        "url": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/download/v0.4.0/astro-profile-switcher.exe",
+        "url": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/latest/download/astro-profile-switcher.exe",
         "name": "astro-profile-switcher.exe",
         "size": 671232,
-        "label": ""
+        "label": "",
+        "channel": "stable",
+        "sha256": "1dce4e28c22888e5442eabe0f0b377f5a5b1baa823466ab1f32031949000b55e"
       },
       "releases": [
         {
@@ -144,7 +149,8 @@
           "pre": false,
           "summary": ""
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "disk-performance-analyzer": {
       "id": "disk-performance-analyzer",
@@ -164,10 +170,12 @@
       "releaseUrl": "https://github.com/JerryT2T/diskPerformanceAnalyzer/releases/tag/v0.3.0",
       "releaseCount": 3,
       "download": {
-        "url": "https://github.com/JerryT2T/diskPerformanceAnalyzer/releases/download/v0.3.0/DiskPerformanceAnalyzer-0.3.0-win-x64.zip",
+        "url": "https://github.com/JerryT2T/diskPerformanceAnalyzer/releases/latest/download/DiskPerformanceAnalyzer-0.3.0-win-x64.zip",
         "name": "DiskPerformanceAnalyzer-0.3.0-win-x64.zip",
         "size": 43106636,
-        "label": ""
+        "label": "",
+        "channel": "stable",
+        "sha256": "224ec08e69d9b8ac18b1c9eb829d8c35ef4eb9dbe8476413afaf4e3e2c5ed3af"
       },
       "releases": [
         {
@@ -191,7 +199,8 @@
           "pre": false,
           "summary": ""
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "auto-unpack-downloads": {
       "id": "auto-unpack-downloads",
@@ -204,7 +213,9 @@
         "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/auto-unpack-downloads-v1.0.0/AutoUnpackDownloads-1.0.0-win-x64.zip",
         "name": "AutoUnpackDownloads-1.0.0-win-x64.zip",
         "size": 1373670,
-        "label": ""
+        "label": "",
+        "channel": "stable",
+        "sha256": "e9b2b2475180b83f46a228d6d5f38b32e5a3a00ec995a654067036ab66e2c0c4"
       },
       "releases": [
         {
@@ -214,7 +225,8 @@
           "pre": false,
           "summary": ""
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "onedrive-linker": {
       "id": "onedrive-linker",
@@ -227,7 +239,9 @@
         "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/onedrive-linker-v1.1.0/OneDriveLinker.exe",
         "name": "OneDriveLinker.exe",
         "size": 71647966,
-        "label": ""
+        "label": "",
+        "channel": "stable",
+        "sha256": "9ba74b21805d343069b930d6b5c8a79a8456c549653d4dedd02034be45cfaf1d"
       },
       "releases": [
         {
@@ -237,7 +251,8 @@
           "pre": false,
           "summary": "Links any local folder into OneDrive via a symbolic link. Single self-contained EXE; SHA-256 checksum attached."
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "anno-multiplayer-mod": {
       "id": "anno-multiplayer-mod",
@@ -250,7 +265,9 @@
         "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/anno-multiplayer-mod-v0.22.4/Entwined-TMM-0.22.4.zip",
         "name": "Entwined-TMM-0.22.4.zip",
         "size": 6325781,
-        "label": "Mod"
+        "label": "Mod",
+        "channel": "prerelease",
+        "sha256": "3dd8b7e158e46c775649c93eb09b01efd529fd7d6660395c4d3cc49b127419e3"
       },
       "releases": [
         {
@@ -260,7 +277,8 @@
           "pre": true,
           "summary": "Unofficial Anno 1800 multiplayer mod, test build. Unzip the folder into Documents\\Anno 1800\\mods."
         }
-      ]
+      ],
+      "channel": "prerelease"
     },
     "paladins-macros": {
       "id": "paladins-macros",
@@ -273,7 +291,9 @@
         "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/paladins-macros-v0.1.0/PaladinsMacros-0.1.0.zip",
         "name": "PaladinsMacros-0.1.0.zip",
         "size": 60416,
-        "label": ""
+        "label": "",
+        "channel": "stable",
+        "sha256": "86e52a760ad087ec18812834c27e8daa0a665284b41db7fc4c1b1efc01348949"
       },
       "releases": [
         {
@@ -283,7 +303,8 @@
           "pre": false,
           "summary": ""
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "hll-overlay": {
       "id": "hll-overlay",
@@ -296,7 +317,9 @@
         "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/hll-overlay-v0.15.0/HLL-Artillery-Overlay-Setup-0.15.0.exe",
         "name": "HLL-Artillery-Overlay-Setup-0.15.0.exe",
         "size": 98786808,
-        "label": ""
+        "label": "",
+        "channel": "prerelease",
+        "sha256": "b26add22dd72c8924d46853f391f1384b420be80cef5854d0c0d80d1ceb30e96"
       },
       "releases": [
         {
@@ -306,7 +329,8 @@
           "pre": true,
           "summary": "Screen-reading artillery calculator overlay for Hell Let Loose. Windows installer."
         }
-      ]
+      ],
+      "channel": "prerelease"
     },
     "squadline": {
       "id": "squadline"
@@ -391,7 +415,8 @@
           "pre": false,
           "summary": "All reusable patterns (LLM JSON parsing, panel registration, config helpers, entity serialization) now come from the ha-customapps shared…"
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "ha-youtube-music": {
       "id": "ha-youtube-music",
@@ -402,7 +427,7 @@
       "license": "MIT",
       "stars": 1,
       "created": "2026-03-16T13:00:36Z",
-      "pushed": "2026-10-20T13:07:55Z",
+      "pushed": "2026-11-29T09:48:23Z",
       "hacs": true,
       "intro": "Custom Home Assistant integration for browsing YouTube Music, playing results on compatible media players, and controlling playback from a sidebar app and Lovelace widget.",
       "icon": "/crawled/ha-youtube-music-icon.png",
@@ -468,7 +493,8 @@
           "pre": false,
           "summary": "Each target media player now gets its own independent playback stream with separate queue, history, autoplay, shuffle, and repeat mode. P…"
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "ha-customapps": {
       "id": "ha-customapps",
@@ -479,7 +505,7 @@
       "license": "MIT",
       "stars": 0,
       "created": "2026-04-07T17:18:03Z",
-      "pushed": "2026-10-20T13:05:15Z",
+      "pushed": "2026-11-29T09:48:18Z",
       "hacs": false,
       "intro": "Shared framework for building Home Assistant custom integrations, companion add-ons, and sidebar dashboard panels.",
       "version": "v0.3.0",
@@ -516,7 +542,8 @@
           "pre": false,
           "summary": "In your HA integration manifest.json:"
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "ha-finance": {
       "id": "ha-finance",
@@ -533,7 +560,7 @@
       "license": "MIT",
       "stars": 1,
       "created": "2026-03-24T15:31:35Z",
-      "pushed": "2026-11-08T18:27:35Z",
+      "pushed": "2026-11-29T09:48:33Z",
       "hacs": true,
       "intro": "Your personal finance command center — right inside Home Assistant.",
       "icon": "/crawled/ha-finance-icon.svg",
@@ -599,7 +626,8 @@
           "pre": false,
           "summary": "The Household tab runs on the household cycle instead of the calendar month (cycle starts at the highest income, or another person's high…"
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "ha-bcontroller": {
       "id": "ha-bcontroller",
@@ -617,7 +645,7 @@
       "license": "MIT",
       "stars": 0,
       "created": "2026-04-09T19:21:43Z",
-      "pushed": "2026-10-20T13:04:30Z",
+      "pushed": "2026-11-29T09:48:11Z",
       "hacs": true,
       "intro": "Autonomous crypto spot trading for Home Assistant using Claude AI.",
       "icon": "/crawled/ha-bcontroller-icon.png",
@@ -634,7 +662,8 @@
           "pre": false,
           "summary": "Initial release — autonomous crypto spot trading integration for Home Assistant."
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "dotclaude": {
       "id": "dotclaude",
@@ -645,14 +674,14 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-11-29T00:44:10Z",
+      "pushed": "2026-11-29T09:47:46Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.362.1",
       "released": "2026-11-07T23:47:32Z",
       "prerelease": false,
       "releaseUrl": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.362.1",
-      "releaseCount": 100,
+      "releaseCount": 302,
       "releases": [
         {
           "tag": "v0.362.1",
@@ -710,7 +739,8 @@
           "pre": false,
           "summary": "A queued ship card no longer asks \"weiter in <branch>?\". A kept ship whose summary carries do-ship's (Queue n/N) suffix now renders the p…"
         }
-      ]
+      ],
+      "channel": "stable"
     }
   }
 }

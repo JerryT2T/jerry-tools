@@ -17,6 +17,7 @@ if (ALL) allow.items.push(...(await readJson('catalog/candidates.local.json', { 
 const DATA = ALL ? '.preview/data' : 'data';
 const crawled = (await readJson(`${DATA}/catalog.json`, { items: {} })).items;
 const status = await readJson(`${DATA}/status.json`, {});
+const crawledAt = status._meta?.crawledAt || new Date().toISOString(); // last successful crawl, not build time
 
 // UI strings per language (src/i18n.json). German is the source; T/LANG switch per rendered page.
 const I18N = JSON.parse(await readFile(path.join(ROOT, 'src/i18n.json'), 'utf8'));
@@ -104,13 +105,14 @@ function actions(it) {
   const a = [];
   const btn = (href, label, kind, ic, extra = '') => `<a class="btn ${kind}" href="${esc(href)}" rel="noopener" target="_blank" ${extra}>${ICONS[ic]}<span>${label}</span></a>`;
   if (it.website) a.push(btn(it.website, esc(T.open), 'pri', 'open'));
-  if (it.download) a.push(btn(it.download.url, `${esc(T.download)} ${esc(it.version || '')}`.trim(), it.website ? 'sec' : 'pri', 'dl', `title="${esc(it.download.name)} · ${fmtSize(it.download.size)}"`));
+  if (it.download) a.push(btn(it.download.url, `${esc(T.download)} ${esc(it.version || '')}`.trim() + (it.download.channel && it.download.channel !== 'stable' ? ` <em class="ch">${esc(T[it.download.channel] || it.download.channel)}</em>` : ''), it.website ? 'sec' : 'pri', 'dl', `title="${esc(it.download.name)} · ${fmtSize(it.download.size)}"`));
   if (it.hacsUrl) a.push(btn(it.hacsUrl, esc(T.hacs), a.length ? 'sec' : 'pri', 'ha'));
   if (it.repoUrl) a.push(btn(it.repoUrl, 'GitHub', a.length ? 'ghost' : 'pri', 'gh'));
   if (it.privateRepoUrl) a.push(btn(it.privateRepoUrl, `GitHub ${ICONS.lock}`, a.length ? "ghost" : "pri", "gh", `title="${esc(T.privRepo)}"`));
   if (!a.length) a.push(`<span class="priv">${ICONS.lock}${esc(T.privOnly)}</span>`);
   const notes = [];
   if (it.download) notes.push(`${esc(it.download.name.split('.').pop().toUpperCase())} · ${fmtSize(it.download.size)} · ${esc(T.dlNote)}`);
+  if (it.download?.sha256) notes.push(`<span class="sha" dir="ltr" title="SHA-256 ${esc(it.download.sha256)}">SHA-256 <code>${esc(it.download.sha256.slice(0, 12))}…</code></span>`);
   if (it.privateRepoUrl) notes.push(esc(T.privRepo));
   if (it.risk) notes.push(esc(T.risk));
   if (it.note) notes.push(`<bdi>${esc(it.note)}</bdi>`);
@@ -224,7 +226,7 @@ ${feats.length ? `<section class="wrap feats" aria-label="Highlights">${feats.ma
 </main>
 <footer class="wrap foot">
   <p>${esc(T.foot)}${T.descNote ? ` ${esc(T.descNote)}` : ''}</p>
-  <p><a href="${cvPath(LANG)}">${esc(T.cvView)}</a> · <a href="/feed.xml">Feed</a> · <a href="https://github.com/${HANDLE}" rel="noopener" target="_blank">GitHub</a> · ${esc(T.asOf)} ${esc(fmtDate(new Date().toISOString()))}</p>
+  <p><a href="${cvPath(LANG)}">${esc(T.cvView)}</a> · <a href="/feed.xml">Feed</a> · <a href="https://github.com/${HANDLE}" rel="noopener" target="_blank">GitHub</a> · ${esc(T.asOf)} ${esc(fmtDate(crawledAt))}</p>
 </footer>
 <script>${JS}</script>
 </body></html>`;

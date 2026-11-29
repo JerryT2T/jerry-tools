@@ -27,9 +27,21 @@ Add an entry to `catalog/allowlist.json` with `"approved": true` and push. Only 
   "release": { "repo": "JerryT2T/my-tool", "asset": "\.exe$" } }
 ```
 
-Fields: `website` (live URL, health-checked), `repo` (public repo to crawl), `release` (`repo`, `asset` regex, optional `tag` regex, `prerelease`, `label`), `since` (YYYY-MM, for private projects), `about` (one line, only when nothing public can be crawled), `game` (the game a games item belongs to, shown as a label), `privateRepo` (`owner/name` of an approved private repo: linked with a lock and a 404 note, never crawled), `stage`, `risk`, `featured`.
+Fields: `website` (live URL, health-checked), `repo` (public repo to crawl), `release` (`repo`, `asset` regex, optional `tag` regex, `prerelease`, `manifest`, `label`; see Releases below), `since` (YYYY-MM, for private projects), `about` (one line, only when nothing public can be crawled), `game` (the game a games item belongs to, shown as a label), `privateRepo` (`owner/name` of an approved private repo: linked with a lock and a 404 note, never crawled), `stage`, `risk`, `featured`.
 
 Private repositories are never crawled and never linked; they appear as "private, showcase only".
+
+## Releases and downloads
+
+Per item the crawler reads all release pages of `release.repo` (paginated, drafts ignored) and picks the **highest available channel**: a stable release wins, else the newest beta, else the newest alpha. Within a channel the highest SemVer wins (tag prefixes such as `hll-overlay-v` or `alpha/v` are stripped). The channel comes from the tag prefix (`alpha/`, `beta/`, `stable/`), else the GitHub prerelease flag.
+
+- `release.prerelease`: **allow a prerelease when no stable release exists.** Without it, prereleases are never offered. A stable release always wins over it.
+- `release.manifest` (default `latest.json`): if the chosen release has this asset, its `version` and `channel` are used, and its `assets[].sha256` as hash fallback.
+- Stable and the repo own "latest" release (repo without a `tag` filter): the button links `/releases/latest/download/<asset>`. Otherwise the versioned URL; prereleases show a channel label on the button.
+- If the chosen release has no asset matching `asset`, the download is removed (no stale link) and the status shows "partial".
+- SHA-256 under the button: asset `digest` from the API, else `SHA256SUMS.txt`, else `latest.json`.
+- Link check uses HEAD (ranged GET fallback), never a full download.
+- Footer "as of" is the last successful crawl (`_meta.crawledAt` in `data/status.json`).
 
 ## Local
 

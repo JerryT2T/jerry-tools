@@ -54,6 +54,71 @@ async function gh(apiPath) {
   return res.json();
 }
 
+// All pages of a list endpoint (per_page=100, follows the Link header).
+async function ghAll(apiPath, maxPages = 10) {
+  const out = [];
+  let url = `https://api.github.com/${apiPath}${apiPath.includes('?') ? '&' : '?'}per_page=100`;
+  for (let page = 0; url && page < maxPages; page++) {
+    const res = await fetchT(url, { headers: { accept: 'application/vnd.github+json', ...(TOKEN ? { authorization: `Bearer ${TOKEN}` } : {}) } });
+    if (res.status === 404) return page === 0 ? null : out;
+    if (!res.ok) throw new Error(`GitHub ${apiPath}: ${res.status}`);
+    out.push(...(await res.json()));
+    url = /<([^>]+)>;\s*rel="next"/.exec(res.headers.get('link') || '')?.[1] || null;
+  }
+  return out;
+}
+
+// ---------- versions and channels ----------
+// Strips tag prefixes such as `hll-overlay-v` or `alpha/v` and parses SemVer (patch optional).
+function parseVer(tag) {
+  const m = /(\d+)\.(\d+)(?:\.(\d+))?(?:-([0-9A-Za-z.-]+))?/.exec(tag.replace(/^.*?v(?=\d)/, ''));
+  return m ? { n: [+m[1], +m[2], +(m[3] || 0)], pre: m[4] ? m[4].split('.') : [] } : { n: [0, 0, 0], pre: [] };
+}
+function cmpVer(a, b) {
+  for (let i = 0; i < 3; i++) if (a.n[i] !== b.n[i]) return a.n[i] - b.n[i];
+  if (!a.pre.length || !b.pre.length) return b.pre.length - a.pre.length; // release > prerelease
+  for (let i = 0; i < Math.max(a.pre.length, b.pre.length); i++) {
+    const x = a.pre[i], y = b.pre[i];
+    if (x === undefined) return -1;
+    if (y === undefined) return 1;
+    if (x === y) continue;
+    const nx = /^\d+$/.test(x), ny = /^\d+$/.test(y);
+    if (nx && ny) return +x - +y;
+    if (nx !== ny) return nx ? -1 : 1;
+    return x < y ? -1 : 1;
+  }
+  return 0;
+}
+const RANK = { stable: 3, beta: 2, alpha: 1, prerelease: 0 };
+// Channel from the tag prefix (alpha/, beta/, stable/), else from the prerelease flag.
+function channelOf(rel) {
+  const m = /^(alpha|beta|stable)\//i.exec(rel.tag_name);
+  if (m) return m[1].toLowerCase();
+  return rel.prerelease ? 'prerelease' : 'stable';
+}
+// Highest channel that exists wins (stable > beta > alpha), newest SemVer within it.
+// Prereleases are only considered when the allowlist sets release.prerelease (= "allow when no stable exists").
+function pickRelease(list, allowPre) {
+  const cands = list.filter((x) => !x.draft && (allowPre || channelOf(x) === 'stable'));
+  cands.sort((a, b) => (RANK[channelOf(b)] - RANK[channelOf(a)]) || cmpVer(parseVer(b.tag_name), parseVer(a.tag_name)) || (b.published_at || '').localeCompare(a.published_at || ''));
+  return cands[0] || null;
+}
+async function fetchText(url) {
+  try { const r = await fetchT(url, {}, 15000); return r.ok ? await r.text() : null; } catch { return null; }
+}
+// SHA-256 of an asset: API digest, else SHA256SUMS.txt, else the release's latest.json manifest.
+async function sha256For(asset, assets, manifest) {
+  const d = /^sha256:([0-9a-f]{64})$/i.exec(asset.digest || '');
+  if (d) return d[1].toLowerCase();
+  const sums = assets.find((a) => /^sha256sums(\.txt)?$/i.test(a.name));
+  if (sums) {
+    const hit = (await fetchText(sums.browser_download_url) || '').split(/\r?\n/).map((l) => /^([0-9a-f]{64})\s+\*?(.+)$/i.exec(l.trim())).find((m) => m && m[2] === asset.name);
+    if (hit) return hit[1].toLowerCase();
+  }
+  const m = manifest?.assets?.find((a) => a.name === asset.name && /^[0-9a-f]{64}$/i.test(a.sha256 || ''));
+  return m ? m.sha256.toLowerCase() : '';
+}
+
 // ---------- text helpers ----------
 function decode(s) {
   return s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
@@ -143,6 +208,20 @@ async function check(url) {
   }
 }
 
+// Link check without downloading the binary: HEAD (redirects followed), else a 1-byte ranged GET.
+async function checkLink(url) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      let res = await fetchT(url, { method: 'HEAD' }, 15000);
+      if (res.status >= 400) res = await fetchT(url, { method: 'GET', headers: { range: 'bytes=0-0' } }, 15000);
+      res.body?.cancel?.().catch(() => {});
+      if (res.status < 400) return true;
+    } catch {}
+    if (attempt === 0) await new Promise((r) => setTimeout(r, 5000));
+  }
+  return false;
+}
+
 // ---------- per item ----------
 async function crawlItem(item) {
   const out = { id: item.id };
@@ -197,25 +276,40 @@ async function crawlItem(item) {
   // Public repos without an explicit release config still get their latest version and notes.
   const relCfg = item.release || (item.repo && status.repo ? { repo: item.repo } : null);
   if (relCfg) {
-    const rel = await gh(`repos/${relCfg.repo}/releases?per_page=100`);
+    const rel = await ghAll(`repos/${relCfg.repo}/releases`);
     const tagRe = relCfg.tag ? new RegExp(relCfg.tag) : null;
-    const list = (rel || []).filter((x) => !x.draft && (relCfg.prerelease || !x.prerelease) && (!tagRe || tagRe.test(x.tag_name)));
-    if (list[0]) {
-      const latest = list[0];
+    const list = (rel || []).filter((x) => !x.draft && (relCfg.prerelease || channelOf(x) === 'stable') && (!tagRe || tagRe.test(x.tag_name)));
+    const latest = pickRelease(list, !!relCfg.prerelease);
+    if (latest) {
+      const manifestAsset = latest.assets.find((a) => a.name.toLowerCase() === (relCfg.manifest || 'latest.json').toLowerCase());
+      let manifest = null;
+      if (manifestAsset) { try { manifest = JSON.parse(await fetchText(manifestAsset.browser_download_url)); } catch {} }
       const asset = relCfg.asset ? latest.assets.find((a) => new RegExp(relCfg.asset, 'i').test(a.name)) : null;
-      out.version = latest.tag_name.replace(/^.*?v(?=\d)/, 'v');
+      out.version = manifest?.version ? `v${String(manifest.version).replace(/^v/, '')}` : latest.tag_name.replace(/^.*?v(?=\d)/, 'v');
       out.released = latest.published_at;
       out.prerelease = latest.prerelease;
+      out.channel = /^(alpha|beta|stable)$/.test(manifest?.channel || '') ? manifest.channel : channelOf(latest);
       out.releaseUrl = latest.html_url;
-      out.releaseCount = list.length; // capped at 100 by the API page size
+      out.releaseCount = list.length;
       if (asset) {
-        out.download = { url: asset.browser_download_url, name: asset.name, size: asset.size, label: relCfg.label || '' };
-        const h = await check(asset.browser_download_url.replace('/download/', '/download/'));
-        status.download = h.up;
-      } else if (relCfg.asset) status.download = false;
+        // Stable AND the repo's own "latest" release: stable URL. Otherwise the versioned URL.
+        let url = asset.browser_download_url;
+        if (!latest.prerelease && out.channel === 'stable' && !relCfg.tag) { // shared repos (tag filter) have a meaningless repo-wide latest
+          const repoLatest = await gh(`repos/${relCfg.repo}/releases/latest`).catch(() => null);
+          if (repoLatest?.id === latest.id) url = `https://github.com/${relCfg.repo}/releases/latest/download/${encodeURIComponent(asset.name)}`;
+        }
+        out.download = { url, name: asset.name, size: asset.size, label: relCfg.label || '', channel: out.channel, sha256: await sha256For(asset, latest.assets, manifest) };
+        status.download = await checkLink(url);
+      } else {
+        out.download = null; // the chosen release has no matching asset: the old link must go
+        if (relCfg.asset) status.download = false;
+      }
       out.releases = list.slice(0, 8).map((x) => ({
         tag: x.tag_name.replace(/^.*?v(?=\d)/, 'v'), date: x.published_at, url: x.html_url, pre: x.prerelease, summary: summarize(x.body),
       }));
+    } else if (rel) {
+      out.download = null;
+      if (relCfg.asset) status.download = false;
     }
   }
 
@@ -239,11 +333,15 @@ for (const [item, r] of results) {
   }
   // A transient fetch error must not erase what we knew: merge over previous values.
   catalog.items[item.id] = { ...(prevCatalog.items?.[item.id] || {}), ...Object.fromEntries(Object.entries(r.out).filter(([, v]) => v !== undefined && v !== null && v !== '')) };
+  if (r.out.download === null) delete catalog.items[item.id].download; // never keep a stale download
   const prev = prevStatus[item.id];
   const since = prev && prev.state === r.state ? prev.since : new Date().toISOString();
   status[item.id] = { state: r.state, since, checks: r.checks };
   if (prev && prev.state !== r.state) console.log(`status ${item.id}: ${prev.state} -> ${r.state}`);
 }
+
+// Footer "as of": time of this successful crawl.
+status._meta = { crawledAt: new Date().toISOString() };
 
 const body = JSON.stringify(catalog, null, 2) + '\n';
 const hash = createHash('sha256').update(body).digest('hex').slice(0, 12);
