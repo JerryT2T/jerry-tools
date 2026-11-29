@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [0.6.0] — 2026-11-29
+
+### Added
+- Squadline links its private GitHub repo for collaborators, with a lock and a note that others will see a 404.
+
 ## [0.5.0] — 2026-11-29
 
 ### Added
