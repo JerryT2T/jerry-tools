@@ -6,18 +6,27 @@
       "description": "Verse Companion – unofficial fan tool for Star Citizen: Verse News, codex, hangar and loadout tools. Not affiliated with the Cloud Imperium group of companies.",
       "icon": "/crawled/verse-companion-icon.png",
       "image": "/crawled/verse-companion-og.png",
-      "version": "v0.111.1",
-      "released": "2026-11-27T22:03:19Z",
-      "prerelease": true,
-      "releaseUrl": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.111.1",
-      "releaseCount": 12,
+      "version": "v0.111.0",
+      "released": "2026-11-29T10:08:30Z",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.111.0",
+      "releaseCount": 13,
       "download": {
-        "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/download/v0.111.1/SCC-Standalone-Setup-v0.111.1.exe",
-        "name": "SCC-Standalone-Setup-v0.111.1.exe",
-        "size": 641469945,
-        "label": "Desktop-App"
+        "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/download/v0.111.0/SCC-Standalone-Setup-v0.111.0.exe",
+        "name": "SCC-Standalone-Setup-v0.111.0.exe",
+        "size": 488799723,
+        "label": "Desktop-App",
+        "channel": "stable",
+        "sha256": "bbd51d616500cd3713bb7d6642ecd98270d9a9f5a7fc26d2981d2c0801e33eff"
       },
       "releases": [
+        {
+          "tag": "v0.111.0",
+          "date": "2026-11-29T10:08:30Z",
+          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.111.0",
+          "pre": false,
+          "summary": "HQ: equipped gear (undersuit, helmet, weapons, tools) is read from Game.log (AttachmentReceived) and sent with the live state — no screen…"
+        },
         {
           "tag": "v0.111.1",
           "date": "2026-11-27T22:03:19Z",
@@ -66,15 +75,9 @@
           "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.50.0",
           "pre": false,
           "summary": "Neben dem App-Logo sitzt ein kleines Abzeichen, das zeigt, wenn ein Update laedt oder bereitsteht. Bewusst kein Popup und kein Fenster: S…"
-        },
-        {
-          "tag": "v0.49.2",
-          "date": "2026-08-29T22:30:18Z",
-          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.49.2",
-          "pre": false,
-          "summary": "Der Wechsel auf \"Input Actions\" ruckelte — beim ersten Mal deutlich, danach als Mikroruckler. Ursache war nicht JavaScript, sondern reine…"
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "hatchit": {
       "id": "hatchit",
@@ -95,7 +98,7 @@
       "topics": [],
       "stars": 0,
       "created": "2026-10-28T15:35:20Z",
-      "pushed": "2026-11-24T22:21:11Z",
+      "pushed": "2026-11-29T11:41:58Z",
       "hacs": false,
       "version": "v0.4.0",
       "released": "2026-11-24T22:21:12Z",
@@ -103,10 +106,12 @@
       "releaseUrl": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/tag/v0.4.0",
       "releaseCount": 5,
       "download": {
-        "url": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/download/v0.4.0/astro-profile-switcher.exe",
+        "url": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/latest/download/astro-profile-switcher.exe",
         "name": "astro-profile-switcher.exe",
         "size": 671232,
-        "label": ""
+        "label": "",
+        "channel": "stable",
+        "sha256": "1dce4e28c22888e5442eabe0f0b377f5a5b1baa823466ab1f32031949000b55e"
       },
       "releases": [
         {
@@ -144,7 +149,9 @@
           "pre": false,
           "summary": ""
         }
-      ]
+      ],
+      "channel": "stable",
+      "intro": "Download repository for Astro Profile Switcher. It contains only release builds, no source code (source: private repository). Releases here are immutable: once published, files never change."
     },
     "disk-performance-analyzer": {
       "id": "disk-performance-analyzer",
@@ -155,7 +162,7 @@
       "license": "MIT",
       "stars": 0,
       "created": "2026-09-18T14:40:28Z",
-      "pushed": "2026-10-20T13:01:25Z",
+      "pushed": "2026-11-29T13:29:38Z",
       "hacs": false,
       "intro": "Task-Manager-style disk activity monitor for Windows and Linux: see how busy each physical disk is — requests per second and throughput — and which processes and files are causing it. Not a capacity tool; it never counts gigabytes.",
       "version": "v0.3.0",
@@ -167,7 +174,9 @@
         "url": "https://github.com/JerryT2T/diskPerformanceAnalyzer/releases/download/v0.3.0/DiskPerformanceAnalyzer-0.3.0-win-x64.zip",
         "name": "DiskPerformanceAnalyzer-0.3.0-win-x64.zip",
         "size": 43106636,
-        "label": ""
+        "label": "",
+        "channel": "stable",
+        "sha256": "224ec08e69d9b8ac18b1c9eb829d8c35ef4eb9dbe8476413afaf4e3e2c5ed3af"
       },
       "releases": [
         {
@@ -191,53 +200,60 @@
           "pre": false,
           "summary": ""
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "auto-unpack-downloads": {
       "id": "auto-unpack-downloads",
       "version": "v1.0.0",
-      "released": "2026-11-29T00:48:58Z",
+      "released": "2026-11-29T09:57:07Z",
       "prerelease": false,
-      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/auto-unpack-downloads-v1.0.0",
+      "releaseUrl": "https://github.com/JerryT2T/AutoUnpackDownloads-releases/releases/tag/v1.0.0",
       "releaseCount": 1,
       "download": {
-        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/auto-unpack-downloads-v1.0.0/AutoUnpackDownloads-1.0.0-win-x64.zip",
-        "name": "AutoUnpackDownloads-1.0.0-win-x64.zip",
-        "size": 1373670,
-        "label": ""
+        "url": "https://github.com/JerryT2T/AutoUnpackDownloads-releases/releases/latest/download/AutoUnpackDownloads-x64.exe",
+        "name": "AutoUnpackDownloads-x64.exe",
+        "size": 3130368,
+        "label": "",
+        "channel": "stable",
+        "sha256": "b7eb79673d5dd4bc9431d3646bdc95ddb3da3b8e1a970b01e83e6137d064a106"
       },
       "releases": [
         {
           "tag": "v1.0.0",
-          "date": "2026-11-29T00:48:58Z",
-          "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/auto-unpack-downloads-v1.0.0",
+          "date": "2026-11-29T09:57:07Z",
+          "url": "https://github.com/JerryT2T/AutoUnpackDownloads-releases/releases/tag/v1.0.0",
           "pre": false,
-          "summary": ""
+          "summary": "AutoUnpackDownloads 1.0.0 (stable)"
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "onedrive-linker": {
       "id": "onedrive-linker",
       "version": "v1.1.0",
-      "released": "2026-11-29T00:49:14Z",
+      "released": "2026-11-29T09:59:18Z",
       "prerelease": false,
-      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/onedrive-linker-v1.1.0",
+      "releaseUrl": "https://github.com/JerryT2T/OneDriveLinker-releases/releases/tag/v1.1.0",
       "releaseCount": 1,
       "download": {
-        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/onedrive-linker-v1.1.0/OneDriveLinker.exe",
-        "name": "OneDriveLinker.exe",
-        "size": 71647966,
-        "label": ""
+        "url": "https://github.com/JerryT2T/OneDriveLinker-releases/releases/latest/download/OneDriveLinker-x64.exe",
+        "name": "OneDriveLinker-x64.exe",
+        "size": 71647978,
+        "label": "",
+        "channel": "stable",
+        "sha256": "d9f3a3ed7bd9e4f8702d348d1515a1f1798458e0d86e0f545de8602cb998cb09"
       },
       "releases": [
         {
           "tag": "v1.1.0",
-          "date": "2026-11-29T00:49:14Z",
-          "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/onedrive-linker-v1.1.0",
+          "date": "2026-11-29T09:59:18Z",
+          "url": "https://github.com/JerryT2T/OneDriveLinker-releases/releases/tag/v1.1.0",
           "pre": false,
-          "summary": "Links any local folder into OneDrive via a symbolic link. Single self-contained EXE; SHA-256 checksum attached."
+          "summary": "OneDriveLinker 1.1.0 (stable)"
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "anno-multiplayer-mod": {
       "id": "anno-multiplayer-mod",
@@ -250,7 +266,9 @@
         "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/anno-multiplayer-mod-v0.22.4/Entwined-TMM-0.22.4.zip",
         "name": "Entwined-TMM-0.22.4.zip",
         "size": 6325781,
-        "label": "Mod"
+        "label": "Mod",
+        "channel": "prerelease",
+        "sha256": "3dd8b7e158e46c775649c93eb09b01efd529fd7d6660395c4d3cc49b127419e3"
       },
       "releases": [
         {
@@ -260,53 +278,60 @@
           "pre": true,
           "summary": "Unofficial Anno 1800 multiplayer mod, test build. Unzip the folder into Documents\\Anno 1800\\mods."
         }
-      ]
+      ],
+      "channel": "prerelease"
     },
     "paladins-macros": {
       "id": "paladins-macros",
       "version": "v0.1.0",
-      "released": "2026-11-29T00:49:17Z",
+      "released": "2026-11-29T09:56:33Z",
       "prerelease": false,
-      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/paladins-macros-v0.1.0",
+      "releaseUrl": "https://github.com/JerryT2T/paladins-macros-releases/releases/tag/v0.1.0",
       "releaseCount": 1,
       "download": {
-        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/paladins-macros-v0.1.0/PaladinsMacros-0.1.0.zip",
-        "name": "PaladinsMacros-0.1.0.zip",
-        "size": 60416,
-        "label": ""
+        "url": "https://github.com/JerryT2T/paladins-macros-releases/releases/latest/download/PaladinsMacros-x64.exe",
+        "name": "PaladinsMacros-x64.exe",
+        "size": 105472,
+        "label": "",
+        "channel": "stable",
+        "sha256": "656e8b944729e8531835bd55c105a8ef730b61957f2e6e93315d21cf88f1bff3"
       },
       "releases": [
         {
           "tag": "v0.1.0",
-          "date": "2026-11-29T00:49:17Z",
-          "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/paladins-macros-v0.1.0",
+          "date": "2026-11-29T09:56:33Z",
+          "url": "https://github.com/JerryT2T/paladins-macros-releases/releases/tag/v0.1.0",
           "pre": false,
-          "summary": ""
+          "summary": "Paladins Macros 0.1.0 (stable)"
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "hll-overlay": {
       "id": "hll-overlay",
       "version": "v0.15.0",
-      "released": "2026-11-29T00:49:38Z",
+      "released": "2026-11-29T10:02:07Z",
       "prerelease": true,
-      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/hll-overlay-v0.15.0",
+      "releaseUrl": "https://github.com/JerryT2T/hll-overlay-releases/releases/tag/v0.15.0",
       "releaseCount": 1,
       "download": {
-        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/hll-overlay-v0.15.0/HLL-Artillery-Overlay-Setup-0.15.0.exe",
-        "name": "HLL-Artillery-Overlay-Setup-0.15.0.exe",
-        "size": 98786808,
-        "label": ""
+        "url": "https://github.com/JerryT2T/hll-overlay-releases/releases/download/v0.15.0/HLL-Overlay-Setup-x64.exe",
+        "name": "HLL-Overlay-Setup-x64.exe",
+        "size": 98786437,
+        "label": "",
+        "channel": "alpha",
+        "sha256": "a057b2e81ed0b75b955ae9be4b6294a595b3e169780736a2bf2faf0b7ef8336a"
       },
       "releases": [
         {
           "tag": "v0.15.0",
-          "date": "2026-11-29T00:49:38Z",
-          "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/hll-overlay-v0.15.0",
+          "date": "2026-11-29T10:02:07Z",
+          "url": "https://github.com/JerryT2T/hll-overlay-releases/releases/tag/v0.15.0",
           "pre": true,
-          "summary": "Screen-reading artillery calculator overlay for Hell Let Loose. Windows installer."
+          "summary": "HLL Overlay 0.15.0 (alpha)"
         }
-      ]
+      ],
+      "channel": "alpha"
     },
     "squadline": {
       "id": "squadline"
@@ -391,7 +416,8 @@
           "pre": false,
           "summary": "All reusable patterns (LLM JSON parsing, panel registration, config helpers, entity serialization) now come from the ha-customapps shared…"
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "ha-youtube-music": {
       "id": "ha-youtube-music",
@@ -402,7 +428,7 @@
       "license": "MIT",
       "stars": 1,
       "created": "2026-03-16T13:00:36Z",
-      "pushed": "2026-10-20T13:07:55Z",
+      "pushed": "2026-11-29T13:22:23Z",
       "hacs": true,
       "intro": "Custom Home Assistant integration for browsing YouTube Music, playing results on compatible media players, and controlling playback from a sidebar app and Lovelace widget.",
       "icon": "/crawled/ha-youtube-music-icon.png",
@@ -468,7 +494,8 @@
           "pre": false,
           "summary": "Each target media player now gets its own independent playback stream with separate queue, history, autoplay, shuffle, and repeat mode. P…"
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "ha-customapps": {
       "id": "ha-customapps",
@@ -479,7 +506,7 @@
       "license": "MIT",
       "stars": 0,
       "created": "2026-04-07T17:18:03Z",
-      "pushed": "2026-10-20T13:05:15Z",
+      "pushed": "2026-11-29T13:18:38Z",
       "hacs": false,
       "intro": "Shared framework for building Home Assistant custom integrations, companion add-ons, and sidebar dashboard panels.",
       "version": "v0.3.0",
@@ -516,7 +543,8 @@
           "pre": false,
           "summary": "In your HA integration manifest.json:"
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "ha-finance": {
       "id": "ha-finance",
@@ -533,7 +561,7 @@
       "license": "MIT",
       "stars": 1,
       "created": "2026-03-24T15:31:35Z",
-      "pushed": "2026-11-08T18:27:35Z",
+      "pushed": "2026-11-29T13:25:00Z",
       "hacs": true,
       "intro": "Your personal finance command center — right inside Home Assistant.",
       "icon": "/crawled/ha-finance-icon.svg",
@@ -599,7 +627,8 @@
           "pre": false,
           "summary": "The Household tab runs on the household cycle instead of the calendar month (cycle starts at the highest income, or another person's high…"
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "ha-bcontroller": {
       "id": "ha-bcontroller",
@@ -617,7 +646,7 @@
       "license": "MIT",
       "stars": 0,
       "created": "2026-04-09T19:21:43Z",
-      "pushed": "2026-10-20T13:04:30Z",
+      "pushed": "2026-11-29T13:15:01Z",
       "hacs": true,
       "intro": "Autonomous crypto spot trading for Home Assistant using Claude AI.",
       "icon": "/crawled/ha-bcontroller-icon.png",
@@ -634,7 +663,8 @@
           "pre": false,
           "summary": "Initial release — autonomous crypto spot trading integration for Home Assistant."
         }
-      ]
+      ],
+      "channel": "stable"
     },
     "dotclaude": {
       "id": "dotclaude",
@@ -645,14 +675,14 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-11-29T00:44:10Z",
+      "pushed": "2026-11-29T14:48:13Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.362.1",
       "released": "2026-11-07T23:47:32Z",
       "prerelease": false,
       "releaseUrl": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.362.1",
-      "releaseCount": 100,
+      "releaseCount": 302,
       "releases": [
         {
           "tag": "v0.362.1",
@@ -710,7 +740,8 @@
           "pre": false,
           "summary": "A queued ship card no longer asks \"weiter in <branch>?\". A kept ship whose summary carries do-ship's (Queue n/N) suffix now renders the p…"
         }
-      ]
+      ],
+      "channel": "stable"
     }
   }
 }

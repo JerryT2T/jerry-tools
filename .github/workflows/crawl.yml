@@ -39,4 +39,4 @@ jobs:
           git config user.name "hub-crawler[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(data): refresh crawled data"
-          git push
+          git push || { git pull --rebase origin main && git push; }

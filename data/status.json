@@ -118,5 +118,8 @@
     "checks": {
       "repo": true
     }
+  },
+  "_meta": {
+    "crawledAt": "2026-11-29T15:20:59.719Z"
   }
 }
