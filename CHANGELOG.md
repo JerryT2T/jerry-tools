@@ -2,21 +2,6 @@
 
 All notable changes to this project are documented here.
 
-## [0.8.0] — 2026-11-29
-
-### Added
-- SHA-256 under the download button; channel label for prereleases; `release.manifest`.
-- Footer shows the last successful crawl.
-
-### Changed
-- Releases chosen by highest channel (stable > beta > alpha), then SemVer, with pagination. Stable links use `/releases/latest/download/`.
-- Link check uses HEAD instead of downloading every binary.
-- `release.prerelease` now means "allow when no stable exists".
-
-### Fixed
-- A release without a matching asset no longer keeps the old download link.
-- Crawl workflow rebases and retries its push; README example is valid JSON; allowlist regexes escape dots.
-
 ## [0.7.0] — 2026-11-29
 
 ### Added
