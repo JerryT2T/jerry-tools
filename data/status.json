@@ -38,29 +38,39 @@
     }
   },
   "auto-unpack-downloads": {
-    "state": "none",
-    "since": "2026-11-28T23:49:11.902Z",
-    "checks": {}
+    "state": "up",
+    "since": "2026-11-29T00:50:09.504Z",
+    "checks": {
+      "download": true
+    }
   },
   "onedrive-linker": {
-    "state": "none",
-    "since": "2026-11-28T23:49:11.902Z",
-    "checks": {}
+    "state": "up",
+    "since": "2026-11-29T00:50:09.505Z",
+    "checks": {
+      "download": true
+    }
   },
   "anno-multiplayer-mod": {
-    "state": "none",
-    "since": "2026-11-28T23:49:11.902Z",
-    "checks": {}
+    "state": "up",
+    "since": "2026-11-29T00:50:09.505Z",
+    "checks": {
+      "download": true
+    }
   },
   "paladins-macros": {
-    "state": "none",
-    "since": "2026-11-28T23:49:11.902Z",
-    "checks": {}
+    "state": "up",
+    "since": "2026-11-29T00:50:09.505Z",
+    "checks": {
+      "download": true
+    }
   },
   "hll-overlay": {
-    "state": "none",
-    "since": "2026-11-28T23:49:11.902Z",
-    "checks": {}
+    "state": "up",
+    "since": "2026-11-29T00:50:09.505Z",
+    "checks": {
+      "download": true
+    }
   },
   "squadline": {
     "state": "none",

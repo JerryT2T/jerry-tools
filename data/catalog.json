@@ -194,19 +194,119 @@
       ]
     },
     "auto-unpack-downloads": {
-      "id": "auto-unpack-downloads"
+      "id": "auto-unpack-downloads",
+      "version": "v1.0.0",
+      "released": "2026-11-29T00:48:58Z",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/auto-unpack-downloads-v1.0.0",
+      "releaseCount": 1,
+      "download": {
+        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/auto-unpack-downloads-v1.0.0/AutoUnpackDownloads-1.0.0-win-x64.zip",
+        "name": "AutoUnpackDownloads-1.0.0-win-x64.zip",
+        "size": 1373670,
+        "label": ""
+      },
+      "releases": [
+        {
+          "tag": "v1.0.0",
+          "date": "2026-11-29T00:48:58Z",
+          "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/auto-unpack-downloads-v1.0.0",
+          "pre": false,
+          "summary": ""
+        }
+      ]
     },
     "onedrive-linker": {
-      "id": "onedrive-linker"
+      "id": "onedrive-linker",
+      "version": "v1.1.0",
+      "released": "2026-11-29T00:49:14Z",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/onedrive-linker-v1.1.0",
+      "releaseCount": 1,
+      "download": {
+        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/onedrive-linker-v1.1.0/OneDriveLinker.exe",
+        "name": "OneDriveLinker.exe",
+        "size": 71647966,
+        "label": ""
+      },
+      "releases": [
+        {
+          "tag": "v1.1.0",
+          "date": "2026-11-29T00:49:14Z",
+          "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/onedrive-linker-v1.1.0",
+          "pre": false,
+          "summary": "Links any local folder into OneDrive via a symbolic link. Single self-contained EXE; SHA-256 checksum attached."
+        }
+      ]
     },
     "anno-multiplayer-mod": {
-      "id": "anno-multiplayer-mod"
+      "id": "anno-multiplayer-mod",
+      "version": "v0.22.4",
+      "released": "2026-11-29T00:49:42Z",
+      "prerelease": true,
+      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/anno-multiplayer-mod-v0.22.4",
+      "releaseCount": 1,
+      "download": {
+        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/anno-multiplayer-mod-v0.22.4/Entwined-TMM-0.22.4.zip",
+        "name": "Entwined-TMM-0.22.4.zip",
+        "size": 6325781,
+        "label": "Mod"
+      },
+      "releases": [
+        {
+          "tag": "v0.22.4",
+          "date": "2026-11-29T00:49:42Z",
+          "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/anno-multiplayer-mod-v0.22.4",
+          "pre": true,
+          "summary": "Unofficial Anno 1800 multiplayer mod, test build. Unzip the folder into Documents\\Anno 1800\\mods."
+        }
+      ]
     },
     "paladins-macros": {
-      "id": "paladins-macros"
+      "id": "paladins-macros",
+      "version": "v0.1.0",
+      "released": "2026-11-29T00:49:17Z",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/paladins-macros-v0.1.0",
+      "releaseCount": 1,
+      "download": {
+        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/paladins-macros-v0.1.0/PaladinsMacros-0.1.0.zip",
+        "name": "PaladinsMacros-0.1.0.zip",
+        "size": 60416,
+        "label": ""
+      },
+      "releases": [
+        {
+          "tag": "v0.1.0",
+          "date": "2026-11-29T00:49:17Z",
+          "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/paladins-macros-v0.1.0",
+          "pre": false,
+          "summary": ""
+        }
+      ]
     },
     "hll-overlay": {
-      "id": "hll-overlay"
+      "id": "hll-overlay",
+      "version": "v0.15.0",
+      "released": "2026-11-29T00:49:38Z",
+      "prerelease": true,
+      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/hll-overlay-v0.15.0",
+      "releaseCount": 1,
+      "download": {
+        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/hll-overlay-v0.15.0/HLL-Artillery-Overlay-Setup-0.15.0.exe",
+        "name": "HLL-Artillery-Overlay-Setup-0.15.0.exe",
+        "size": 98786808,
+        "label": ""
+      },
+      "releases": [
+        {
+          "tag": "v0.15.0",
+          "date": "2026-11-29T00:49:38Z",
+          "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/hll-overlay-v0.15.0",
+          "pre": true,
+          "summary": "Screen-reading artillery calculator overlay for Hell Let Loose. Windows installer."
+        }
+      ]
     },
     "squadline": {
       "id": "squadline"
@@ -226,15 +326,22 @@
       "license": "MIT",
       "stars": 1,
       "created": "2026-03-09T18:16:22Z",
-      "pushed": "2026-11-23T22:23:14Z",
+      "pushed": "2026-11-29T00:45:17Z",
       "hacs": true,
-      "intro": "Home Assistant integration that turns chat or voice (\"disco like the music, but dark colors\") into a validated light plan and plays it with a local effect engine on the lights of one area (room). It can follow the music playing in that room through Music…",
-      "version": "v1.2.0",
-      "released": "2026-11-23T22:23:29Z",
+      "intro": "Home Assistant integration that turns chat or voice (\"disco like the music, but dark colors\") into a validated light plan and plays it with a local effect engine on the lights of your rooms. You just say what you want and where; the AI works out the rooms,…",
+      "version": "v1.3.1",
+      "released": "2026-11-29T00:45:27Z",
       "prerelease": false,
-      "releaseUrl": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v1.2.0",
-      "releaseCount": 7,
+      "releaseUrl": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v1.3.1",
+      "releaseCount": 8,
       "releases": [
+        {
+          "tag": "v1.3.1",
+          "date": "2026-11-29T00:45:27Z",
+          "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v1.3.1",
+          "pre": false,
+          "summary": "Conversational chat with memory, time limits and home layout"
+        },
         {
           "tag": "v1.2.0",
           "date": "2026-11-23T22:23:29Z",
@@ -538,14 +645,14 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-11-29T00:12:38Z",
+      "pushed": "2026-11-29T00:44:10Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.362.1",
       "released": "2026-11-07T23:47:32Z",
       "prerelease": false,
       "releaseUrl": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.362.1",
-      "releaseCount": 100,
+      "releaseCount": 99,
       "releases": [
         {
           "tag": "v0.362.1",
