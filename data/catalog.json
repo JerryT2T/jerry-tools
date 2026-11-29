@@ -25,7 +25,7 @@
           "date": "2026-11-29T10:08:30Z",
           "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.111.0",
           "pre": false,
-          "summary": "HQ: equipped gear (undersuit, helmet, weapons, tools) is read from Game.log (AttachmentReceived) and sent with the live state ÔÇö no scre…"
+          "summary": "HQ: equipped gear (undersuit, helmet, weapons, tools) is read from Game.log (AttachmentReceived) and sent with the live state — no screen…"
         },
         {
           "tag": "v0.111.1",
@@ -98,7 +98,7 @@
       "topics": [],
       "stars": 0,
       "created": "2026-10-28T15:35:20Z",
-      "pushed": "2026-11-24T22:21:11Z",
+      "pushed": "2026-11-29T11:41:58Z",
       "hacs": false,
       "version": "v0.4.0",
       "released": "2026-11-24T22:21:12Z",
@@ -150,7 +150,8 @@
           "summary": ""
         }
       ],
-      "channel": "stable"
+      "channel": "stable",
+      "intro": "Download repository for Astro Profile Switcher. It contains only release builds, no source code (source: private repository). Releases here are immutable: once published, files never change."
     },
     "disk-performance-analyzer": {
       "id": "disk-performance-analyzer",
@@ -161,7 +162,7 @@
       "license": "MIT",
       "stars": 0,
       "created": "2026-09-18T14:40:28Z",
-      "pushed": "2026-11-29T10:03:24Z",
+      "pushed": "2026-11-29T13:29:38Z",
       "hacs": false,
       "intro": "Task-Manager-style disk activity monitor for Windows and Linux: see how busy each physical disk is — requests per second and throughput — and which processes and files are causing it. Not a capacity tool; it never counts gigabytes.",
       "version": "v0.3.0",
@@ -427,7 +428,7 @@
       "license": "MIT",
       "stars": 1,
       "created": "2026-03-16T13:00:36Z",
-      "pushed": "2026-11-29T09:48:23Z",
+      "pushed": "2026-11-29T13:22:23Z",
       "hacs": true,
       "intro": "Custom Home Assistant integration for browsing YouTube Music, playing results on compatible media players, and controlling playback from a sidebar app and Lovelace widget.",
       "icon": "/crawled/ha-youtube-music-icon.png",
@@ -505,7 +506,7 @@
       "license": "MIT",
       "stars": 0,
       "created": "2026-04-07T17:18:03Z",
-      "pushed": "2026-11-29T09:48:18Z",
+      "pushed": "2026-11-29T13:18:38Z",
       "hacs": false,
       "intro": "Shared framework for building Home Assistant custom integrations, companion add-ons, and sidebar dashboard panels.",
       "version": "v0.3.0",
@@ -560,7 +561,7 @@
       "license": "MIT",
       "stars": 1,
       "created": "2026-03-24T15:31:35Z",
-      "pushed": "2026-11-29T09:48:33Z",
+      "pushed": "2026-11-29T13:25:00Z",
       "hacs": true,
       "intro": "Your personal finance command center — right inside Home Assistant.",
       "icon": "/crawled/ha-finance-icon.svg",
@@ -645,7 +646,7 @@
       "license": "MIT",
       "stars": 0,
       "created": "2026-04-09T19:21:43Z",
-      "pushed": "2026-11-29T09:48:11Z",
+      "pushed": "2026-11-29T13:15:01Z",
       "hacs": true,
       "intro": "Autonomous crypto spot trading for Home Assistant using Claude AI.",
       "icon": "/crawled/ha-bcontroller-icon.png",
@@ -674,7 +675,7 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-11-29T11:40:35Z",
+      "pushed": "2026-11-29T14:48:13Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.362.1",
