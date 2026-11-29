@@ -18,10 +18,17 @@ const DATA = ALL ? '.preview/data' : 'data';
 const crawled = (await readJson(`${DATA}/catalog.json`, { items: {} })).items;
 const status = await readJson(`${DATA}/status.json`, {});
 
+// UI strings per language (src/i18n.json). German is the source; T/LANG switch per rendered page.
+const I18N = JSON.parse(await readFile(path.join(ROOT, 'src/i18n.json'), 'utf8'));
+const LANGS = Object.keys(I18N);
+let T = I18N.de, LANG = 'de';
+const tr = (s, v = {}) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+const langPath = (l) => (l === 'de' ? '/' : `/${l}/`);
+
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hue = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
-const fmtDate = (iso, locale = 'de-DE', opts = { day: '2-digit', month: 'short', year: 'numeric' }) => iso ? new Date(iso).toLocaleDateString(locale, opts) : '';
-const fmtSize = (b) => b > 1e6 ? `${(b / 1e6).toFixed(1).replace('.', ',')} MB` : `${Math.round(b / 1e3)} KB`;
+const fmtDate = (iso, locale = T.locale, opts = { day: '2-digit', month: 'short', year: 'numeric' }) => iso ? new Date(iso).toLocaleDateString(locale, opts) : '';
+const fmtSize = (b) => b > 1e6 ? `${(b / 1e6).toLocaleString(T.locale, { maximumFractionDigits: 1 })} MB` : `${Math.round(b / 1e3)} KB`;
 const monthOf = (it) => it.since || (it.created ? it.created.slice(0, 7) : '');
 
 // ---------- merge owned + crawled ----------
@@ -56,7 +63,7 @@ const recentReleases = items.reduce((n, i) => n + (i.releases || []).filter((r) 
 const news = [];
 for (const it of items) {
   for (const r of it.releases || []) news.push({ type: 'release', it, date: r.date, title: `${it.name} ${r.tag}`, text: r.summary, url: r.url, pre: r.pre });
-  if (it.status.state === 'down' || it.status.state === 'partial') news.push({ type: 'status', it, date: it.status.since, title: `${it.name} ${it.status.state === 'down' ? 'ist offline' : 'teilweise gestört'}`, text: 'Wird automatisch alle 6 Stunden geprüft.' });
+  if (it.status.state === 'down' || it.status.state === 'partial') news.push({ type: 'status', it, date: it.status.since, title: it.name, state: it.status.state });
 }
 news.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 const lastChange = news[0]?.date || new Date().toISOString();
@@ -70,16 +77,15 @@ function monogram(it, size = 56) {
   const letters = it.name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   return `<svg class="mono" viewBox="0 0 56 56" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="g-${it.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h} 80% 62%)"/><stop offset="1" stop-color="hsl(${(h + 50) % 360} 75% 45%)"/></linearGradient></defs><rect width="56" height="56" rx="14" fill="url(#g-${it.id})"/><text x="28" y="35.5" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="system-ui,Segoe UI,sans-serif">${esc(letters)}</text></svg>`;
 }
-const STAGE = { alpha: ['Alpha', 'früh, kann wackeln'], beta: ['Beta', 'benutzbar, wird noch ausgebaut'], stable: ['Stabil', 'ausgereift'] };
-const stageChip = (it) => it.stage ? `<span class="stage stage-${it.stage}" title="${esc(STAGE[it.stage][1])}">${STAGE[it.stage][0]}</span>` : '';
+const stageChip = (it) => it.stage ? `<span class="stage stage-${it.stage}" title="${esc(T[it.stage + 'Tip'])}">${esc(T[it.stage])}</span>` : '';
 const icon = (it, size = 56) => it.icon ? `<img class="ico" src="${esc(it.icon)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">` : monogram(it, size);
 
 // ---------- status ----------
 function statusBadge(it) {
   const s = it.status.state;
   if (s === 'none' || s === 'up') return ''; // only problems are worth a badge
-  const label = { up: 'Online', partial: 'Teilweise gestört', down: 'Offline' }[s];
-  return `<span class="st st-${s}" title="${esc(label)} seit ${esc(fmtDate(it.status.since))}"><i></i>${label}</span>`;
+  const label = s === 'down' ? T.statusDown : T.statusPartial;
+  return `<span class="st st-${s}" title="${esc(label)} ${esc(T.statusSince)} ${esc(fmtDate(it.status.since))}"><i></i>${esc(label)}</span>`;
 }
 
 // ---------- actions ----------
@@ -93,22 +99,22 @@ const ICONS = {
 function actions(it) {
   const a = [];
   const btn = (href, label, kind, ic, extra = '') => `<a class="btn ${kind}" href="${esc(href)}" rel="noopener" target="_blank" ${extra}>${ICONS[ic]}<span>${label}</span></a>`;
-  if (it.website) a.push(btn(it.website, 'Öffnen', 'pri', 'open'));
-  if (it.download) a.push(btn(it.download.url, `${esc(it.download.label || 'Download')} ${esc(it.version || '')}`.trim(), it.website ? 'sec' : 'pri', 'dl', `title="${esc(it.download.name)} · ${fmtSize(it.download.size)}"`));
-  if (it.hacsUrl) a.push(btn(it.hacsUrl, 'In HACS hinzufügen', a.length ? 'sec' : 'pri', 'ha'));
+  if (it.website) a.push(btn(it.website, esc(T.open), 'pri', 'open'));
+  if (it.download) a.push(btn(it.download.url, `${esc(T.download)} ${esc(it.version || '')}`.trim(), it.website ? 'sec' : 'pri', 'dl', `title="${esc(it.download.name)} · ${fmtSize(it.download.size)}"`));
+  if (it.hacsUrl) a.push(btn(it.hacsUrl, esc(T.hacs), a.length ? 'sec' : 'pri', 'ha'));
   if (it.repoUrl) a.push(btn(it.repoUrl, 'GitHub', a.length ? 'ghost' : 'pri', 'gh'));
-  if (!a.length) a.push(`<span class="priv">${ICONS.lock}Privates Projekt · nur Vorstellung</span>`);
+  if (!a.length) a.push(`<span class="priv">${ICONS.lock}${esc(T.privOnly)}</span>`);
   const notes = [];
-  if (it.download) notes.push(`${esc(it.download.name.split('.').pop().toUpperCase())} · ${fmtSize(it.download.size)} · direkt aus dem GitHub-Release · unsigniert, Windows fragt evtl. einmal nach`);
-  if (it.risk) notes.push('Auf eigene Gefahr · keine Finanz- oder Anlageberatung');
-  if (it.note) notes.push(esc(it.note));
+  if (it.download) notes.push(`${esc(it.download.name.split('.').pop().toUpperCase())} · ${fmtSize(it.download.size)} · ${esc(T.dlNote)}`);
+  if (it.risk) notes.push(esc(T.risk));
+  if (it.note) notes.push(`<bdi>${esc(it.note)}</bdi>`);
   return `<div class="acts">${a.join('')}</div>${notes.map((n) => `<p class="fine">${n}</p>`).join('')}`;
 }
 function metaLine(it) {
   const m = [];
   if (it.version) m.push(`<span class="chip">${esc(it.version)}</span>`);
-  if (it.updated) m.push(`<span>aktualisiert <time datetime="${esc(it.updated)}" data-rel>${esc(fmtDate(it.updated))}</time></span>`);
-  else if (it.month) m.push(`<span>seit ${esc(fmtDate(it.month + '-01', 'de-DE', { month: 'short', year: 'numeric' }))}</span>`);
+  if (it.updated) m.push(`<span>${esc(T.updated)} <time datetime="${esc(it.updated)}" data-rel>${esc(fmtDate(it.updated))}</time></span>`);
+  else if (it.month) m.push(`<span>${esc(T.since)} ${esc(fmtDate(it.month + '-01', T.locale, { month: 'short', year: 'numeric' }))}</span>`);
   if (it.language) m.push(`<span>${esc(it.language)}</span>`);
   return m.length ? `<div class="meta">${m.join('<b>·</b>')}</div>` : '';
 }
@@ -116,7 +122,7 @@ function metaLine(it) {
 function card(it) {
   return `<article class="card" id="${esc(it.id)}" data-cat="${esc(it.category)}" data-q="${esc((it.name + ' ' + it.description + ' ' + (it.topics || []).join(' ')).toLowerCase())}">
   <header>${icon(it)}<div class="hd"><h3>${esc(it.name)}</h3><div class="badges">${stageChip(it)}${statusBadge(it)}</div></div></header>
-  <p>${esc(it.description)}</p>
+  <p dir="auto">${esc(it.description)}</p>
   ${metaLine(it)}
   ${actions(it)}
 </article>`;
@@ -128,8 +134,8 @@ function featured(it) {
   return `<article class="feat" id="${esc(it.id)}" data-cat="${esc(it.category)}" data-q="${esc((it.name + ' ' + it.description).toLowerCase())}">
   ${bg}<div class="fshade"></div>
   <div class="fbody">
-    <div class="fhead">${icon(it, 64)}<div><span class="kicker">${esc(cats.find((c) => c.id === it.category)?.de || '')}</span><h3>${esc(it.name)}</h3></div><div class="badges">${stageChip(it)}${statusBadge(it)}</div></div>
-    <p>${esc(it.description)}</p>
+    <div class="fhead">${icon(it, 64)}<div><span class="kicker">${esc(T.cats[it.category] || '')}</span><h3>${esc(it.name)}</h3></div><div class="badges">${stageChip(it)}${statusBadge(it)}</div></div>
+    <p dir="auto">${esc(it.description)}</p>
     ${metaLine(it)}
     ${actions(it)}
   </div>
@@ -137,11 +143,11 @@ function featured(it) {
 }
 
 function newsList(list, limit = 10) {
-  if (!list.length) return '<p class="empty">Noch keine Neuigkeiten.</p>';
+  if (!list.length) return `<p class="empty">${esc(T.noNews)}</p>`;
   return `<ol class="news">${list.slice(0, limit).map((n) => `<li class="n-${n.type}">
     <a href="${esc(n.url || '#' + n.it.id)}" ${n.url ? 'target="_blank" rel="noopener"' : ''}>
       <span class="nico">${icon(n.it, 32)}</span>
-      <span class="ntext"><strong>${esc(n.title)}</strong>${n.pre ? '<em>Alpha</em>' : ''}${n.text ? `<span>${esc(n.text)}</span>` : ''}</span>
+      <span class="ntext"><strong>${esc(n.type === 'status' ? `${n.title} ${n.state === 'down' ? T.newsDown : T.newsPartial}` : n.title)}</strong>${n.pre ? `<em>${esc(T.alpha)}</em>` : ''}${(n.type === 'status' ? T.newsChecked : n.text) ? `<span dir="auto">${esc(n.type === 'status' ? T.newsChecked : n.text)}</span>` : ''}</span>
       <time datetime="${esc(n.date)}" data-rel>${esc(fmtDate(n.date))}</time>
     </a></li>`).join('')}</ol>`;
 }
@@ -164,56 +170,63 @@ const counts = {
 
 // ---------- hub ----------
 const feats = items.filter((i) => i.featured);
-const hub = `<!doctype html><html lang="de"><head><meta charset="utf-8">
+function renderHub() {
+  const others = LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${langPath(l)}">`).join('');
+  return `<!doctype html><html lang="${LANG}" dir="${T.dir}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${HANDLE} · Tools, Games &amp; Apps</title>
-<meta name="description" content="Tools, Game-Companions, Web-Apps und Smart-Home-Integrationen von ${HANDLE}, gebaut mit KI. Automatisch aktuell.">
-<meta property="og:title" content="${HANDLE} · Tools, Games & Apps"><meta property="og:description" content="Selbstgebaute Software mit KI: Downloads, Web-Apps und Updates an einem Ort.">
-<meta name="theme-color" content="#0b0d14"><link rel="icon" href="${FAVICON}"><link rel="alternate" type="application/atom+xml" title="Neuigkeiten" href="/feed.xml">
+<title>${HANDLE} · ${esc(T.title)}</title>
+<meta name="description" content="${esc(tr(T.metaDesc, { h: HANDLE }))}">${others}<link rel="alternate" hreflang="x-default" href="${SITE}/">
+<meta property="og:title" content="${HANDLE} · ${esc(T.title)}"><meta property="og:description" content="${esc(T.ogDesc)}">
+<meta name="theme-color" content="#0b0d14"><link rel="icon" href="${FAVICON}"><link rel="alternate" type="application/atom+xml" title="Feed" href="/feed.xml">
 <style>${CSS}</style></head><body>
 <div class="aurora" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/">${LOGO}<span>${HANDLE}<small>Tools &amp; Apps</small></span></a>
-  <nav><a href="#neu">Neu</a><a href="#alle">Alle Projekte</a><a href="/cv/" class="cvlink">CV <small>EN</small></a></nav>
+  <a class="brand" href="${langPath(LANG)}">${LOGO}<span>${HANDLE}<small>${esc(T.brandSub)}</small></span></a>
+  <nav><a href="#neu">${esc(T.navNew)}</a><a href="#alle">${esc(T.navAll)}</a>${langMenu()}<a href="/cv/" class="cvlink">CV <small>EN</small></a></nav>
 </div></header>
 <main>
 <section class="hero wrap">
-  <p class="eyebrow"><span class="pulse${counts.online < counts.checked ? ' warn' : ''}"></span>${counts.online < counts.checked ? `${counts.checked - counts.online} Dienst(e) gestört` : 'Alles online'} · zuletzt aktualisiert <time datetime="${esc(lastChange)}" data-rel>${esc(fmtDate(lastChange))}</time></p>
-  <h1>Selbstgebaute Tools, Games &amp; Apps.<br><span class="grad">Mit KI entwickelt, frei zum Ausprobieren.</span></h1>
-  <p class="lead">Web-Apps für Freundesgruppen, Game-Companions, Smart-Home-Integrationen und Windows-Helfer. Alles hier aktualisiert sich selbst aus GitHub-Releases und Live-Checks. Keine Cookies, kein Tracking.</p>
-  <div class="stats"><div><b>${counts.live}</b><span>zum Nutzen</span></div><div><b>${counts.recent}</b><span>Releases in 90 Tagen</span></div><div><b>${counts.items}</b><span>Projekte insgesamt</span></div></div>
+  <p class="eyebrow"><span class="pulse${counts.online < counts.checked ? ' warn' : ''}"></span>${esc(counts.online < counts.checked ? tr(T.degraded, { n: counts.checked - counts.online }) : T.allOnline)} · ${esc(T.lastUpdated)} <time datetime="${esc(lastChange)}" data-rel>${esc(fmtDate(lastChange))}</time></p>
+  <h1>${esc(T.h1a)}<br><span class="grad">${esc(T.h1b)}</span></h1>
+  <p class="lead">${esc(T.lead)}</p>
+  <div class="stats"><div><b>${counts.live}</b><span>${esc(T.statUse)}</span></div><div><b>${counts.recent}</b><span>${esc(T.statRecent)}</span></div><div><b>${counts.items}</b><span>${esc(T.statTotal)}</span></div></div>
 </section>
 ${feats.length ? `<section class="wrap feats" aria-label="Highlights">${feats.map(featured).join('')}</section>` : ''}
 <section class="wrap split" id="neu">
-  <div class="panel"><div class="ph"><h2>Neu &amp; Updates</h2><a href="/feed.xml" class="rss" title="Als Feed abonnieren">Feed</a></div>${newsList(hubNews, 8)}</div>
-  <div class="panel howto"><div class="ph"><h2>So funktioniert's</h2></div>
+  <div class="panel"><div class="ph"><h2>${esc(T.newsTitle)}</h2><a href="/feed.xml" class="rss" title="${esc(T.feedTip)}">Feed</a></div>${newsList(hubNews, 8)}</div>
+  <div class="panel howto"><div class="ph"><h2>${esc(T.howTitle)}</h2></div>
     <ul class="how">
-      <li><b>${ICONS.open}Öffnen</b><span>Web-Apps laufen direkt im Browser, auch auf dem Handy.</span></li>
-      <li><b>${ICONS.dl}Download</b><span>Windows-Tools kommen als .exe oder .zip direkt aus GitHub-Releases. Windows SmartScreen fragt evtl. einmal nach.</span></li>
-      <li><b>${ICONS.ha}HACS</b><span>Smart-Home-Integrationen installierst du mit einem Klick über HACS in Home Assistant.</span></li>
-      <li><b>${ICONS.lock}Privat</b><span>Manche Projekte stelle ich unten nur kurz vor. Interesse? Frag mich direkt.</span></li>
+      <li><b>${ICONS.open}${esc(T.howOpen)}</b><span>${esc(T.howOpenD)}</span></li>
+      <li><b>${ICONS.dl}${esc(T.howDl)}</b><span>${esc(T.howDlD)}</span></li>
+      <li><b>${ICONS.ha}${esc(T.howHa)}</b><span>${esc(T.howHaD)}</span></li>
+      <li><b>${ICONS.lock}${esc(T.howPriv)}</b><span>${esc(T.howPrivD)}</span></li>
     </ul></div>
 </section>
 <section class="wrap" id="alle">
   <div class="filters" role="toolbar" aria-label="Filter">
-    <button class="on" data-f="all">Alle <i>${items.filter((i) => isPublic(i) && !i.featured).length}</i></button>
-    ${cats.filter((c) => byCat(c.id).length).map((c) => `<button data-f="${c.id}">${esc(c.de)} <i>${byCat(c.id).length}</i></button>`).join('')}
-    <label class="search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" placeholder="Suchen…" aria-label="Projekte durchsuchen"></label>
+    <button class="on" data-f="all">${esc(T.filterAll)} <i>${items.filter((i) => isPublic(i) && !i.featured).length}</i></button>
+    ${cats.filter((c) => byCat(c.id).length).map((c) => `<button data-f="${c.id}">${esc(T.cats[c.id] || c.de)} <i>${byCat(c.id).length}</i></button>`).join('')}
+    <label class="search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" placeholder="${esc(T.search)}" aria-label="${esc(T.searchAria)}"></label>
   </div>
-  ${cats.filter((c) => byCat(c.id).length).map((c) => `<div class="cat" data-cat="${c.id}"><h2>${esc(c.de)}</h2><div class="grid">${byCat(c.id).map(card).join('')}</div></div>`).join('')}
-  <p class="empty" hidden id="nores">Nichts gefunden.</p>
-  ${privateItems.length ? `<details class="more"><summary><span>Weitere Projekte · nur Vorstellung</span><i>${privateItems.length}</i></summary>
-    <p class="fine">Private Projekte ohne Download. Interesse? Frag mich direkt.</p>
-    <ul class="plist">${privateItems.map((it) => `<li id="${esc(it.id)}">${icon(it, 36)}<div><strong>${esc(it.name)} ${stageChip(it)}</strong><span>${esc(it.description)}</span></div><em>${esc(cats.find((c) => c.id === it.category)?.de || '')}</em></li>`).join('')}</ul>
+  ${cats.filter((c) => byCat(c.id).length).map((c) => `<div class="cat" data-cat="${c.id}"><h2>${esc(T.cats[c.id] || c.de)}</h2><div class="grid">${byCat(c.id).map(card).join('')}</div></div>`).join('')}
+  <p class="empty" hidden id="nores">${esc(T.nothing)}</p>
+  ${privateItems.length ? `<details class="more"><summary><span>${esc(T.more)}</span><i>${privateItems.length}</i></summary>
+    <p class="fine">${esc(T.moreNote)}</p>
+    <ul class="plist">${privateItems.map((it) => `<li id="${esc(it.id)}">${icon(it, 36)}<div><strong>${esc(it.name)} ${stageChip(it)}</strong><span dir="auto">${esc(it.description)}</span></div><em>${esc(T.cats[it.category] || '')}</em></li>`).join('')}</ul>
   </details>` : ''}
 </section>
 </main>
 <footer class="wrap foot">
-  <p>Inhalte werden automatisch aus öffentlichen Quellen gelesen (GitHub, die Websites selbst) und alle 6 Stunden geprüft. Keine Cookies, kein Tracking.</p>
-  <p><a href="/cv/">CV-Ansicht</a> · <a href="/feed.xml">Feed</a> · <a href="https://github.com/${HANDLE}" rel="noopener" target="_blank">GitHub</a> · Stand ${esc(fmtDate(new Date().toISOString()))}</p>
+  <p>${esc(T.foot)}${T.descNote ? ` ${esc(T.descNote)}` : ''}</p>
+  <p><a href="/cv/">${esc(T.cvView)}</a> · <a href="/feed.xml">Feed</a> · <a href="https://github.com/${HANDLE}" rel="noopener" target="_blank">GitHub</a> · ${esc(T.asOf)} ${esc(fmtDate(new Date().toISOString()))}</p>
 </footer>
 <script>${JS}</script>
 </body></html>`;
+}
+function langMenu() {
+  const globe = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  return `<details class="lang"><summary aria-label="${esc(T.language)}">${globe}<span>${LANG.toUpperCase()}</span></summary><ul>${LANGS.map((l) => `<li><a href="${langPath(l)}" hreflang="${l}" lang="${l}" data-lang="${l}"${l === LANG ? ' aria-current="true"' : ''}>${esc(I18N[l].name)}</a></li>`).join('')}</ul></details>`;
+}
 
 // ---------- CV (English, one A4 page) ----------
 const looksGerman = (t) => /[äöüß]|\b(und|mit|für|der|die|das)\b/i.test(t);
@@ -277,7 +290,13 @@ await rm(DIST, { recursive: true, force: true });
 await mkdir(path.join(DIST, 'cv'), { recursive: true });
 await cp(path.join(ROOT, 'public'), DIST, { recursive: true });
 if (ALL) await cp(path.join(ROOT, '.preview/crawled'), path.join(DIST, 'crawled'), { recursive: true }).catch((e) => console.warn('preview images:', e.message));
-await writeFile(path.join(DIST, 'index.html'), hub);
+for (const l of LANGS) {
+  T = I18N[l]; LANG = l;
+  const dir = l === 'de' ? DIST : path.join(DIST, l);
+  await mkdir(dir, { recursive: true });
+  await writeFile(path.join(dir, 'index.html'), renderHub());
+}
+T = I18N.de; LANG = 'de';
 await writeFile(path.join(DIST, 'cv/index.html'), cv);
 await writeFile(path.join(DIST, 'feed.xml'), feed);
 console.log(`built ${items.length} items, ${news.length} news${ALL ? ' (preview: ALL items, do not deploy)' : ''}`);
