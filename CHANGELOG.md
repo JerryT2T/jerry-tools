@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [0.4.0] — 2026-11-29
+
+### Changed
+- CV redesigned with a coloured sidebar, category accents and a timeline.
+
 ## [0.3.0] — 2026-11-29
 
 ### Added

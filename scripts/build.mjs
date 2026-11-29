@@ -244,6 +244,9 @@ const score = (i) => (enText(i) ? 0 : -500) + (i.featured ? 1000 : 0) + (i.relea
 const highlights = items.filter(isPublic).sort((a, b) => score(b) - score(a)).slice(0, 4);
 const rest = items.filter((i) => !highlights.includes(i)).sort((a, b) => (a.month || '9999').localeCompare(b.month || '9999'));
 
+// Category accent colours for the CV (one hue per domain).
+const CAT_COLOR = { friends: '#db2777', games: '#7c3aed', smarthome: '#059669', pc: '#2563eb', ai: '#d97706' };
+
 function renderCv() {
   const C = CVT[LANG];
   const cvCat = (id) => (LANG === 'en' ? cats.find((c) => c.id === id)?.en : T.cats[id]) || '';
@@ -253,11 +256,14 @@ function renderCv() {
   const cvLink = (it) => {
     const u = it.website || it.repoUrl || it.releaseUrl;
     if (!u) return '';
-    const label = it.website ? new URL(u).hostname : u.split('/')[4] || u;
+    const label = it.website ? new URL(u).hostname : 'GitHub';
     return `<a href="${esc(u)}" dir="ltr">${esc(label)} ↗</a>`;
   };
+  const stage = (it) => (it.stage ? `<em class="sg sg-${it.stage}">${esc(cvStage(it))}</em>` : '');
+  const catTag = (it) => `<span class="cat" style="--c:${CAT_COLOR[it.category] || '#6366f1'}">${esc(cvCat(it.category))}</span>`;
   const mLabel = (m) => (m ? fmtDate(m + '-01', T.locale, { month: 'short', year: 'numeric' }) : '');
   const now = fmtDate(new Date().toISOString(), T.locale, { month: 'short', year: 'numeric' });
+  const usedCats = cats.filter((c) => items.some((i) => i.category === c.id));
   const others = LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${cvPath(l)}">`).join('');
   const switcher = `<nav class="langs" aria-label="${esc(T.language)}">${LANGS.map((l) => `<a href="${cvPath(l)}" hreflang="${l}" lang="${l}"${l === LANG ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</nav>`;
   return `<!doctype html><html lang="${LANG}" dir="${T.dir}"><head><meta charset="utf-8">
@@ -265,27 +271,31 @@ function renderCv() {
 <title>${HANDLE} · ${esc(C.title)}</title>
 <meta name="description" content="${esc(tr(C.metaDesc, { since: mLabel(first) }))}">${others}
 <link rel="icon" href="${FAVICON}"><style>${CV_CSS}</style></head><body>
-<div class="bar"><a href="${langPath(LANG === 'en' ? 'en' : LANG)}">${esc(C.back)}</a>${switcher}<button onclick="print()">${esc(C.print)}</button></div>
+<div class="bar"><a href="${langPath(LANG)}">${esc(C.back)}</a>${switcher}<button onclick="print()">${esc(C.print)}</button></div>
 <article class="sheet">
-  <header class="cvh">
-    <div class="who">${LOGO.replace('width="30" height="30"', 'width="42" height="42"')}<div><h1>${HANDLE}</h1><p>${esc(C.title)} · ${esc(mLabel(first))} – ${esc(now)}</p></div></div>
-    <ul class="kpi"><li><b>${counts.live}</b>${esc(C.kpiProducts)}</li><li><b>${shipped}${shippedCapped ? '+' : ''}</b>${esc(C.kpiReleases)}</li><li><b>${monthSpan}</b>${esc(C.kpiMonths)}</li></ul>
-  </header>
-  <p class="sum"><strong>${esc(C.howLabel)}</strong> ${esc(C.how)}${langs.length ? ` <span class="langs-used">${esc(C.langs)} <bdi>${esc(langs.join(', '))}</bdi>.</span>` : ''}</p>
-  <h2>${esc(C.highlights)}</h2>
-  <div class="hl">${highlights.map((it) => `<section>
-    <div class="hlh">${icon(it, 30)}<div><strong>${esc(it.name)}</strong><span>${esc(cvCat(it.category))} · ${esc(C.since)} ${esc(mLabel(it.month))}</span></div></div>
-    <p dir="auto">${esc(clip(enText(it), 125))}</p>
-    <div class="hlm"><span>${[esc(cvStage(it)), cvState(it), esc(relCount(it))].filter(Boolean).join(' · ')}</span>${cvLink(it)}</div>
-  </section>`).join('')}</div>
-  <h2>${esc(C.all)}</h2>
-  <table class="tl"><thead><tr><th>${esc(C.thStarted)}</th><th>${esc(C.thProject)}</th><th>${esc(C.thWhat)}</th><th>${esc(C.thState)}</th></tr></thead><tbody>
-  ${rest.map((it) => `<tr><td class="m">${esc(mLabel(it.month))}</td>
-    <td class="p"><strong>${esc(it.name)}</strong><span>${esc(cvCat(it.category))}${it.language ? ' · ' + esc(it.language) : ''}</span></td>
-    <td class="d" dir="auto">${esc(clip(enText(it), 120))}</td>
-    <td class="s"><span>${cvState(it)}${cvStage(it) ? ` <em class="sg sg-${it.stage}">${esc(cvStage(it))}</em>` : ''}</span>${cvLink(it)}</td></tr>`).join('')}
-  </tbody></table>
-  <footer class="cvf"><span>${esc(tr(C.footPrivate, { h: HANDLE }))}${C.descNote ? ` · ${esc(C.descNote)}` : ''}</span><span>${esc(C.footGen)} · ${esc(fmtDate(new Date().toISOString(), T.locale))} · <bdi>${esc(SITE.replace(/^https?:\/\//, ''))}${cvPath(LANG)}</bdi></span></footer>
+  <aside class="side">
+    <div class="id">${LOGO.replace('width="30" height="30"', 'width="44" height="44"')}<h1>${HANDLE}</h1><p>${esc(C.title)}</p><p class="period">${esc(mLabel(first))} – ${esc(now)}</p></div>
+    <ul class="kpi"><li><b>${counts.live}</b><span>${esc(C.kpiProducts)}</span></li><li><b>${shipped}${shippedCapped ? '+' : ''}</b><span>${esc(C.kpiReleases)}</span></li><li><b>${monthSpan}</b><span>${esc(C.kpiMonths)}</span></li></ul>
+    <section><h3>${esc(C.howLabel.replace(/[:：]\s*$/, ''))}</h3><p>${esc(C.how)}</p></section>
+    ${langs.length ? `<section><h3>${esc(C.langs.replace(/[:：]\s*$/, ''))}</h3><div class="chips">${langs.map((l) => `<span dir="ltr">${esc(l)}</span>`).join('')}<span dir="ltr">Claude Code</span><span dir="ltr">GitHub Actions</span></div></section>` : ''}
+    <section><div class="legend">${usedCats.map((c) => `<span style="--c:${CAT_COLOR[c.id]}"><i></i>${esc(LANG === 'en' ? c.en : T.cats[c.id])}</span>`).join('')}</div></section>
+    <p class="note">${esc(tr(C.footPrivate, { h: HANDLE }))}${C.descNote ? ` ${esc(C.descNote)}` : ''}</p>
+  </aside>
+  <main class="main">
+    <h2>${esc(C.highlights)}</h2>
+    <div class="hl">${highlights.map((it) => `<section style="--c:${CAT_COLOR[it.category] || '#6366f1'}">
+      <div class="hlh">${icon(it, 30)}<div><strong>${esc(it.name)}</strong><span>${catTag(it)} ${stage(it)}</span></div></div>
+      <p dir="auto">${esc(clip(enText(it), 118))}</p>
+      <div class="hlm"><span>${[cvState(it), esc(relCount(it))].filter(Boolean).join(' · ')}</span>${cvLink(it)}</div>
+    </section>`).join('')}</div>
+    <h2>${esc(C.all)}</h2>
+    <ol class="tl">${rest.map((it) => `<li style="--c:${CAT_COLOR[it.category] || '#6366f1'}">
+      <time>${esc(mLabel(it.month))}</time>
+      <div class="row"><div class="rh"><strong>${esc(it.name)}</strong>${catTag(it)}${stage(it)}<span class="st">${cvState(it)}</span></div>
+      <div class="dl"><p dir="auto" title="${esc(enText(it))}">${esc(enText(it))}</p>${cvLink(it)}</div></div>
+    </li>`).join('')}</ol>
+    <footer class="cvf"><span>${esc(C.footGen)} · ${esc(fmtDate(new Date().toISOString(), T.locale))}</span><bdi>${esc(SITE.replace(/^https?:\/\//, ''))}${cvPath(LANG)}</bdi></footer>
+  </main>
 </article></body></html>`;
 }
 
