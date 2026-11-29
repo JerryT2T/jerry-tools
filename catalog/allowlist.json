@@ -94,7 +94,12 @@
       "name": "AutoUnpackDownloads",
       "since": "2026-03",
       "about": "Windows tray app that watches the Downloads folder and unpacks finished archives automatically.",
-      "stage": "beta"
+      "stage": "beta",
+      "release": {
+        "repo": "JerryT2T/jerry-tools-downloads",
+        "tag": "^auto-unpack-downloads-v",
+        "asset": ".zip$"
+      }
     },
     {
       "id": "onedrive-linker",
@@ -103,7 +108,12 @@
       "name": "OneDriveLinker",
       "since": "2026-03",
       "about": "Windows helper that links any local folder into OneDrive via a symbolic link, so it syncs without moving it.",
-      "stage": "stable"
+      "stage": "stable",
+      "release": {
+        "repo": "JerryT2T/jerry-tools-downloads",
+        "tag": "^onedrive-linker-v",
+        "asset": "OneDriveLinker.exe$"
+      }
     },
     {
       "id": "anno-multiplayer-mod",
@@ -112,7 +122,14 @@
       "name": "Entwined (Anno 1800 Multiplayer Mod)",
       "since": "2026-06",
       "about": "Unofficial Anno 1800 mod for geopolitics, trade and contained conflict between players. Work in progress.",
-      "stage": "alpha"
+      "stage": "alpha",
+      "release": {
+        "repo": "JerryT2T/jerry-tools-downloads",
+        "tag": "^anno-multiplayer-mod-v",
+        "asset": ".zip$",
+        "prerelease": true,
+        "label": "Mod"
+      }
     },
     {
       "id": "paladins-macros",
@@ -121,7 +138,12 @@
       "name": "Paladins Macros",
       "since": "2026-11",
       "about": "Windows tray app with champion-aware toggle macros for Paladins.",
-      "stage": "beta"
+      "stage": "beta",
+      "release": {
+        "repo": "JerryT2T/jerry-tools-downloads",
+        "tag": "^paladins-macros-v",
+        "asset": ".zip$"
+      }
     },
     {
       "id": "hll-overlay",
@@ -130,7 +152,13 @@
       "name": "HLL Artillery Overlay",
       "since": "2026-07",
       "about": "Screen-reading artillery calculator overlay for Hell Let Loose.",
-      "stage": "beta"
+      "stage": "beta",
+      "release": {
+        "repo": "JerryT2T/jerry-tools-downloads",
+        "tag": "^hll-overlay-v",
+        "asset": "Setup.*.exe$",
+        "prerelease": true
+      }
     },
     {
       "id": "squadline",
