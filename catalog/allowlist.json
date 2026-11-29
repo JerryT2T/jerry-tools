@@ -72,7 +72,7 @@
       "repo": "JerryT2T/astro-profile-switcher-releases",
       "release": {
         "repo": "JerryT2T/astro-profile-switcher-releases",
-        "asset": "\\.exe$"
+        "asset": "^astro-profile-switcher\\.exe$"
       },
       "since": "2026-10",
       "about": "Tiny Windows tray app that switches the onboard EQ preset of Astro A50 headsets automatically, depending on what you are doing."
@@ -85,7 +85,7 @@
       "repo": "JerryT2T/diskPerformanceAnalyzer",
       "release": {
         "repo": "JerryT2T/diskPerformanceAnalyzer",
-        "asset": "win-x64\\.zip$"
+        "asset": "^DiskPerformanceAnalyzer-(?:.+-win-x64|portable-x64)\\.zip$"
       }
     },
     {
@@ -97,9 +97,8 @@
       "about": "Windows tray app that watches the Downloads folder and unpacks finished archives automatically.",
       "stage": "beta",
       "release": {
-        "repo": "JerryT2T/jerry-tools-downloads",
-        "tag": "^auto-unpack-downloads-v",
-        "asset": "\\.zip$"
+        "repo": "JerryT2T/AutoUnpackDownloads-releases",
+        "asset": "^AutoUnpackDownloads-x64\\.exe$"
       }
     },
     {
@@ -111,9 +110,8 @@
       "about": "Windows helper that links any local folder into OneDrive via a symbolic link, so it syncs without moving it.",
       "stage": "stable",
       "release": {
-        "repo": "JerryT2T/jerry-tools-downloads",
-        "tag": "^onedrive-linker-v",
-        "asset": "OneDriveLinker\\.exe$"
+        "repo": "JerryT2T/OneDriveLinker-releases",
+        "asset": "^OneDriveLinker-x64\\.exe$"
       }
     },
     {
@@ -131,6 +129,13 @@
         "asset": "\\.zip$",
         "prerelease": true,
         "label": "Mod"
+      },
+      "releaseNext": {
+        "$comment": "Not read by the crawler. Switch = replace 'release' with this block once Anno1800-TheMultiplayerMod-releases has its first release.",
+        "repo": "JerryT2T/Anno1800-TheMultiplayerMod-releases",
+        "asset": "^TMM-Joiner-x64\\.exe$",
+        "prerelease": true,
+        "label": "Entwined - The Multiplayer Mod (TMM Joiner)"
       }
     },
     {
@@ -143,9 +148,8 @@
       "about": "Windows tray app with champion-aware toggle macros for Paladins.",
       "stage": "beta",
       "release": {
-        "repo": "JerryT2T/jerry-tools-downloads",
-        "tag": "^paladins-macros-v",
-        "asset": "\\.zip$"
+        "repo": "JerryT2T/paladins-macros-releases",
+        "asset": "^PaladinsMacros-x64\\.exe$"
       }
     },
     {
@@ -158,9 +162,8 @@
       "about": "Screen-reading artillery calculator overlay for Hell Let Loose.",
       "stage": "beta",
       "release": {
-        "repo": "JerryT2T/jerry-tools-downloads",
-        "tag": "^hll-overlay-v",
-        "asset": "Setup.*\\.exe$",
+        "repo": "JerryT2T/hll-overlay-releases",
+        "asset": "^HLL-Overlay-Setup-x64\\.exe$",
         "prerelease": true
       }
     },
