@@ -178,3 +178,8 @@ h1{font-size:clamp(34px,5.6vw,62px);line-height:1.04;letter-spacing:-.035em;marg
 .lang li a:hover,.lang li a:focus-visible{background:var(--card-h);color:var(--tx);outline:none}
 .lang li a[aria-current]{color:var(--tx);font-weight:600;background:rgba(139,92,246,.14)}
 @media (max-width:560px){.lang summary span{display:none}}
+/* game label on game cards */
+.game{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.01em;color:#ddd6fe;background:linear-gradient(100deg,color-mix(in srgb,var(--acc) 30%,transparent),color-mix(in srgb,var(--acc2) 18%,transparent));border:1px solid color-mix(in srgb,var(--acc) 50%,transparent);padding:3px 10px 3px 8px;border-radius:8px;line-height:1.35}
+@media (prefers-color-scheme:light){.game{color:#5b21b6}}
+.fhead .game{display:flex;width:fit-content;margin:6px 0 2px;color:#ddd6fe}
+.game svg{flex:none}

@@ -79,6 +79,7 @@ function monogram(it, size = 56) {
   const letters = it.name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   return `<svg class="mono" viewBox="0 0 56 56" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="g-${it.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h} 80% 62%)"/><stop offset="1" stop-color="hsl(${(h + 50) % 360} 75% 45%)"/></linearGradient></defs><rect width="56" height="56" rx="14" fill="url(#g-${it.id})"/><text x="28" y="35.5" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="system-ui,Segoe UI,sans-serif">${esc(letters)}</text></svg>`;
 }
+const gameTag = (it) => (it.game ? `<span class="game" dir="ltr">${ICONS.pad}${esc(it.game)}</span>` : '');
 const stageChip = (it) => it.stage ? `<span class="stage stage-${it.stage}" title="${esc(T[it.stage + 'Tip'])}">${esc(T[it.stage])}</span>` : '';
 const icon = (it, size = 56) => it.icon ? `<img class="ico" src="${esc(it.icon)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">` : monogram(it, size);
 
@@ -96,6 +97,7 @@ const ICONS = {
   open: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   gh: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>',
   ha: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pad: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.9 6l-.7 3.3a2.2 2.2 0 0 1-3.9.9L15.5 16h-7l-1.8 2.2a2.2 2.2 0 0 1-3.9-.9L2.1 14A5 5 0 0 1 7 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 11v3M5.5 12.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="13.5" r="1" fill="currentColor"/></svg>',
   lock: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
 };
 function actions(it) {
@@ -124,8 +126,8 @@ function metaLine(it) {
 }
 
 function card(it) {
-  return `<article class="card" id="${esc(it.id)}" data-cat="${esc(it.category)}" data-q="${esc((it.name + ' ' + it.description + ' ' + (it.topics || []).join(' ')).toLowerCase())}">
-  <header>${icon(it)}<div class="hd"><h3>${esc(it.name)}</h3><div class="badges">${stageChip(it)}${statusBadge(it)}</div></div></header>
+  return `<article class="card" id="${esc(it.id)}" data-cat="${esc(it.category)}" data-q="${esc((it.name + ' ' + (it.game || '') + ' ' + it.description + ' ' + (it.topics || []).join(' ')).toLowerCase())}">
+  <header>${icon(it)}<div class="hd">${gameTag(it)}<h3>${esc(it.name)}</h3><div class="badges">${stageChip(it)}${statusBadge(it)}</div></div></header>
   <p dir="auto">${esc(it.description)}</p>
   ${metaLine(it)}
   ${actions(it)}
@@ -135,10 +137,10 @@ function card(it) {
 function featured(it) {
   const h = hue(it.id);
   const bg = it.image ? `<img class="fbg" src="${esc(it.image)}" alt="" loading="eager" decoding="async">` : `<div class="fbg fgrad" style="--h:${h}"></div>`;
-  return `<article class="feat" id="${esc(it.id)}" data-cat="${esc(it.category)}" data-q="${esc((it.name + ' ' + it.description).toLowerCase())}">
+  return `<article class="feat" id="${esc(it.id)}" data-cat="${esc(it.category)}" data-q="${esc((it.name + ' ' + (it.game || '') + ' ' + it.description).toLowerCase())}">
   ${bg}<div class="fshade"></div>
   <div class="fbody">
-    <div class="fhead">${icon(it, 64)}<div><span class="kicker">${esc(T.cats[it.category] || '')}</span><h3>${esc(it.name)}</h3></div><div class="badges">${stageChip(it)}${statusBadge(it)}</div></div>
+    <div class="fhead">${icon(it, 64)}<div><span class="kicker">${esc(T.cats[it.category] || '')}</span>${gameTag(it)}<h3>${esc(it.name)}</h3></div><div class="badges">${stageChip(it)}${statusBadge(it)}</div></div>
     <p dir="auto">${esc(it.description)}</p>
     ${metaLine(it)}
     ${actions(it)}
@@ -216,7 +218,7 @@ ${feats.length ? `<section class="wrap feats" aria-label="Highlights">${feats.ma
   <p class="empty" hidden id="nores">${esc(T.nothing)}</p>
   ${privateItems.length ? `<details class="more"><summary><span>${esc(T.more)}</span><i>${privateItems.length}</i></summary>
     <p class="fine">${esc(T.moreNote)}</p>
-    <ul class="plist">${privateItems.map((it) => `<li id="${esc(it.id)}">${icon(it, 36)}<div><strong>${esc(it.name)} ${stageChip(it)}</strong><span dir="auto">${esc(it.description)}</span></div><em>${esc(T.cats[it.category] || '')}</em></li>`).join('')}</ul>
+    <ul class="plist">${privateItems.map((it) => `<li id="${esc(it.id)}">${icon(it, 36)}<div><strong>${esc(it.name)} ${stageChip(it)}</strong><span dir="auto">${esc(it.description)}</span></div><em>${esc(it.game || T.cats[it.category] || '')}</em></li>`).join('')}</ul>
   </details>` : ''}
 </section>
 </main>
@@ -264,7 +266,7 @@ function renderCv() {
     return `<a href="${esc(u)}" dir="ltr">${esc(label)} ↗</a>`;
   };
   const stage = (it) => (it.stage ? `<em class="sg sg-${it.stage}">${esc(cvStage(it))}</em>` : '');
-  const catTag = (it) => `<span class="cat" style="--c:${CAT_COLOR[it.category] || '#6366f1'}">${esc(cvCat(it.category))}</span>`;
+  const catTag = (it) => `<span class="cat" style="--c:${CAT_COLOR[it.category] || '#6366f1'}">${esc(it.game || cvCat(it.category))}</span>`;
   const mLabel = (m) => (m ? fmtDate(m + '-01', T.locale, { month: 'short', year: 'numeric' }) : '');
   const now = fmtDate(new Date().toISOString(), T.locale, { month: 'short', year: 'numeric' });
   const usedCats = cats.filter((c) => items.some((i) => i.category === c.id));
