@@ -10,7 +10,7 @@
       "released": "2026-11-29T10:08:30Z",
       "prerelease": false,
       "releaseUrl": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.111.0",
-      "releaseCount": 13,
+      "releaseCount": 14,
       "download": {
         "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/download/v0.111.0/SCC-Standalone-Setup-v0.111.0.exe",
         "name": "SCC-Standalone-Setup-v0.111.0.exe",
@@ -20,6 +20,13 @@
         "sha256": "bbd51d616500cd3713bb7d6642ecd98270d9a9f5a7fc26d2981d2c0801e33eff"
       },
       "releases": [
+        {
+          "tag": "v0.115.0",
+          "date": "2026-12-04T16:09:41Z",
+          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.115.0",
+          "pre": true,
+          "summary": "Combat simulator radar field shows the auto-aim & PIP range as a span (weakest radar at lowest power to strongest at full power)."
+        },
         {
           "tag": "v0.111.0",
           "date": "2026-11-29T10:08:30Z",
@@ -68,13 +75,6 @@
           "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.96.0",
           "pre": false,
           "summary": "Settings → Updates now defaults to Automatic: the app follows the highest ring your account unlocks (admin: Alpha, collaborator: Beta, ev…"
-        },
-        {
-          "tag": "v0.50.0",
-          "date": "2026-09-02T21:47:17Z",
-          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.50.0",
-          "pre": false,
-          "summary": "Neben dem App-Logo sitzt ein kleines Abzeichen, das zeigt, wenn ein Update laedt oder bereitsteht. Bewusst kein Popup und kein Fenster: S…"
         }
       ],
       "channel": "stable"
@@ -675,7 +675,7 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-12-03T23:49:09Z",
+      "pushed": "2026-12-04T20:48:46Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.362.1",
