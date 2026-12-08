@@ -675,7 +675,7 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-12-07T18:16:03Z",
+      "pushed": "2026-12-08T17:17:14Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.430.0",
