@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## [0.9.0] — 2026-12-12
+
+### Added
+- WoWS Ship Finder: hub tile and internal subpage (`/wows/`, `/en/wows/`) with seven playstyle questions, a best-matching ship plus two alternatives with reasons, fine-tune filters (tier, nation, type, premium) and a share link.
+- Optional Wargaming account link (OpenID sign-in or player name) marks ships already owned; enabled by the Vercel env var `WG_APP_ID`.
+- Allowlist field `page` for internal subpages; CSP allows `connect-src` to the Wargaming API.
+
 ## [0.8.0] — 2026-11-29
 
 ### Added

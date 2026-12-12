@@ -1,0 +1,76 @@
+/* WoWS ship finder, on top of site.css tokens */
+.wf{padding:40px 0 64px;display:flex;flex-direction:column;gap:18px;max-width:900px}
+.wf h1:focus,.wf h2:focus{outline:none}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow)}
+.wintro{padding:40px 30px;background:radial-gradient(60% 90% at 90% 0%,rgba(34,211,238,.16),transparent 70%),radial-gradient(50% 80% at 0% 100%,rgba(139,92,246,.18),transparent 70%),var(--card)}
+.wintro h1{font-size:clamp(30px,5vw,48px);margin:6px 0 14px}
+.wf .kicker{color:var(--acc2);margin:0}
+.btn{cursor:pointer;font:inherit;font-weight:600;font-size:14px}
+.btn.big{font-size:16px;padding:12px 22px;border-radius:13px}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+.lnk{background:none;border:0;color:var(--tx2);font:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+.lnk:hover{color:var(--tx)}
+.hint{color:var(--tx3);margin:0 0 14px;font-size:14px}
+.wprog{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:18px}
+.wprog i{display:block;height:100%;background:var(--grad);border-radius:9px;transition:width .35s}
+.wstep{margin:0;color:var(--tx3);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.wq h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.02em;margin:6px 0 6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:18px 0 6px}
+.opt{position:relative;display:flex;flex-direction:column;gap:6px;text-align:start;padding:18px 18px 20px;border-radius:15px;border:1px solid var(--line-h);background:var(--card-h);color:var(--tx);font:inherit;cursor:pointer;transition:.15s}
+.opt b{font-size:16.5px}
+.opt span{color:var(--tx2);font-size:13.5px}
+.opt em{position:absolute;top:12px;inset-inline-end:14px;font-style:normal;font-size:11px;font-weight:700;color:var(--tx3);border:1px solid var(--line-h);border-radius:6px;padding:0 5px}
+.opt:hover{border-color:var(--acc);transform:translateY(-2px)}
+.opt.on{border-color:var(--acc);box-shadow:0 0 0 3px rgba(139,92,246,.25);background:color-mix(in srgb,var(--acc) 12%,var(--card-h))}
+.opt:focus-visible,.chip:focus-visible,.lnk:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.exact{margin-top:12px;color:var(--tx2);font-size:14px}
+.exact summary,.refine summary,.acct summary{cursor:pointer;font-weight:600;color:var(--tx)}
+.exact label{display:flex;align-items:center;gap:10px;margin:10px 0 2px;flex-wrap:wrap}
+input[type=range]{flex:1;min-width:180px;accent-color:var(--acc)}
+output{font-weight:800;min-width:2.4em;display:inline-block}
+.wnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}
+.wresh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wresh h1{font-size:clamp(28px,4vw,40px);margin:0}
+.note{margin:0;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx2);font-size:14px}
+.note.tip{border-color:color-mix(in srgb,var(--acc2) 45%,transparent)}
+.note.bad{border-color:color-mix(in srgb,var(--bad) 55%,transparent);color:var(--tx)}
+.ships{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ship{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,hsl(var(--h) 70% 55% / .10),transparent 55%),var(--card);overflow:hidden}
+.ship.top{grid-column:1/-1;padding:28px;border-color:color-mix(in srgb,var(--acc) 55%,transparent);box-shadow:0 0 0 3px rgba(139,92,246,.14),var(--shadow)}
+.ship header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rank{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--tx3)}
+.ship.top .rank{color:var(--acc2)}
+.pct{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--card-h);border:1px solid var(--line-h)}
+.ship h3{margin:2px 0 0;font-size:22px;letter-spacing:-.02em;display:flex;align-items:baseline;gap:10px}
+.ship.top h3{font-size:clamp(28px,4vw,36px)}
+.tier{font-size:.6em;font-weight:800;color:var(--tx3);border:1px solid var(--line-h);border-radius:8px;padding:1px 7px;letter-spacing:.02em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.tags span{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--card-h);border:1px solid var(--line);color:var(--tx2)}
+.tags .prem{border-color:color-mix(in srgb,var(--warn) 50%,transparent)}
+.tags .tree{border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.tags .have{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.ship .hl{margin:4px 0 0;font-size:15px}
+.ship.top .hl{font-size:16.5px}
+.ship h4{margin:8px 0 0;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3)}
+.why{margin:0;padding-inline-start:18px;color:var(--tx2);font-size:14px;display:grid;gap:3px}
+.dif{margin:0;color:var(--tx2);font-size:14px}
+.get{margin:auto 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--tx3);font-size:12.5px}
+.refine,.acct{padding:20px 24px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.row>b{min-width:110px;font-size:13.5px;color:var(--tx2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line-h);background:var(--card-h);color:var(--tx2);cursor:pointer}
+.chip.on{color:#fff;border-color:transparent;background:linear-gradient(100deg,#7c3aed,#4f46e5)}
+.chk{color:var(--tx2);font-size:14px}
+.acct small{color:var(--tx3);font-size:12.5px}
+.acct summary small{font-weight:500;margin-inline-start:6px}
+.acct select,.acct input{font:inherit;color:var(--tx);background:var(--bg2);border:1px solid var(--line-h);border-radius:10px;padding:8px 10px}
+.acct input{flex:1;min-width:160px}
+.acct.linked{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.acct.linked p{margin:0;color:var(--tx2)}
+.wfoot{color:var(--tx3);font-size:12.5px}
+@media (max-width:680px){.ships{grid-template-columns:1fr}.wcard,.ship.top{padding:20px}.wnav .lnk{order:3}}
+.wf button.btn.ghost{background:transparent}
+.wf button.btn.sec{background:var(--card-h)}
+.wfoot{max-width:900px;margin-top:24px}
+.acct.linked .note{flex-basis:100%}
