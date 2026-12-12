@@ -27,7 +27,7 @@ Add an entry to `catalog/allowlist.json` with `"approved": true` and push. Only 
   "release": { "repo": "JerryT2T/my-tool", "asset": "\\.exe$" } }
 ```
 
-Fields: `website` (live URL, health-checked), `repo` (public repo to crawl), `release` (`repo`, `asset` regex, optional `tag` regex, `prerelease`, `manifest`, `label`; see Releases below), `since` (YYYY-MM, for private projects), `about` (one line, only when nothing public can be crawled), `game` (the game a games item belongs to, shown as a label), `privateRepo` (`owner/name` of an approved private repo: linked with a lock and a 404 note, never crawled), `stage`, `risk`, `featured`.
+Fields: `website` (live URL, health-checked), `repo` (public repo to crawl), `release` (`repo`, `asset` regex, optional `tag` regex, `prerelease`, `manifest`, `label`; see Releases below), `since` (YYYY-MM, for private projects), `about` (one line, only when nothing public can be crawled), `game` (the game a games item belongs to, shown as a label), `privateRepo` (`owner/name` of an approved private repo: linked with a lock and a 404 note, never crawled), `page` (an internal subpage of the hub, opened in the same tab), `stage`, `risk`, `featured`.
 
 Private repositories are never crawled and never linked; they appear as "private, showcase only".
 
@@ -43,6 +43,12 @@ Per item the crawler reads all release pages of `release.repo` (paginated, draft
 - Downloads are unsigned: Windows SmartScreen may warn once ("More info" > "Run anyway"). To verify a file, compare its hash with the one in `SHA256SUMS.txt` (release asset) or the hash shown under the button: `Get-FileHash .\<file> -Algorithm SHA256` in PowerShell.
 - Link check uses HEAD (ranged GET fallback), never a full download.
 - Footer "as of" is the last successful crawl (`_meta.crawledAt` in `data/status.json`).
+
+## WoWS ship finder (`/wows/`, `/en/wows/`)
+
+A static subpage (tile `wows-ship-finder`, `"page": "wows"`): seven playstyle questions, then the best-matching World of Warships ship plus two alternatives with reasons. Sources in `src/wows/`: `ships.json` (curated trait profiles, 0-2 per axis, with Wargaming `ship_id`), `i18n.json` (German and English; the other hub languages link to English), `app.js` (scoring, share link `#a=…&t=…`), `wows.css`.
+
+Optional account link uses the public Wargaming API straight from the browser (no serverless function): OpenID sign-in for the exact port contents (`ships/stats` with `in_garage`), or a player name for ships with battles on a public profile. It appears only when the Vercel environment variable `WG_APP_ID` holds a Wargaming application id of type *Mobile/Standalone* (register at developers.wargaming.net). That id is public by design, it is sent with every request; the sign-in token stays in the tab and is removed from the URL at once. The CSP allows `connect-src` to `api.worldofwarships.{eu,com,asia}` for this.
 
 ## Local
 

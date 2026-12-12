@@ -179,6 +179,17 @@
       "privateRepo": "JerryT2T/squadline"
     },
     {
+      "id": "wows-ship-finder",
+      "approved": true,
+      "game": "World of Warships",
+      "category": "games",
+      "name": "WoWS Ship Finder",
+      "page": "wows",
+      "since": "2026-12",
+      "about": "Seven playstyle questions, then your best-matching World of Warships ship plus two alternatives, each with the reasons. Optional: link your account to see which ships you already own.",
+      "stage": "beta"
+    },
+    {
       "id": "ha-lightcompanion",
       "approved": true,
       "category": "smarthome",

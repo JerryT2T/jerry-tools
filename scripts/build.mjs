@@ -46,7 +46,7 @@ const items = allow.items.filter((i) => ALL || i.approved === true).map((i) => {
   it.stage = i.stage || (c.prerelease ? 'alpha' : major >= 1 ? 'stable' : major === 0 ? 'beta' : '');
   // A private repo (owned link, never crawled) is shown to collaborators; everyone else gets a 404.
   if (i.privateRepo) it.privateRepoUrl = `https://github.com/${i.privateRepo}`;
-  it.isPrivate = !i.website && !c.repoUrl && !c.download && !it.privateRepoUrl;
+  it.isPrivate = !i.website && !i.page && !c.repoUrl && !c.download && !it.privateRepoUrl;
   it.updated = [c.released, c.pushed].filter(Boolean).sort().pop() || '';
   if (c.hacs && c.repoUrl) {
     const [owner, repo] = i.repo.split('/');
@@ -104,6 +104,8 @@ const ICONS = {
 function actions(it) {
   const a = [];
   const btn = (href, label, kind, ic, extra = '') => `<a class="btn ${kind}" href="${esc(href)}" rel="noopener" target="_blank" ${extra}>${ICONS[ic]}<span>${label}</span></a>`;
+  // An internal subpage of the hub (e.g. the WoWS ship finder) opens in the same tab.
+  if (it.page) a.push(`<a class="btn pri" href="${esc(pagePath(it.page))}">${ICONS.open}<span>${esc(T.open)}</span></a>`);
   if (it.website) a.push(btn(it.website, esc(T.open), 'pri', 'open'));
   if (it.download) a.push(btn(it.download.url, `${esc(T.download)} ${esc(it.version || '')}`.trim() + (it.download.channel && it.download.channel !== 'stable' ? ` <em class="ch">${esc(T[it.download.channel] || it.download.channel)}</em>` : ''), it.website ? 'sec' : 'pri', 'dl', `title="${esc(it.download.name)} · ${fmtSize(it.download.size)}"`));
   if (it.hacsUrl) a.push(btn(it.hacsUrl, esc(T.hacs), a.length ? 'sec' : 'pri', 'ha'));
@@ -307,6 +309,41 @@ function renderCv() {
 </article></body></html>`;
 }
 
+// ---------- internal subpages (WoWS ship finder) ----------
+const WOWS_T = JSON.parse(await readFile(path.join(ROOT, 'src/wows/i18n.json'), 'utf8'));
+const WOWS_SHIPS = JSON.parse(await readFile(path.join(ROOT, 'src/wows/ships.json'), 'utf8')).ships;
+const WOWS_JS = await readFile(path.join(ROOT, 'src/wows/app.js'), 'utf8');
+const WOWS_CSS = await readFile(path.join(ROOT, 'src/wows/wows.css'), 'utf8');
+// Public Wargaming client app id (set WG_APP_ID in Vercel). Not a secret: browsers send it with every API call.
+const WG_APP_ID = /^[0-9a-f]{32}$/i.test(process.env.WG_APP_ID || '') ? process.env.WG_APP_ID : '';
+const WOWS_LANGS = Object.keys(WOWS_T);
+function pagePath(page) {
+  const l = WOWS_LANGS.includes(LANG) ? LANG : 'en';
+  return l === 'de' ? `/${page}/` : `/${l}/${page}/`;
+}
+function renderWows() {
+  const W = WOWS_T[LANG];
+  const data = JSON.stringify({ lang: LANG, t: W, ships: WOWS_SHIPS, appId: WG_APP_ID }).replace(/</g, '\\u003c');
+  const alt = WOWS_LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${l === 'de' ? '' : '/' + l}/wows/">`).join('');
+  return `<!doctype html><html lang="${LANG}" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(W.title)} · ${HANDLE}</title>
+<meta name="description" content="${esc(W.metaDesc)}">${alt}
+<meta property="og:title" content="${esc(W.title)}"><meta property="og:description" content="${esc(W.metaDesc)}">
+<meta name="theme-color" content="#0b0d14"><link rel="icon" href="${FAVICON}">
+<style>${CSS}${WOWS_CSS}</style></head><body>
+<div class="aurora" aria-hidden="true"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="${langPath(LANG)}#wows-ship-finder">${LOGO}<span>${HANDLE}<small>${esc(W.back)}</small></span></a>
+  <nav>${WOWS_LANGS.map((l) => `<a href="${l === 'de' ? '' : '/' + l}/wows/" hreflang="${l}" lang="${l}"${l === LANG ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</nav>
+</div></header>
+<main class="wrap wf" id="wf" aria-live="polite"></main>
+<footer class="wrap foot wfoot"><p>${esc(W.foot)}</p></footer>
+<script type="application/json" id="wows-data">${data}</script>
+<script>${WOWS_JS}</script>
+</body></html>`;
+}
+
 // ---------- Atom feed ----------
 const feed = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom"><title>${HANDLE} · Neuigkeiten</title><link href="${SITE}/"/><link rel="self" href="${SITE}/feed.xml"/><id>${SITE}/</id><updated>${esc(lastChange)}</updated>
@@ -325,6 +362,14 @@ for (const l of LANGS) {
   const cvDir = path.join(DIST, cvPath(l));
   await mkdir(cvDir, { recursive: true });
   await writeFile(path.join(cvDir, 'index.html'), renderCv());
+}
+if (items.some((i) => i.page === 'wows')) {
+  for (const l of WOWS_LANGS) {
+    T = I18N[l]; LANG = l;
+    const dir = path.join(DIST, l === 'de' ? '' : l, 'wows');
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, 'index.html'), renderWows());
+  }
 }
 T = I18N.de; LANG = 'de';
 await writeFile(path.join(DIST, 'feed.xml'), feed);
