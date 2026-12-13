@@ -90,12 +90,15 @@
       "id": "stretchtimer",
       "title": "StretchTimer",
       "description": "Geführte Dehn- und Mobilisationsübungen mit Sprachansagen.",
-      "icon": "/crawled/stretchtimer-icon.png"
+      "icon": "/crawled/stretchtimer-icon.png",
+      "image": "/crawled/stretchtimer-og.jpg"
     },
     "kinetiq": {
       "id": "kinetiq",
       "title": "Kinetiq",
-      "icon": "/crawled/kinetiq-icon.png"
+      "icon": "/crawled/kinetiq-icon.png",
+      "description": "Your personal training plan, set by set: guided sessions, nutrition and progress. Installable and offline.",
+      "image": "/crawled/kinetiq-og.jpg"
     },
     "astro-profile-switcher": {
       "id": "astro-profile-switcher",
