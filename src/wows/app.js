@@ -122,7 +122,7 @@
     const noSub = goal !== null && Math.round(goal) === 1 && st.w[QI.goal] > 0; // no submarines in Operations
     return SHIPS.filter((s) => s.t >= lo && s.t <= hi
       && (!st.nat.size || st.nat.has(s.nat)) && (!st.cls.size || st.cls.has(s.c))
-      && (st.prem || !s.p) && !(noSub && s.c === 'SS')
+      && (st.prem || !s.p || owned(s)) && !(noSub && s.c === 'SS')
       && (own === 'all' || !st.acct || (own === 'have') === owned(s)));
   }
   function score(s, P) {
@@ -176,7 +176,7 @@
     if (picks.length === 3 && picks[2].v > picks[1].v) picks.push(picks.splice(1, 1)[0]);
     return { list: picks.concat(scored.slice(0, 10 - picks.length)), P, pad, widened: pad > 0 };
   }
-  const lvl = (v) => (v < 0.75 ? 0 : v < 1.5 ? 1 : 2);
+  const lvl = (v) => (v <= 0.5 ? 0 : v >= 1.75 ? 2 : 1);
   function reasons(s, P) {
     const out = [];
     for (const ax of AX) {
@@ -411,7 +411,7 @@
         <span class="rr-p"><span>${esc(tr(T.pct, { p: pct(x.v) }))}</span><i style="--p:${pct(x.v)}%"></i></span></button></li>`;
     }).join('');
     return `<div class="rl-w"><button class="lnk rl-more" data-more data-f="more" aria-expanded="${open}">${esc(open ? T.less : tr(T.more, { n: list.length }))}</button>
-      ${open ? `<h3 class="rl-h">${esc(tr(T.moreList, { n: list.length }))}</h3><ol class="rl" start="4">${rows}</ol>` : ''}</div>`;
+      ${open ? `<h3 class="rl-h">${esc(tr(T.moreList, { n: list.length }))}</h3>${list.slice(3).some((x) => x.v > list[2].v) ? `<p class="hint sm">${esc(T.moreNote)}</p>` : ''}<ol class="rl" start="4">${rows}</ol>` : ''}</div>`;
   }
   function viewOwn(R) {
     if (st.acct) {
