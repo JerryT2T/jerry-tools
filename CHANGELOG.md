@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [0.11.2] — 2026-12-13
+
+### Changed
+- More compact hub layout: smaller hero with stats beside the text, lower highlight tiles, denser cards (four per row on wide screens). The page is about 20% shorter on desktop.
+- Phones: compact highlight tiles, stats in one row, a filter bar that no longer sticks to the top, and touch targets of at least 44 px.
+
 ## [0.11.1] — 2026-12-13
 
 ### Changed
