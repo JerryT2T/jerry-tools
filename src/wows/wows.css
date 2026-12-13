@@ -112,6 +112,7 @@ details.fs[open] summary output::after{content:" ▴"}
 .wx,.wt-x{background:none;border:0;color:var(--tx3);font-size:20px;line-height:1;padding:4px 8px;border-radius:8px;cursor:pointer}
 .wx:hover,.wt-x:hover{color:var(--tx);background:var(--card-h)}
 .wown{display:flex;align-items:center;gap:10px}
+.wt-own{display:none}
 /* top-3 tabs */
 .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pk{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;min-height:54px;padding:8px 12px;text-align:start;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;font:inherit;transition:border-color .15s,background .15s}
@@ -277,6 +278,7 @@ details.fs[open] summary output::after{content:" ▴"}
   .wtune::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line-h);margin:0 auto 8px}
   .wt-h{position:sticky;top:-12px;z-index:1;background:var(--bg2);padding:4px 0}
   .wt-x{display:block}
+  .wt-own{display:block}
   .wtune .keys{display:none}
   .wsheet-tg{flex:none;display:flex;align-items:center;gap:7px;min-height:36px;padding:6px 14px;border-radius:999px;border:0;color:#fff;font:inherit;font-weight:700;font-size:13.5px;background:linear-gradient(100deg,#7c3aed,#4f46e5 60%,#0891b2);cursor:pointer;white-space:nowrap}
   .wsheet-tg[aria-expanded=true]{box-shadow:0 0 0 2px var(--acc2)}
@@ -327,4 +329,5 @@ details.fs[open] summary output::after{content:" ▴"}
   .wchip-f{min-height:36px;padding:6px 12px}
   .lnk.xs{padding:8px 6px}
   .qr-h{padding:12px 2px}
+  .wx,.wt-x{min-width:44px;min-height:44px}
 }

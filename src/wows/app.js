@@ -413,10 +413,14 @@
     return `<div class="rl-w"><button class="lnk rl-more" data-more data-f="more" aria-expanded="${open}">${esc(open ? T.less : tr(T.more, { n: list.length }))}</button>
       ${open ? `<h3 class="rl-h">${esc(tr(T.moreList, { n: list.length }))}</h3>${list.slice(3).some((x) => x.v > list[2].v) ? `<p class="hint sm">${esc(T.moreNote)}</p>` : ''}<ol class="rl" start="4">${rows}</ol>` : ''}</div>`;
   }
+  // All / played / new: in the result column, and again inside the phone sheet (data-f prefix keeps focus targets unique).
+  function ownSeg(R, f) {
+    const lbl = ownLbls();
+    return `<div class="seg" role="group" aria-label="${esc(T.ownLbl)}">${['all', 'have', 'new'].map((o) => `<button data-own="${o}" data-f="${f}-${o}" aria-pressed="${st.own === o}"${st.own === o ? ' class="on"' : ''}>${esc(lbl[o])} <small>${candidates(R.pad, o).length}</small></button>`).join('')}</div>`;
+  }
   function viewOwn(R) {
     if (st.acct) {
-      const lbl = ownLbls();
-      return `<div class="wown"><span class="wown-l">${esc(T.ownLbl)}</span><div class="seg" role="group" aria-label="${esc(T.ownLbl)}">${['all', 'have', 'new'].map((o) => `<button data-own="${o}" data-f="own-${o}" aria-pressed="${st.own === o}"${st.own === o ? ' class="on"' : ''}>${esc(lbl[o])} <small>${candidates(R.pad, o).length}</small></button>`).join('')}</div></div>${ownBest(R)}`;
+      return `<div class="wown"><span class="wown-l">${esc(T.ownLbl)}</span>${ownSeg(R, 'own')}</div>${ownBest(R)}`;
     }
     if (APP && !ss.get('wows-inv-x')) return `<div class="winv">${ICON_USER}<span>${esc(T.invite)}</span><button class="lnk" data-invite>${esc(T.inviteBtn)} →</button><button class="wx" data-inv-x aria-label="${esc(T.close)}">×</button></div>`;
     return '';
@@ -460,6 +464,7 @@
         <button class="lnk xs" data-reset data-f="reset"${n ? '' : ' hidden'}>${esc(T.reset)}</button>
         <button class="wt-x" data-sheet-close data-f="sx" aria-label="${esc(T.close)}">×</button></div>
       <div class="wt-f">
+        ${st.acct && st.res ? `<div class="fs wt-own" data-k="own"><div class="fs-h"><span>${esc(T.ownLbl)}</span></div>${ownSeg(st.res, 'sown')}</div>` : ''}
         <div class="fs${st.cls.size ? ' chg' : ''}" data-k="cls"><div class="fs-h"><span>${esc(T.classes)}</span></div><div class="chips">${Object.keys(T.cls).map((c) => chip('cls', c, T.cls[c])).join('')}</div></div>
         <div class="fs${st.base && st.prem !== st.base.prem ? ' chg' : ''}" data-k="prem"><div class="fs-h"><span>${esc(T.premLbl)}</span></div><div class="seg" role="group" aria-label="${esc(T.premLbl)}">${[false, true].map((o) => `<button data-prem="${o ? 1 : 0}" data-f="prem${o ? 1 : 0}" aria-pressed="${st.prem === o}"${st.prem === o ? ' class="on"' : ''}>${esc(o ? T.premAll : T.premTree)}</button>`).join('')}</div>${st.base?.prem === false && !st.prem && st.premAuto ? `<small class="hint sm">${esc(T.premHint)}</small>` : ''}</div>
         <details class="fs nat${st.nat.size ? ' chg' : ''}" data-k="nat"${st.natOpen ? ' open' : ''}><summary class="fs-h" data-f="natsum"><span>${esc(T.nations)}</span><output>${esc(natOut)}</output></summary><div class="chips">${NATS.map((x) => chip('nat', x, T.nat[x])).join('')}</div></details>
