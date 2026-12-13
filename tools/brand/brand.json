@@ -1,0 +1,290 @@
+{
+  "$comment": "Brand kit for every hub item: one icon and one promo image (1200x630, store-style feature graphic). render.mjs writes tools/brand/out/<id>/{icon.png,promo.jpg}; each project keeps its copy in brand/ (source of truth for its own releases). 'icon' is either a file relative to this folder's repo root's parent (an existing icon) or a glyph from icons.svg.json. Texts stay in English.",
+  "items": [
+    {
+      "id": "verse-companion", "repoDir": "Verse-Companion-Web",
+      "icon": { "file": "Verse-Companion-Web/public/icons/brand/vc-512.png" }, "badge": "Verse-Companion-Web/public/icons/made-by-community.png",
+      "accent": "#38bdf8", "accent2": "#0ea5e9",
+      "kicker": "Star Citizen · Web app & desktop",
+      "title": "Verse Companion",
+      "tagline": "Your terminal to the verse.",
+      "features": [
+        ["Verse News", "Comm-Link, Spectrum and server status in one feed"],
+        ["Codex", "Ships, items and locations, searchable in seconds"],
+        ["Hangar & loadouts", "Your fleet and fittings, always at hand"],
+        ["Desktop app", "The verse on your Windows PC too"]
+      ],
+      "chips": ["Free", "Fan-made", "Alpha"]
+    },
+    {
+      "id": "hatchit", "repoDir": "hatchit",
+      "icon": { "file": "hatchit/.claude/design-system/project/assets/icon-512.png" },
+      "accent": "#fb7a4a", "accent2": "#8b5cf6",
+      "kicker": "For friend groups · Web app",
+      "title": "Hatch it!",
+      "tagline": "Plan your next adventure together.",
+      "features": [
+        ["Trips & LAN parties", "One place for every plan of your group"],
+        ["Vote together", "Dates, places and ideas decided in minutes"],
+        ["Split costs", "Who paid what, settled fairly"],
+        ["Sign in with Google", "Invite friends with a link"]
+      ],
+      "chips": ["Free", "Installable", "Alpha"]
+    },
+    {
+      "id": "stretchtimer", "repoDir": "StretchTimer",
+      "icon": { "file": "StretchTimer/public/icons/icon-512.png" },
+      "accent": "#34d399", "accent2": "#eab308",
+      "kicker": "Mobility · Web app",
+      "title": "StretchTimer",
+      "tagline": "Guided stretching that keeps you going.",
+      "features": [
+        ["Big countdown", "Colour-coded phases, beeps and voice cues"],
+        ["Daily plan", "Today's due exercises as a traffic light"],
+        ["Streaks & rings", "Progress you can see every week"],
+        ["Fully offline", "Installable PWA, no account needed"]
+      ],
+      "chips": ["Free", "Offline", "Beta"]
+    },
+    {
+      "id": "kinetiq", "repoDir": "kinetiq",
+      "icon": { "file": "kinetiq/public/pwa-512.png" },
+      "accent": "#c6f135", "accent2": "#22d3ee",
+      "kicker": "Training · Web app",
+      "title": "Kinetiq",
+      "tagline": "Your personal training plan, set by set.",
+      "features": [
+        ["Plan in a minute", "Built around goal, schedule and equipment"],
+        ["Guided sessions", "Every set, rep and rest timer"],
+        ["Nutrition & body", "Track what you eat and how you change"],
+        ["Optional AI coach", "Works offline, installable"]
+      ],
+      "chips": ["Free", "Offline", "Beta"]
+    },
+    {
+      "id": "astro-profile-switcher", "repoDir": "astro-profile-switcher", "releasesRepo": "JerryT2T/astro-profile-switcher-releases",
+      "icon": { "glyph": "headset" },
+      "accent": "#a78bfa", "accent2": "#22d3ee",
+      "kicker": "Windows · Tray app",
+      "title": "Astro Profile Switcher",
+      "tagline": "The right sound for whatever you do.",
+      "features": [
+        ["Automatic EQ", "Game, film or music preset on your Astro A50"],
+        ["Instant switch", "Event-driven, no polling, no lag"],
+        ["Battery at a glance", "Charge level right in the tray"],
+        ["Tiny & silent", "Runs in the background, starts with Windows"]
+      ],
+      "chips": ["Free", "Windows 10/11"]
+    },
+    {
+      "id": "disk-performance-analyzer", "repoDir": "diskPerformanceAnalyzer",
+      "icon": { "file": "diskPerformanceAnalyzer/src/DiskPerformanceAnalyzer/Assets/app.png" },
+      "accent": "#4ade80", "accent2": "#60a5fa",
+      "kicker": "Windows · Diagnostics",
+      "title": "Disk Performance Analyzer",
+      "tagline": "See who is hammering your disks.",
+      "features": [
+        ["Live per disk", "IOPS, throughput and a 60 s sparkline"],
+        ["Process table", "Who issued the requests, and how many"],
+        ["Folder breakdown", "Where on disk a process is busy"],
+        ["One filter", "Click a row to isolate it everywhere"]
+      ],
+      "chips": ["Free", "Open source", "Windows"]
+    },
+    {
+      "id": "auto-unpack-downloads", "repoDir": "AutoUnpackDownloads", "releasesRepo": "JerryT2T/AutoUnpackDownloads-releases",
+      "icon": { "file": "AutoUnpackDownloads/assets/icon.png" },
+      "accent": "#fbbf24", "accent2": "#3b82f6",
+      "kicker": "Windows · Tray app",
+      "title": "AutoUnpackDownloads",
+      "tagline": "Downloads that unpack themselves.",
+      "features": [
+        ["Watches Downloads", "Finished archives are unpacked right away"],
+        ["Clean folders", "No more folder-in-a-folder mess"],
+        ["Tidy up", "Archive goes to the recycle bin when done"],
+        ["One click away", "Notification opens the new folder"]
+      ],
+      "chips": ["Free", "Windows 10/11", "Beta"]
+    },
+    {
+      "id": "onedrive-linker", "repoDir": "OneDriveLinker", "releasesRepo": "JerryT2T/OneDriveLinker-releases",
+      "icon": { "glyph": "cloudlink" },
+      "accent": "#38bdf8", "accent2": "#818cf8",
+      "kicker": "Windows · Utility",
+      "title": "OneDriveLinker",
+      "tagline": "Sync any folder without moving it.",
+      "features": [
+        ["Any folder", "Link it into OneDrive from anywhere on your PC"],
+        ["Stays in place", "A symbolic link, your paths keep working"],
+        ["One-shot wizard", "Pick, name, done"],
+        ["No install", "A single exe"]
+      ],
+      "chips": ["Free", "Windows 10/11", "Stable"]
+    },
+    {
+      "id": "anno-multiplayer-mod", "repoDir": "Anno1800-TheMultiplayerMod", "brandRepo": "JerryT2T/jerry-tools-downloads", "brandPath": "brand/anno-multiplayer-mod",
+      "icon": { "file": "Anno1800-TheMultiplayerMod/mod/icon.png" },
+      "accent": "#d4a94e", "accent2": "#38bdf8",
+      "kicker": "Anno 1800 · Multiplayer mod",
+      "title": "Entwined",
+      "tagline": "Trade creates power. War has a price.",
+      "features": [
+        ["Geopolitics", "Economic ties turn into political weight"],
+        ["Trade worth protecting", "Partners gain from each other"],
+        ["Contained conflict", "Aggression costs the aggressor"],
+        ["Pure ModOps", "Loads cleanly, no game files touched"]
+      ],
+      "chips": ["Free", "Fan-made", "Alpha"]
+    },
+    {
+      "id": "paladins-macros", "repoDir": "PaladinsMacros", "releasesRepo": "JerryT2T/paladins-macros-releases",
+      "icon": { "glyph": "shieldbolt" },
+      "accent": "#fbbf24", "accent2": "#f97316",
+      "kicker": "Paladins · Tray app",
+      "title": "Paladins Macros",
+      "tagline": "Champion-aware toggle macros.",
+      "features": [
+        ["Press 1, 2 or 3", "An ability repeats until you toggle it off"],
+        ["Knows your champion", "Read from the game's own log"],
+        ["Safe by design", "Never spams abilities that break"],
+        ["No memory access", "Reads two config files, nothing else"]
+      ],
+      "chips": ["Free", "Windows", "Beta"]
+    },
+    {
+      "id": "hll-overlay", "repoDir": "hll-overlay", "releasesRepo": "JerryT2T/hll-overlay-releases",
+      "icon": { "file": "hll-overlay/assets/icon.png" },
+      "accent": "#86d36b", "accent2": "#f59e0b",
+      "kicker": "Hell Let Loose · Overlay",
+      "title": "HLL Artillery Overlay",
+      "tagline": "Firing solutions the moment you need them.",
+      "features": [
+        ["Tilt-corrected mils", "Per squad marker, rounded to whole mils"],
+        ["Auto calibration", "Faction detection and one-shot calibration"],
+        ["Game-gated", "Shows and scans only while HLL is active"],
+        ["No injection", "Pure screen capture, no memory reading"]
+      ],
+      "chips": ["Free", "Windows", "Beta"]
+    },
+    {
+      "id": "squadline", "repoDir": "squadline", "hubMedia": true,
+      "icon": { "glyph": "squad" },
+      "accent": "#fb923c", "accent2": "#facc15",
+      "kicker": "Battlefield 6 · Portal game mode",
+      "title": "Squadline",
+      "tagline": "Win as a squad, not as a crowd.",
+      "features": [
+        ["Squad orders", "Every squad gets its own objective"],
+        ["Score as a unit", "Teamwork pays, lone wolves don't"],
+        ["Revive & spawn together", "Stay in the fight as one"],
+        ["Fair for everyone", "No stat buffs, coordination wins"]
+      ],
+      "chips": ["Free", "BF6 Portal", "Alpha"]
+    },
+    {
+      "id": "wows-ship-finder", "hubMedia": true,
+      "icon": { "glyph": "ship" },
+      "accent": "#60a5fa", "accent2": "#22d3ee",
+      "kicker": "World of Warships · Web",
+      "title": "WoWS Ship Finder",
+      "tagline": "Which ship fits your playstyle?",
+      "features": [
+        ["Seven questions", "About how you like to play"],
+        ["Your best match", "Plus two alternatives, with reasons"],
+        ["Every ship", "Tier I to XI, all nations"],
+        ["Your port", "Link your account to mark ships you own"]
+      ],
+      "chips": ["Free", "No sign-up", "Beta"]
+    },
+    {
+      "id": "ha-lightcompanion", "repoDir": "homeassistant-lightcompanion",
+      "icon": { "glyph": "bulb" },
+      "accent": "#f472b6", "accent2": "#fde047",
+      "kicker": "Home Assistant · Integration",
+      "title": "Light Companion",
+      "tagline": "Say it, and your lights play it.",
+      "features": [
+        ["Chat or voice", "\"Disco like the music, but dark colours\""],
+        ["Follows the music", "Reacts to what plays in the room"],
+        ["Local effect engine", "Validated light plans, smooth effects"],
+        ["Your AI provider", "Pick one, it handles the rooms"]
+      ],
+      "chips": ["Free", "HACS", "Open source"]
+    },
+    {
+      "id": "ha-youtube-music", "repoDir": "homeassistant-youtube-music-connector",
+      "icon": { "file": "homeassistant-youtube-music-connector/custom_components/youtube_music_connector/brand/icon.png" },
+      "accent": "#ef4444", "accent2": "#fbbf24",
+      "kicker": "Home Assistant · Integration",
+      "title": "YouTube Music Connector",
+      "tagline": "Your music, on every speaker at home.",
+      "features": [
+        ["Search everything", "Songs, artists and playlists"],
+        ["Play anywhere", "On any compatible media player"],
+        ["Sidebar & card", "Browse and play from your dashboard"],
+        ["Automations", "One service for scripts and routines"]
+      ],
+      "chips": ["Free", "HACS", "Open source"]
+    },
+    {
+      "id": "ha-customapps", "repoDir": "homeassistant-customapps",
+      "icon": { "glyph": "tiles" },
+      "accent": "#18bcf2", "accent2": "#34d399",
+      "kicker": "Home Assistant · Developer framework",
+      "title": "Custom Apps Framework",
+      "tagline": "Build Home Assistant apps without boilerplate.",
+      "features": [
+        ["Sidebar panels", "Register your dashboard in one call"],
+        ["Encrypted secrets", "Credential store with audit trail"],
+        ["Update notices", "Restart prompts via HA Repairs"],
+        ["Versioning", "One version across all files"]
+      ],
+      "chips": ["Free", "Python", "Open source"]
+    },
+    {
+      "id": "ha-finance", "repoDir": "homeassistant-finance",
+      "icon": { "file": "homeassistant-finance/custom_components/finance_dashboard/brand/icon@2x.png" },
+      "accent": "#2dd4bf", "accent2": "#a3e635",
+      "kicker": "Home Assistant · Integration",
+      "title": "Finance",
+      "tagline": "Your household money, at home in Home Assistant.",
+      "features": [
+        ["Live banking", "European banks via PSD2, your own accounts"],
+        ["Free to spend", "Today, week and year with virtual pots"],
+        ["Budget & contracts", "Plan vs. actual, notice deadlines"],
+        ["Multi-person", "Owners, split models, shared costs"]
+      ],
+      "chips": ["Free", "HACS", "Open source"]
+    },
+    {
+      "id": "ha-bcontroller", "repoDir": "homeassistant-bcontroller",
+      "icon": { "glyph": "candles" },
+      "accent": "#f7931a", "accent2": "#facc15",
+      "kicker": "Home Assistant · Experiment",
+      "title": "B-Controller",
+      "tagline": "An AI trading experiment, inside Home Assistant.",
+      "features": [
+        ["BTC spot trading", "Via the Binance API"],
+        ["AI analysis", "Market reads and trade decisions by Claude"],
+        ["Stop-loss cascade", "Risk rules before every trade"],
+        ["Dashboard card", "Portfolio as Home Assistant sensors"]
+      ],
+      "chips": ["Open source", "At your own risk"]
+    },
+    {
+      "id": "dotclaude", "repoDir": "dotclaude",
+      "icon": { "glyph": "terminal" },
+      "accent": "#f97316", "accent2": "#fb7185",
+      "kicker": "Claude Code · Plugin",
+      "title": "dotclaude",
+      "tagline": "Ship in one sentence.",
+      "features": [
+        ["\"Ship it\"", "Build, version, PR, merge and tag in one go"],
+        ["One card per task", "Results, evidence and the next decision"],
+        ["Guard rails", "No writes on main, no force-push"],
+        ["Runs while you're away", "Works off the backlog on its own"]
+      ],
+      "chips": ["Free", "Open source", "Plugin"]
+    }
+  ]
+}

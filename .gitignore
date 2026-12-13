@@ -84,3 +84,4 @@ catalog/*.local.json
 **/.claude/local-llm/
 **/.claude/*.tmp
 # <<< claude (managed) <<<
+tools/brand/out/
