@@ -65,6 +65,16 @@
       "stage": "beta"
     },
     {
+      "id": "kinetiq",
+      "approved": true,
+      "category": "friends",
+      "name": "Kinetiq",
+      "website": "https://kinetiq-inky.vercel.app",
+      "since": "2026-12",
+      "about": "Installable personal-training web app: builds a plan around your goal, schedule and equipment, guides you through every set, tracks nutrition and body data, and works offline. Optional AI coach. Sign in with a Google account.",
+      "stage": "beta"
+    },
+    {
       "id": "astro-profile-switcher",
       "approved": true,
       "category": "pc",

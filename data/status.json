@@ -21,6 +21,13 @@
       "website": true
     }
   },
+  "kinetiq": {
+    "state": "up",
+    "since": "2026-12-13T19:57:05.625Z",
+    "checks": {
+      "website": true
+    }
+  },
   "astro-profile-switcher": {
     "state": "up",
     "since": "2026-11-28T23:49:11.902Z",
@@ -125,6 +132,6 @@
     }
   },
   "_meta": {
-    "crawledAt": "2026-12-13T04:24:04.529Z"
+    "crawledAt": "2026-12-13T19:57:05.629Z"
   }
 }
