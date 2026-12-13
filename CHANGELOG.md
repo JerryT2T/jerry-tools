@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## [0.12.0] — 2026-12-13
+
+### Added
+- Detail images: cards with a promo image show a thumbnail that opens it large in a dialog (`#d-<id>` deep link); highlights show it on top. Cards without one stay as before.
+- Crawler reads each project's brand kit (`brand/icon.png`, `brand/promo.*`) from its public repo or releases repo.
+- `tools/brand/`: renders a matching icon and a store-style promo image per item.
+
 ## [0.11.3] — 2026-12-13
 
 ### Added
