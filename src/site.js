@@ -49,4 +49,22 @@
     apply();
   }));
   input?.addEventListener('input', apply);
+
+  // Detail image dialog: thumbnails and featured pictures open it; #d-<id> in the URL opens it on load.
+  const openD = (id) => {
+    const d = document.getElementById(id);
+    if (!d || d.open) return;
+    d.showModal();
+    document.body.classList.add('modal');
+    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  };
+  document.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => openD(b.dataset.d)));
+  document.querySelectorAll('dialog.dlg').forEach((d) => {
+    d.addEventListener('close', () => {
+      document.body.classList.remove('modal');
+      if (location.hash === '#' + d.id) history.replaceState(null, '', location.pathname + location.search);
+    });
+    d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+  });
+  if (location.hash.startsWith('#d-')) openD(location.hash.slice(1));
 })();

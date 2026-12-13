@@ -24,6 +24,8 @@
     "dlNote": "direkt aus dem GitHub-Release · unsigniert, Windows fragt evtl. einmal nach · SHA-256 prüfen: SHA256SUMS.txt, Get-FileHash",
     "risk": "Auf eigene Gefahr · keine Finanz- oder Anlageberatung",
     "updated": "aktualisiert", "since": "seit",
+    "details": "Bild und Details zu {n}", "close": "Schließen",
+
     "alpha": "Alpha", "alphaTip": "früh, kann wackeln", "beta": "Beta", "betaTip": "benutzbar, wird noch ausgebaut", "stable": "Stabil", "stableTip": "ausgereift",
     "statusPartial": "Teilweise gestört", "statusDown": "Offline", "statusSince": "seit",
     "foot": "Inhalte werden automatisch aus öffentlichen Quellen gelesen (GitHub, die Websites selbst) und alle 6 Stunden geprüft. Keine Cookies, kein Tracking.",
@@ -55,6 +57,8 @@
     "dlNote": "straight from the GitHub release · unsigned, Windows may ask once · verify SHA-256: SHA256SUMS.txt, Get-FileHash",
     "risk": "Use at your own risk · not financial or investment advice",
     "updated": "updated", "since": "since",
+    "details": "Image and details: {n}", "close": "Close",
+
     "alpha": "Alpha", "alphaTip": "early, may be shaky", "beta": "Beta", "betaTip": "usable, still growing", "stable": "Stable", "stableTip": "mature",
     "statusPartial": "Partly degraded", "statusDown": "Offline", "statusSince": "since",
     "foot": "Content is read automatically from public sources (GitHub and the websites themselves) and checked every 6 hours. No cookies, no tracking.",
@@ -86,6 +90,8 @@
     "dlNote": "directo desde la versión de GitHub · sin firmar, Windows puede preguntar una vez · comprueba el SHA-256: SHA256SUMS.txt, Get-FileHash",
     "risk": "Bajo tu propio riesgo · no es asesoramiento financiero",
     "updated": "actualizado", "since": "desde",
+    "details": "Imagen y detalles: {n}", "close": "Cerrar",
+
     "alpha": "Alfa", "alphaTip": "temprano, puede fallar", "beta": "Beta", "betaTip": "usable, en desarrollo", "stable": "Estable", "stableTip": "maduro",
     "statusPartial": "Fallos parciales", "statusDown": "Fuera de línea", "statusSince": "desde",
     "foot": "El contenido se lee automáticamente de fuentes públicas (GitHub y las propias webs) y se comprueba cada 6 horas. Sin cookies ni rastreo.",
@@ -117,6 +123,8 @@
     "dlNote": "directement depuis la version GitHub · non signé, Windows peut demander une fois · vérifier le SHA-256 : SHA256SUMS.txt, Get-FileHash",
     "risk": "À vos risques · pas un conseil financier",
     "updated": "mis à jour", "since": "depuis",
+    "details": "Image et détails : {n}", "close": "Fermer",
+
     "alpha": "Alpha", "alphaTip": "précoce, peut être instable", "beta": "Bêta", "betaTip": "utilisable, encore en évolution", "stable": "Stable", "stableTip": "abouti",
     "statusPartial": "Partiellement perturbé", "statusDown": "Hors ligne", "statusSince": "depuis",
     "foot": "Le contenu est lu automatiquement depuis des sources publiques (GitHub et les sites eux-mêmes) et vérifié toutes les 6 heures. Sans cookies ni pistage.",
@@ -148,6 +156,8 @@
     "dlNote": "direto da versão no GitHub · sem assinatura, o Windows pode perguntar uma vez · verifique o SHA-256: SHA256SUMS.txt, Get-FileHash",
     "risk": "Por sua conta e risco · não é aconselhamento financeiro",
     "updated": "atualizado", "since": "desde",
+    "details": "Imagem e detalhes: {n}", "close": "Fechar",
+
     "alpha": "Alfa", "alphaTip": "inicial, pode falhar", "beta": "Beta", "betaTip": "utilizável, ainda evoluindo", "stable": "Estável", "stableTip": "maduro",
     "statusPartial": "Falhas parciais", "statusDown": "Offline", "statusSince": "desde",
     "foot": "O conteúdo é lido automaticamente de fontes públicas (GitHub e os próprios sites) e verificado a cada 6 horas. Sem cookies, sem rastreamento.",
@@ -179,6 +189,8 @@
     "dlNote": "直接来自 GitHub 发布 · 未签名，Windows 可能会询问一次 · 校验 SHA-256：SHA256SUMS.txt、Get-FileHash",
     "risk": "风险自负 · 不构成投资建议",
     "updated": "更新于", "since": "始于",
+    "details": "{n} 的图片和详情", "close": "关闭",
+
     "alpha": "Alpha", "alphaTip": "早期版本，可能不稳定", "beta": "Beta", "betaTip": "可用，仍在完善", "stable": "稳定", "stableTip": "成熟",
     "statusPartial": "部分异常", "statusDown": "离线", "statusSince": "自",
     "foot": "内容自动读取自公开来源（GitHub 和各网站本身），每 6 小时检测一次。无 Cookie，无跟踪。",
@@ -210,6 +222,8 @@
     "dlNote": "सीधे GitHub रिलीज़ से · बिना साइन किया, Windows एक बार पूछ सकता है · SHA-256 जाँचें: SHA256SUMS.txt, Get-FileHash",
     "risk": "अपने जोखिम पर · कोई वित्तीय सलाह नहीं",
     "updated": "अपडेट", "since": "से",
+    "details": "{n}: चित्र और विवरण", "close": "बंद करें",
+
     "alpha": "अल्फ़ा", "alphaTip": "शुरुआती, अस्थिर हो सकता है", "beta": "बीटा", "betaTip": "इस्तेमाल योग्य, अभी विकसित हो रहा है", "stable": "स्थिर", "stableTip": "परिपक्व",
     "statusPartial": "आंशिक रूप से बाधित", "statusDown": "ऑफ़लाइन", "statusSince": "से",
     "foot": "सामग्री सार्वजनिक स्रोतों (GitHub और वेबसाइटें) से अपने-आप पढ़ी जाती है और हर 6 घंटे में जाँची जाती है। कोई कुकी नहीं, कोई ट्रैकिंग नहीं।",
@@ -241,6 +255,8 @@
     "dlNote": "مباشرة من إصدار GitHub · غير موقّع، قد يسأل Windows مرة واحدة · تحقق من SHA-256: SHA256SUMS.txt، Get-FileHash",
     "risk": "على مسؤوليتك · ليست نصيحة مالية",
     "updated": "حُدّث", "since": "منذ",
+    "details": "صورة وتفاصيل: {n}", "close": "إغلاق",
+
     "alpha": "ألفا", "alphaTip": "مبكر وقد يكون غير مستقر", "beta": "بيتا", "betaTip": "قابل للاستخدام وما زال يتطور", "stable": "مستقر", "stableTip": "ناضج",
     "statusPartial": "متعطل جزئيًا", "statusDown": "غير متصل", "statusSince": "منذ",
     "foot": "يُقرأ المحتوى تلقائيًا من مصادر عامة (GitHub والمواقع نفسها) ويُفحص كل 6 ساعات. بلا ملفات تعريف ارتباط وبلا تتبّع.",

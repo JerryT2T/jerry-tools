@@ -2,7 +2,7 @@
 // data/*.json (crawled). No framework, no runtime, no serverless functions.
 // Usage: node scripts/build.mjs [--all]   (--all renders unapproved items too, local preview only)
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -47,6 +47,10 @@ const items = allow.items.filter((i) => ALL || i.approved === true).map((i) => {
   const nm = it.description.match(/\s*(Not affiliated with[^.]*\.?)/i);
   if (nm) { it.note = nm[1].trim(); it.description = it.description.replace(nm[0], '').trim(); }
   it.month = monthOf(it);
+  // Items without a public source (showcase-only, hub subpages) keep their brand kit here: public/brand/<id>/.
+  const local = (f) => (existsSync(path.join(ROOT, 'public/brand', i.id, f)) ? `/brand/${i.id}/${f}` : '');
+  it.icon = it.icon || local('icon.png');
+  it.image = it.image || local('promo.jpg');
   // Crawled images keep a stable file name, so the URL carries a content hash: a changed icon is never served from a stale cache.
   if (it.icon) it.icon = bust(it.icon);
   if (it.image) it.image = bust(it.image);
@@ -143,17 +147,37 @@ function metaLine(it) {
 function card(it) {
   return `<article class="card" id="${esc(it.id)}" data-cat="${esc(it.category)}" data-q="${esc((it.name + ' ' + (it.game || '') + ' ' + it.description + ' ' + (it.topics || []).join(' ')).toLowerCase())}">
   <header>${icon(it)}<div class="hd">${gameTag(it)}<h3>${esc(it.name)}</h3><div class="badges">${stageChip(it)}${statusBadge(it)}</div></div></header>
-  <p dir="auto">${esc(it.description)}</p>
+  <p dir="auto">${thumb(it)}${esc(it.description)}</p>
   ${metaLine(it)}
   ${actions(it)}
 </article>`;
 }
 
+// Detail image (promo graphic): a thumbnail on the card opens it large in a dialog. Without an image the card stays as it is.
+const thumb = (it) => it.image ? `<button class="thumb" type="button" data-d="d-${esc(it.id)}" aria-label="${esc(tr(T.details, { n: it.name }))}"><img src="${esc(it.image)}" alt="" width="96" height="50" loading="lazy" decoding="async"></button>` : '';
+function detail(it) {
+  if (!it.image) return '';
+  const rel = (it.releases || []).slice(0, 3);
+  return `<dialog class="dlg" id="d-${esc(it.id)}" aria-labelledby="dt-${esc(it.id)}">
+  <button class="x" type="button" data-close aria-label="${esc(T.close)}">×</button>
+  <img class="dimg" src="${esc(it.image)}" alt="${esc(it.name)}" width="1200" height="630" loading="lazy" decoding="async">
+  <div class="dbody">
+    <div class="dhead">${icon(it, 48)}<div class="hd">${gameTag(it)}<h3 id="dt-${esc(it.id)}">${esc(it.name)}</h3><div class="badges">${stageChip(it)}${statusBadge(it)}</div></div></div>
+    <p dir="auto">${esc(it.description)}</p>
+    ${it.intro && it.intro !== it.description ? `<p class="intro" dir="auto">${esc(it.intro)}</p>` : ''}
+    ${metaLine(it)}
+    ${rel.length ? `<ul class="drel">${rel.map((r) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener"><span class="chip">${esc(r.tag)}</span>${r.summary ? `<span dir="auto">${esc(r.summary)}</span>` : ''}<time datetime="${esc(r.date)}" data-rel>${esc(fmtDate(r.date))}</time></a></li>`).join('')}</ul>` : ''}
+    ${actions(it)}
+  </div>
+</dialog>`;
+}
+
 function featured(it) {
   const h = hue(it.id);
-  const bg = it.image ? `<img class="fbg" src="${esc(it.image)}" alt="" loading="eager" decoding="async">` : `<div class="fbg fgrad" style="--h:${h}"></div>`;
-  return `<article class="feat" id="top-${esc(it.id)}" data-cat="${esc(it.category)}" data-q="${esc((it.name + ' ' + (it.game || '') + ' ' + it.description).toLowerCase())}">
-  ${bg}<div class="fshade"></div>
+  // A promo graphic is a picture with its own text: shown whole on top, not as a darkened background.
+  const bg = it.image ? `<button class="fimg" type="button" data-d="d-${esc(it.id)}" aria-label="${esc(tr(T.details, { n: it.name }))}"><img src="${esc(it.image)}" alt="" width="1200" height="630" loading="eager" decoding="async"></button>` : `<div class="fbg fgrad" style="--h:${h}"></div>`;
+  return `<article class="feat${it.image ? ' has-img' : ''}" id="top-${esc(it.id)}" data-cat="${esc(it.category)}" data-q="${esc((it.name + ' ' + (it.game || '') + ' ' + it.description).toLowerCase())}">
+  ${bg}${it.image ? '' : '<div class="fshade"></div>'}
   <div class="fbody">
     <div class="fhead">${icon(it, 64)}<div><span class="kicker">${esc(T.cats[it.category] || '')}</span>${gameTag(it)}<h3>${esc(it.name)}</h3></div><div class="badges">${stageChip(it)}${statusBadge(it)}</div></div>
     <p dir="auto">${esc(it.description)}</p>
@@ -236,6 +260,7 @@ ${feats.length ? `<section class="wrap feats" aria-label="Highlights">${feats.ma
     <ul class="plist">${privateItems.map((it) => `<li id="${esc(it.id)}">${icon(it, 36)}<div><strong>${esc(it.name)} ${stageChip(it)}</strong><span dir="auto">${esc(it.description)}</span></div><em>${esc(it.game || T.cats[it.category] || '')}</em></li>`).join('')}</ul>
   </details>` : ''}
 </section>
+${items.filter((i) => isPublic(i) || i.featured).map(detail).join('')}
 </main>
 <footer class="wrap foot">
   <p>${esc(T.foot)}${T.descNote ? ` ${esc(T.descNote)}` : ''}</p>

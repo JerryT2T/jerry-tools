@@ -223,10 +223,26 @@ async function checkLink(url) {
   return false;
 }
 
+// ---------- brand kit ----------
+// Every project keeps brand/icon.png and brand/promo.(jpg|png|webp) in its public repo; private sources mirror
+// them into their public releases repo on each release (release-kit). A releases repo shared by several items
+// (tag filter) keeps them under brand/<item-id>/.
+async function brandOf(repo, prefix) {
+  const r = await gh(`repos/${repo}`);
+  if (!r || r.private) return {};
+  const tree = await gh(`repos/${repo}/git/trees/${r.default_branch}?recursive=1`);
+  const files = (tree?.tree || []).filter((f) => f.type === 'blob').map((f) => f.path);
+  const find = (name, ext) => files.find((p) => new RegExp(`^${prefix}/${name}\\.(${ext})$`, 'i').test(p));
+  const raw = (p) => (p ? `https://raw.githubusercontent.com/${repo}/${r.default_branch}/${p}` : null);
+  return { icon: raw(find('icon', 'png')), promo: raw(find('promo', 'jpe?g|png|webp')) };
+}
+
 // ---------- per item ----------
 async function crawlItem(item) {
   const out = { id: item.id };
   const status = {};
+  const brandRepo = item.repo || item.release?.repo;
+  const brand = brandRepo ? await brandOf(brandRepo, !item.repo && item.release?.tag ? `brand/${item.id}` : 'brand').catch(() => ({})) : {};
 
   if (item.website) {
     const h = await check(item.website);
@@ -240,6 +256,9 @@ async function crawlItem(item) {
       if (og) out.image = await grabImage(new URL(og, item.website).href, `${item.id}-og`);
     }
   }
+  // The site's own icon and og:image win; the repo's brand kit fills what is missing.
+  if (!out.icon && brand.icon) out.icon = await grabImage(brand.icon, `${item.id}-icon`);
+  if (!out.image && brand.promo) out.image = await grabImage(brand.promo, `${item.id}-promo`);
 
   if (item.repo) {
     const r = await gh(`repos/${item.repo}`);

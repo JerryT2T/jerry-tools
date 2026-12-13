@@ -60,6 +60,19 @@ The script keeps tiers I-XI and drops non-playable entries: `[bracketed]` Clan/R
 
 Optional account link (a chip in the page header) uses the public Wargaming API straight from the browser (no serverless function): OpenID sign-in for the exact port contents (`ships/stats` with `in_garage`), or a player name for ships with battles on a public profile. It appears only when the Vercel environment variable `WG_APP_ID` holds a Wargaming application id of type *Mobile/Standalone* (register at developers.wargaming.net). That id is public by design, it is sent with every request. The sign-in token is used once to read the port, never stored, and removed from the URL at once; because Wargaming returns it in the query string of the redirect to the static host, it can still show up in the host's access logs, so the login asks for a 15-minute expiry (`expires_at`). The CSP allows `connect-src` to `api.worldofwarships.{eu,com,asia}` for this.
 
+## Icons and detail images (brand kit)
+
+Every project carries `brand/icon.png` (512x512) and `brand/promo.jpg` (1200x630, store-style feature graphic) in its own repo. The crawler picks them up on every run, so a changed file shows up on the hub by itself:
+
+- Website items: the site's own icon and `og:image` win (the web apps serve their promo as `og:image`); the brand kit fills what is missing.
+- Public repo: `brand/` on the default branch.
+- Private source with a public releases repo: `brand/` on the releases repo's default branch, mirrored by release-kit on every publish. A shared releases repo (tag filter, e.g. `jerry-tools-downloads`) uses `brand/<item-id>/`.
+- No public source at all (showcase-only items, hub subpages): `public/brand/<item-id>/` in this repo.
+
+On the hub a card with a detail image shows a thumbnail that opens it large in a dialog (deep link `#d-<item-id>`); highlights show it on top. Without an image a card stays as it was.
+
+`tools/brand/` renders the kit: `brand.json` holds icon, colours, tagline and four features per item; `node tools/brand/render.mjs [id ...]` writes `tools/brand/out/<id>/` (needs Playwright, see the script header). Copy the result into the project's `brand/`.
+
 ## Local
 
 ```sh
