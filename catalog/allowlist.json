@@ -43,7 +43,8 @@
         "prerelease": true,
         "label": "Desktop-App"
       },
-      "since": "2026-03"
+      "since": "2026-03",
+      "stage": "alpha"
     },
     {
       "id": "hatchit",
@@ -53,7 +54,7 @@
       "name": "HatchIt",
       "website": "https://hatchit.vercel.app",
       "since": "2026-04",
-      "stage": "stable"
+      "stage": "alpha"
     },
     {
       "id": "stretchtimer",
