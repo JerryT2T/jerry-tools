@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [0.11.3] — 2026-12-13
+
+### Added
+- Section heading "Highlights" above the featured projects, in all eight languages.
+
 ## [0.11.2] — 2026-12-13
 
 ### Changed
