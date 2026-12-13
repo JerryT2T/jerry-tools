@@ -1,5 +1,6 @@
 // WoWS ship finder: seven questions (each with an optional fine slider) -> profile -> weighted match against ship traits.
-// Result: focus card + ranked list, next to a live tuning sidebar (a bottom sheet on small screens).
+// Result: top-3 tabs over one focus card, places 4-10 on demand, next to a live tuning sidebar
+// (a bottom sheet under a slim sticky bar on small screens).
 // Optional account link via the public Wargaming API (OpenID sign-in or player name), shown as a chip in the page header.
 // No secrets here: the application_id of a Wargaming client app is public by design.
 (() => {
@@ -8,14 +9,14 @@
   const AX = ['r', 'k', 's', 'a', 'd', 'u', 'e', 'pc', 'o', 'm'];
   const AXB = ['r', 'k', 's', 'a', 'd', 'u', 'e', 'pc']; // axes drawn as bars
   // Compact rows from the build: [id, name, nation, tier, class, premium, traits (10 digits, axis x2), curated highlight?].
-  // Rows without a highlight are derived from game stats (cu = 0); curated ones carry hand-written text.
+  // Rows without a highlight are estimated from game stats (cu = 0); curated ones carry hand-written text.
   const SHIPS = D.ships.map(([id, n, nat, t, c, p, trt, h]) => {
     const s = { id, n, nat, t, c, p, cu: h ? 1 : 0, h: h || '' };
     AX.forEach((a, i) => { s[a] = +trt[i] / 2; });
     return s;
   });
   const BY_ID = new Map(SHIPS.map((s) => [s.id, s]));
-  const VAR = D.variants || {}; // skin / collab copies (AL, B, Golden, ...) -> base ship id
+  const VAR = D.variants || {}; // skin / collab copies (AL, ARP, B, Golden, renamed skins, ...) -> base ship id
   const baseId = (id) => VAR[id] || id;
   const MAXT = 11; // tier XI = superships
   const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
@@ -23,6 +24,7 @@
   const REG = { eu: ['eu', 'EU'], com: ['com', 'NA'], asia: ['asia', 'Asia'] };
   const HUE = { DD: 190, CA: 260, BB: 220, CV: 30, SS: 160 };
   const NATS = Object.keys(T.nat).filter((n) => SHIPS.some((s) => s.nat === n));
+  const PREM = 0.05;  // premium / special ships: paid or event-bound, so researchable ships win close calls (not if owned)
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const tr = (s, v = {}) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
@@ -50,17 +52,19 @@
 
   const st = {
     step: -1, v: Array(N).fill(undefined), w: Array(N).fill(1), exact: null, // v: undefined = open, null = "don't mind"
-    nat: new Set(), cls: new Set(), prem: true, own: 'all', natOpen: false,
-    fine: ss.get('wows-fine') === true, bars: matchMedia('(min-width: 960px)').matches, base: null, res: null, prev: null, focus: null, pin: false, shown: null, more: false, sheet: false,
+    nat: new Set(), cls: new Set(), prem: true, own: 'all', natOpen: false, openQ: new Set(),
+    fine: ss.get('wows-fine') === true, bars: matchMedia('(min-width: 960px)').matches, base: null, res: null, focus: null, pin: false, shown: null, more: false, sheet: false,
+    ord0: null, tb: undefined, what: '', // order + place 1 when the current tuning gesture started (change markers, diff line)
     acct: ss.get('wows-acct'), pop: false, busy: false, err: '', reg: ss.get('wows-reg') || 'eu',
   };
+  if (st.acct && ['have', 'new'].includes(ss.get('wows-own'))) st.own = ss.get('wows-own');
   const ans = (id) => num(st.v[QI[id]]);
   const app = $('#wf'), slot = $('#wfa');
   const live = document.createElement('p');
   live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); document.body.append(live);
   const say = (m) => { live.textContent = ''; setTimeout(() => { live.textContent = m; }, 60); };
 
-  // ---------- ownership (owning a variant like "AL Bismarck" counts as owning the base ship) ----------
+  // ---------- ownership (owning a copy like "AL Bismarck" counts as owning the base ship) ----------
   let ownKey = null, ownSet = new Set(), ownTop = new Map();
   function ownSync() {
     const ids = st.acct?.ids || null;
@@ -72,6 +76,9 @@
   const ownCount = () => { ownSync(); return ownSet.size; };
   const garage = () => st.acct?.src === 'garage';
   const haveLbl = () => (garage() ? T.have : T.played);
+  // Researchable ship one tier above the best one you have in that nation + class line.
+  const nextStep = (s) => { if (!st.acct || s.p || owned(s)) return false; ownSync(); return ownTop.get(s.nat + s.c) === s.t - 1; };
+  const ownLbls = () => ({ all: T.ownAll, have: garage() ? T.ownHave : T.ownPlayed, new: T.ownNew });
 
   // ---------- profile + scoring ----------
   function profile() {
@@ -111,31 +118,38 @@
     let n = 0, d = 0;
     for (const ax of AX) if (P.w[ax]) { n += P.w[ax] * (1 - Math.abs(s[ax] - P.t[ax]) / 2); d += P.w[ax]; }
     let v = d ? n / d : 0.5;
-    const ex = ans('exp');
-    if (ex !== null && ex < 1 && s.p) v -= 0.06 * (1 - ex); // newcomers: prefer researchable lines
-    if (st.exact) v -= 0.03 * Math.abs(s.t - st.exact);       // exact tier wins ties
-    if (s.cu) v += 0.015;                                     // hand-checked profile wins ties over a derived one
+    const ex = ans('exp'), has = owned(s);
+    if (s.p && !has) v -= PREM + (ex !== null && ex < 1 ? 0.06 * (1 - ex) : 0); // newcomers: even more towards researchable lines
+    if (st.exact) v -= 0.03 * Math.abs(s.t - st.exact);                        // exact tier wins ties
+    if (s.cu) v += 0.015;                                                       // hand-checked profile wins ties over an estimated one
+    if (nextStep(s)) v += st.own === 'new' ? 0.05 : 0.025;                      // linked account: continue a line you already climb
     return Math.max(0, Math.min(1, v));
   }
-  // Top 3 with a small penalty per repeated class or nation (real alternatives), then places 4-10 by score.
+  const pct = (v) => Math.round(100 * Math.pow(v, 0.6));
+  // Place 1 = best score. Places 2-3 may prefer another class or nation (real alternatives), but never
+  // over a ship that shows 4 or more points more; such a pick is labelled. Places 4-10 strictly by score.
   function recommend() {
     const P = profile();
     let pad = 0, pool = candidates(0);
     while (pool.length < 3 && pad < 2) pool = candidates(++pad);
     const scored = pool.map((s) => ({ s, v: score(s, P) })).sort((a, b) => b.v - a.v);
-    const picks = [];
-    while (picks.length < 3 && scored.length) {
+    const picks = scored.length ? [scored.shift()] : [];
+    while (picks.length && picks.length < 3 && scored.length) {
+      const top = pct(scored[0].v);
       let bi = 0, bv = -1;
-      scored.forEach((x, i) => {
-        const adj = x.v - picks.reduce((m, p) => m + (p.s.c === x.s.c ? 0.03 : 0) + (p.s.nat === x.s.nat ? 0.02 : 0) + (p.s.c === x.s.c && p.s.nat === x.s.nat ? 0.04 : 0), 0);
-        if (adj > bv) { bv = adj; bi = i; }
-      });
-      picks.push(scored.splice(bi, 1)[0]);
+      for (let i = 0; i < scored.length && top - pct(scored[i].v) < 4; i++) {
+        const x = scored[i];
+        const pen = picks.reduce((m, p) => m + (p.s.c === x.s.c ? 0.03 : 0) + (p.s.nat === x.s.nat ? 0.02 : 0) + (p.s.c === x.s.c && p.s.nat === x.s.nat ? 0.04 : 0)
+          + (p.s.p && x.s.p && !owned(x.s) ? 0.02 : 0), 0); // at most one paid ship in the top 3 when it is close
+        if (x.v - pen > bv) { bv = x.v - pen; bi = i; }
+      }
+      const x = scored.splice(bi, 1)[0];
+      if (bi > 0) x.sp = picks.every((p) => p.s.c !== x.s.c) ? 'cls' : picks.every((p) => p.s.nat !== x.s.nat) ? 'nat' : '';
+      picks.push(x);
     }
     if (picks.length === 3 && picks[2].v > picks[1].v) picks.push(picks.splice(1, 1)[0]);
     return { list: picks.concat(scored.slice(0, 10 - picks.length)), P, pad, widened: pad > 0 };
   }
-  const pct = (v) => Math.round(100 * Math.pow(v, 0.6));
   const lvl = (v) => (v < 0.75 ? 0 : v < 1.5 ? 1 : 2);
   function reasons(s, P) {
     const out = [];
@@ -146,16 +160,17 @@
     }
     return out.sort((a, b) => b.k - a.k).slice(0, 3).map((x) => x.txt);
   }
-  // Account-aware line: owned -> ready to play; researchable and the line is partly owned -> how far you are.
+  // Account-aware line: owned -> ready to play; next tier of a line you climb; researchable and partly owned -> how far you are.
   function ownNote(s) {
     if (!st.acct) return null;
     if (owned(s)) return { c: 'own', txt: garage() ? T.haveWhy : T.playedWhy };
     if (s.p) return null;
     ownSync();
-    const top = ownTop.get(s.nat + s.c) || 0;
-    return top && top < s.t ? { c: 'line', txt: tr(garage() ? T.lineHint : T.lineHintP, { cls: T.clsP[s.c], nat: T.nat[s.nat], t: ROMAN[top] }) } : null;
+    const top = ownTop.get(s.nat + s.c) || 0, v = { cls: T.clsP[s.c], nat: T.nat[s.nat], t: ROMAN[top] };
+    if (nextStep(s)) return { c: 'line', txt: tr(T.nextStepWhy, v) };
+    return top && top < s.t ? { c: 'line', txt: tr(garage() ? T.lineHint : T.lineHintP, v) } : null;
   }
-  // Curated ships have a hand-written line; derived ones get a generic one from their strongest axes.
+  // Curated ships have a hand-written line; estimated ones get a generic one from their strongest axes.
   function highlight(s) {
     if (s.h) return s.h;
     const top = ['r', 'k', 's', 'a', 'd', 'u'].filter((a) => s[a] >= 1.5).sort((x, y) => s[y] - s[x]).slice(0, 2);
@@ -182,7 +197,29 @@
       || (KIND[QS[i].id] === 'tier' && st.exact !== b.exact);
   }
   const changes = () => QS.reduce((n, q, i) => n + (qChanged(i) ? 1 : 0), 0) + (st.nat.size ? 1 : 0) + (st.cls.size ? 1 : 0) + (st.prem ? 0 : 1);
-  function enterResults() { Object.assign(st, { base: snap(), prev: null, focus: null, pin: false, shown: null, more: false }); }
+  function enterResults() { quiet(); Object.assign(st, { base: snap(), focus: null, pin: false, shown: null, more: false, ordLast: null }); }
+  // Start of a tuning gesture: remember order and place 1, so markers and the diff line compare against it.
+  let clearT = 0;
+  function mark(what) {
+    if (clearT) { clearTimeout(clearT); clearT = 0; st.ord0 = null; st.tb = undefined; }
+    if (!st.ord0 && st.res) { st.ord0 = new Map(st.res.list.map((x, i) => [x.s.id, i])); st.tb = st.res.list[0]?.s || null; }
+    st.what = what;
+  }
+  // Whole list replaced (own toggle, account, reset): no markers.
+  function quiet() { clearTimeout(clearT); clearT = 0; st.ord0 = null; st.tb = undefined; st.what = ''; }
+  // End of a gesture: say what happened to place 1, then let markers fade.
+  function settle() {
+    if (!st.ord0) return;
+    const top = st.res?.list[0]?.s, el = $('#wdiff');
+    if (el && st.what && top) {
+      el.textContent = st.tb && st.tb.id !== top.id ? tr(T.changeTop, { what: st.what, n: top.n, o: st.tb.n }) : tr(T.changeSame, { what: st.what, n: top.n });
+      el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+    }
+    clearT = setTimeout(() => {
+      clearT = 0; st.ord0 = null; st.tb = undefined;
+      app.querySelectorAll('.rr-d').forEach((e) => e.remove());
+    }, 1700);
+  }
 
   // ---------- controls ----------
   const tickLbl = (i, v) => {
@@ -192,6 +229,16 @@
     return Math.abs(v - r) < 0.13 ? t[r] : tr(T.between, { a: t[Math.floor(v)], b: t[Math.ceil(v)] });
   };
   const wLbl = (w) => T.wt[w < 0.6 ? 0 : w < 1.45 ? 1 : 2];
+  const tierLbl = () => { const a = ans('tier'); return st.exact ? ROMAN[st.exact] : a === null ? T.tierAll : tr(T.tierRange, { r: QS[QI.tier].t[Math.round(a)] }); };
+  // Short value for a collapsed question row in the sidebar.
+  function valText(i) {
+    const q = QS[i], k = KIND[q.id], v = num(st.v[i]);
+    if (k === 'ord') return tickLbl(i, v);
+    if (k === 'tier') return st.exact ? `${T.tierExact} ${ROMAN[st.exact]}` : v === null ? T.tierAll : q.t[Math.round(v)];
+    if (v === null) return T.any;
+    const w = st.w[i], a = Math.round(v);
+    return Math.abs(w - 1) > 0.001 && Object.keys(ANCH[q.id][a]).length ? `${q.t[a]} · ${wLbl(w)}` : q.t[a];
+  }
   // State of a quick answer: 'on' = exactly this, 'near' = a fine value closest to it.
   function optState(i, o) {
     const v = num(st.v[i]), k = KIND[QS[i].id];
@@ -200,34 +247,36 @@
     if (Math.abs(v - o) < 0.001) return 'on';
     return k === 'ord' && Math.round(v) === o ? 'near' : '';
   }
-  // One question's fine control. side = in the tuning sidebar (also shows the answer itself).
+  // Range input with a filled track (--p) and a hollow thumb while unset.
+  const rng = (attrs, val, min, max, unset, label, txt) => `<input type="range" class="rng${unset ? ' unset' : ''}" min="${min}" max="${max}" value="${val}" style="--p:${((val - min) / (max - min)) * 100}%" ${attrs} aria-label="${esc(label)}" aria-valuetext="${esc(txt)}">`;
+  // One question's fine control. side = in the tuning sidebar (also shows the quick answers).
   function ctl(i, side) {
-    const q = QS[i], k = KIND[q.id], v = num(st.v[i]), cls = `fs${side && qChanged(i) ? ' chg' : ''}`;
-    const title = side ? q.s : T.fineTitle;
+    const q = QS[i], k = KIND[q.id], v = num(st.v[i]);
     if (k === 'ord') {
       const lb = tickLbl(i, v);
-      return `<div class="${cls}" data-k="q${i}"><div class="fs-h"><span>${esc(title)}</span><output>${esc(lb)}</output></div>
-        <input type="range" min="0" max="2" step="0.05" value="${v ?? 1}" data-v="${i}" data-f="v${i}" aria-label="${esc(q.s)}" aria-valuetext="${esc(lb)}"${v === null ? ' class="unset"' : ''}>
-        <div class="ticks" aria-hidden="true">${q.t.map((x) => `<span>${esc(x)}</span>`).join('')}</div></div>`;
+      return `<div class="fs" data-k="q${i}">${side ? '' : `<div class="fs-h"><span>${esc(T.fineTitle)}</span><output>${esc(lb)}</output></div>`}
+        ${rng(`step="0.05" data-v="${i}" data-f="v${i}"`, v ?? 1, 0, 2, v === null, q.s, lb)}
+        <div class="ticks" aria-hidden="true">${q.t.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
+        ${side ? '' : `<small class="hint sm">${esc(T.fineHint)}</small>`}</div>`;
     }
     if (k === 'tier') {
-      const a = v === null ? null : Math.round(v);
-      const ex = st.exact ? ROMAN[st.exact] : T.any;
-      return `<div class="${cls}" data-k="q${i}">${side ? `<div class="fs-h"><span>${esc(q.s)}</span></div>
-        <div class="seg" role="group" aria-label="${esc(q.s)}">${[0, 1, 2, null].map((o) => { const on = !st.exact && a === o; return `<button data-tier="${o ?? 'x'}" data-f="t${o ?? 'x'}" aria-pressed="${on}"${on ? ' class="on"' : ''}>${esc(o === null ? T.tierAny : q.t[o])}</button>`; }).join('')}</div>` : ''}
+      const a = v === null ? null : Math.round(v), ex = tierLbl();
+      return `<div class="fs" data-k="q${i}">${side ? `<div class="seg" role="group" aria-label="${esc(q.s)}">${[0, 1, 2, null].map((o) => { const on = !st.exact && a === o; return `<button data-tier="${o ?? 'x'}" data-f="t${o ?? 'x'}" aria-pressed="${on}"${on ? ' class="on"' : ''}>${esc(o === null ? T.tierAny : q.t[o])}</button>`; }).join('')}</div>` : ''}
         <div class="fs-h sub"><span>${esc(T.tierExact)}</span><span><output>${esc(ex)}</output>${st.exact ? ` <button class="lnk xs" data-tier-clear data-f="tc">${esc(T.tierClear)}</button>` : ''}</span></div>
-        <input type="range" min="1" max="${MAXT}" step="1" value="${st.exact || 6}" data-exact data-f="ex" aria-label="${esc(T.tierExact)}" aria-valuetext="${esc(ex)}"${st.exact ? '' : ' class="unset"'}>
+        ${rng('step="1" data-exact data-f="ex"', st.exact || (a === null ? 6 : [3, 7, 10][a]), 1, MAXT, !st.exact, T.tierExact, ex)}
         <div class="ticks" aria-hidden="true"><span>I</span><span>VI</span><span>XI</span></div>
-        ${side ? '' : `<small class="hint sm">${esc(T.tierTol)}</small>`}</div>`;
+        <small class="hint sm">${esc(T.tierTol)}</small></div>`;
     }
     const a = v === null ? null : Math.round(v), wv = st.w[i];
-    return `<div class="${cls}" data-k="q${i}">${side ? `<div class="fs-h"><span>${esc(q.s)}</span></div>
-      <div class="seg" role="group" aria-label="${esc(q.s)}">${[0, 1, 2].map((o) => `<button data-cat="${i}" data-o="${o}" data-f="c${i}-${o}" aria-pressed="${a === o}"${a === o ? ' class="on"' : ''}>${esc(q.t[o])}</button>`).join('')}</div>` : ''}
-      ${a === null ? (side ? '' : `<p class="hint sm">${esc(T.pickFirst)}</p>`) : !Object.keys(ANCH[q.id][a]).length ? '' : `<div class="fs-h sub"><span>${esc(T.weight)}</span><output>${esc(wLbl(wv))}</output></div>
-      <input type="range" min="0" max="2" step="0.1" value="${wv}" data-w="${i}" data-f="w${i}" aria-label="${esc(q.s + ': ' + T.weight)}" aria-valuetext="${esc(wLbl(wv))}">
-      <div class="ticks" aria-hidden="true">${T.wt.map((x) => `<span>${esc(x)}</span>`).join('')}</div>`}</div>`;
+    const seg = side ? `<div class="seg" role="group" aria-label="${esc(q.s)}">${[0, 1, 2].map((o) => `<button data-cat="${i}" data-o="${o}" data-f="c${i}-${o}" aria-pressed="${a === o}"${a === o ? ' class="on"' : ''}>${esc(q.t[o])}</button>`).join('')}</div>` : '';
+    const body = a === null ? (side ? '' : `<p class="hint sm">${esc(T.pickFirst)}</p>`)
+      : !Object.keys(ANCH[q.id][a]).length ? `<p class="hint sm">${esc(tr(T.noWeight, { a: q.o[a][0] }))}</p>`
+        : `<div class="fs-h sub"><span>${esc(T.weight)}</span><output>${esc(wLbl(wv))}</output></div>
+      ${rng(`step="0.1" data-w="${i}" data-f="w${i}"`, wv, 0, 2, false, q.s + ': ' + T.weight, wLbl(wv))}
+      <div class="ticks" aria-hidden="true">${T.wt.map((x) => `<span>${esc(x)}</span>`).join('')}</div>`;
+    return `<div class="fs" data-k="q${i}">${seg}${body}</div>`;
   }
-  const chip = (kind, val, label) => { const on = st[kind].has(val); return `<button class="chip${on ? ' on' : ''}" data-chip="${kind}" data-val="${esc(val)}" data-f="${kind}-${esc(val)}" aria-pressed="${on}">${esc(label)}</button>`; };
+  const chip = (kind, val, label) => { const on = st[kind].has(val); return `<button class="wchip-f${on ? ' on' : ''}" data-chip="${kind}" data-val="${esc(val)}" data-f="${kind}-${esc(val)}" aria-pressed="${on}">${esc(label)}</button>`; };
 
   // ---------- views ----------
   const progress = () => `<div class="wprog" role="progressbar" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${st.step + 1}"><i style="width:${((st.step + 1) / N) * 100}%"></i></div>`;
@@ -247,7 +296,7 @@
       <h2 tabindex="-1">${esc(q.q)}</h2>${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : ''}
       <div class="opts" role="radiogroup" aria-label="${esc(q.q)}">${q.o.map(([l, d], o) => { const s = optState(i, o); return `<button class="opt${s ? ' ' + s : ''}" role="radio" aria-checked="${s === 'on'}" data-a="${o}" data-f="a${o}"><b>${esc(l)}</b><span>${esc(d)}</span><em aria-hidden="true">${o + 1}</em></button>`; }).join('')}</div>
       <div class="wfine${st.fine ? ' open' : ''}"><button class="lnk fine-tg" data-fine data-f="fine" aria-expanded="${st.fine}">${ICON_TUNE}${esc(st.fine ? T.fineOff : T.fine)}</button>
-        ${st.fine ? `<div class="wfine-b">${ctl(i, false)}<small class="hint sm">${esc(T.fineHint)}</small></div>` : ''}</div>
+        ${st.fine ? `<div class="wfine-b">${ctl(i, false)}</div>` : ''}</div>
       <div class="wnav"><button class="btn ghost" data-go="${i - 1}">← ${esc(T.prev)}</button>
         <button class="lnk" data-skip>${esc(T.skip)}</button>
         ${i === N - 1 ? `<button class="btn pri" data-go="${N}" data-next>${esc(T.show)} →</button>` : `<button class="btn sec" data-go="${i + 1}" data-next${answered ? '' : ' disabled'}>${esc(T.next)} →</button>`}</div>
@@ -262,12 +311,13 @@
     return `<ul class="bars${ref ? ' cmp' : ''}">${AXB.map(row).join('')}</ul>
       <p class="lg" aria-hidden="true"><span><i class="b"></i>${esc(s.n)}</span>${ref ? `<span><i class="g"></i>${esc(ref.n)}</span>` : ''}<span><i class="m"></i>${esc(T.lgYou)}</span></p>`;
   }
+  const spLbl = (x) => (x.sp === 'cls' ? T.spreadCls : x.sp === 'nat' ? T.spreadNat : '');
   function shipCard(x, i, best, P, anim) {
-    const s = x.s, ref = i > 0 ? best.s : null, why = reasons(s, P), on = ownNote(s), dif = ref ? diffs(s, ref, P) : [], has = owned(s);
-    return `<article class="ship${anim}" style="--h:${HUE[s.c]}" aria-labelledby="ship-n">
-      <header class="ship-h"><span class="rank${i ? '' : ' best'}">${esc(i ? tr(T.rank, { i: i + 1 }) : T.best)}</span><span class="pct">${esc(tr(T.match, { p: pct(x.v) }))}</span></header>
+    const s = x.s, ref = i > 0 ? best.s : null, why = reasons(s, P), on = ownNote(s), dif = ref ? diffs(s, ref, P) : [], has = owned(s), sp = spLbl(x);
+    return `<article class="ship${anim}" id="wship" role="tabpanel" style="--h:${HUE[s.c]}" aria-labelledby="ship-n">
+      <header class="ship-h"><span class="rank${i ? '' : ' best'}">${esc(i ? tr(T.rank, { i: i + 1 }) : T.best)}</span>${sp ? `<span class="flag">${esc(sp)}</span>` : ''}${nextStep(s) ? `<span class="flag nx">${esc(T.nextStep)}</span>` : ''}<span class="pct">${esc(tr(T.match, { p: pct(x.v) }))}</span></header>
       <h2 id="ship-n" class="ship-n"><span class="tier">${ROMAN[s.t]}</span>${esc(s.n)}</h2>
-      <p class="tags"><span>${esc(T.nat[s.nat] || s.nat)}</span><span>${esc(T.cls[s.c])}</span><span class="${s.p ? 'prem' : 'tree'}">${esc(s.p ? T.premium : T.research)}</span>${s.cu ? '' : `<span class="auto" tabindex="0" data-tip="${esc(T.autoTip)}">${esc(T.auto)}</span>`}${has ? `<span class="have">✓ ${esc(haveLbl())}</span>` : ''}</p>
+      <p class="tags"><span>${esc(T.nat[s.nat] || s.nat)}</span><span>${esc(T.cls[s.c])}</span><span class="${s.p ? 'prem' : 'tree'}">${esc(s.p ? T.premium : T.research)}</span>${has ? `<span class="have">✓ ${esc(haveLbl())}</span>` : ''}${s.cu ? '' : `<span class="auto" tabindex="0" data-tip="${esc(T.autoTip)}">${esc(T.auto)}</span>`}</p>
       <p class="hl">${esc(highlight(s))}</p>
       <div class="ship-cols">
         <div class="ship-why">${on ? `<p class="own-n ${on.c}">${esc(on.txt)}</p>` : ''}
@@ -278,71 +328,101 @@
       </div>
     </article>`;
   }
-  function rankList(list, show, fi, prev) {
-    const rows = show.map((x, i) => {
-      const s = x.s, d = prev ? (prev.has(s.id) ? prev.get(s.id) - i : 'n') : 0;
-      const dl = d === 'n' ? `<span class="rr-d nw">${esc(T.isNew)}</span>`
-        : d > 0 ? `<span class="rr-d up"><span aria-hidden="true">▲${d}</span><span class="sr-only">${esc(tr(T.up, { n: d }))}</span></span>`
-          : d < 0 ? `<span class="rr-d dn"><span aria-hidden="true">▼${-d}</span><span class="sr-only">${esc(tr(T.down, { n: -d }))}</span></span>` : '';
-      return `<li><button class="rr${i === fi ? ' on' : ''}${d ? ' flash' : ''}" data-focus="${s.id}" data-i="${i}" data-f="rr${s.id}" aria-pressed="${i === fi}">
+  let flashFrom = null; // order of the previous render: rows that just moved flash once
+  const moved = (id, i) => !!(flashFrom && st.ord0 && flashFrom.get(id) !== i);
+  // Change marker of one ship against the order when the current tuning gesture started.
+  function delta(id, i) {
+    const o = st.ord0;
+    if (!o) return '';
+    if (!o.has(id)) return `<span class="rr-d nw">${esc(T.isNew)}</span>`;
+    const d = o.get(id) - i;
+    if (d > 0) return `<span class="rr-d up"><span aria-hidden="true">▲${d}</span><span class="sr-only">${esc(tr(T.up, { n: d }))}</span></span>`;
+    if (d < 0) return `<span class="rr-d dn"><span aria-hidden="true">▼${-d}</span><span class="sr-only">${esc(tr(T.down, { n: -d }))}</span></span>`;
+    return '';
+  }
+  // Top 3 as tabs above the card: one click swaps a pick into focus.
+  function picks(list, fi) {
+    return `<div class="picks" role="tablist" aria-label="${esc(T.picks)}">${list.slice(0, 3).map((x, i) => {
+      const s = x.s, d = delta(s.id, i), sp = spLbl(x);
+      return `<button class="pk${i === fi ? ' on' : ''}${moved(s.id, i) ? ' flash' : ''}" role="tab" aria-selected="${i === fi}" aria-controls="wship" data-focus="${s.id}" data-i="${i}" data-f="pk${s.id}" style="--h:${HUE[s.c]}">
+        <span class="pk-r" aria-hidden="true">${i + 1}</span>
+        <span class="pk-n"><b>${esc(s.n)}</b><small>${ROMAN[s.t]} · ${esc(T.cls[s.c])}${sp ? ` · ${esc(sp)}` : ''}</small></span>
+        <span class="pk-p">${owned(s) ? `<span class="rr-o"><span aria-hidden="true">✓</span><span class="sr-only">${esc(haveLbl())}</span></span> ` : ''}${esc(tr(T.pct, { p: pct(x.v) }))}</span>${d}</button>`;
+    }).join('')}</div>`;
+  }
+  // Places 4-10 on demand.
+  function moreList(list, fi) {
+    if (list.length <= 3) return '';
+    const open = st.more || fi >= 3;
+    const rows = !open ? '' : list.slice(3).map((x, j) => {
+      const i = j + 3, s = x.s, d = delta(s.id, i);
+      return `<li><button class="rr${i === fi ? ' on' : ''}${moved(s.id, i) ? ' flash' : ''}" data-focus="${s.id}" data-i="${i}" data-f="rr${s.id}" aria-pressed="${i === fi}">
         <span class="rr-i">${i + 1}</span><span class="rr-t">${ROMAN[s.t]}</span>
         <span class="rr-n"><b>${esc(s.n)}</b><small>${esc(T.cls[s.c])} · ${esc(T.nat[s.nat] || s.nat)}${s.p ? ` · ${esc(T.premShort)}` : ''}</small></span>
-        ${owned(s) ? `<span class="rr-o"><span aria-hidden="true">✓</span><span class="sr-only">${esc(haveLbl())}</span></span>` : ''}${dl}
+        ${owned(s) ? `<span class="rr-o"><span aria-hidden="true">✓</span><span class="sr-only">${esc(haveLbl())}</span></span>` : ''}${d}
         <span class="rr-p"><span>${esc(tr(T.pct, { p: pct(x.v) }))}</span><i style="--p:${pct(x.v)}%"></i></span></button></li>`;
     }).join('');
-    return `<div class="rl-w"><div class="rl-h"><h3>${esc(T.list)}</h3><small>${esc(T.listHint)}</small></div><ol class="rl">${rows}</ol>
-      ${list.length > 3 ? `<button class="lnk rl-more" data-more data-f="more" aria-expanded="${show.length > 3}">${esc(show.length > 3 ? T.less : tr(T.more, { n: list.length }))}</button>` : ''}</div>`;
+    return `<div class="rl-w"><button class="lnk rl-more" data-more data-f="more" aria-expanded="${open}">${esc(open ? T.less : tr(T.more, { n: list.length }))}</button>
+      ${open ? `<h3 class="rl-h">${esc(tr(T.moreList, { n: list.length }))}</h3><ol class="rl" start="4">${rows}</ol>` : ''}</div>`;
   }
   function viewOwn(R) {
     if (st.acct) {
-      const lbl = { all: T.ownAll, have: garage() ? T.ownHave : T.ownPlayed, new: T.ownNew };
+      const lbl = ownLbls();
       return `<div class="wown"><span class="wown-l">${esc(T.ownLbl)}</span><div class="seg" role="group" aria-label="${esc(T.ownLbl)}">${['all', 'have', 'new'].map((o) => `<button data-own="${o}" data-f="own-${o}" aria-pressed="${st.own === o}"${st.own === o ? ' class="on"' : ''}>${esc(lbl[o])} <small>${candidates(R.pad, o).length}</small></button>`).join('')}</div></div>`;
     }
-    if (APP && !ss.get('wows-inv-x')) return `<div class="winv"><span>${esc(T.invite)}</span><button class="btn sec" data-invite>${ICON_USER}${esc(T.inviteBtn)}</button><button class="wx" data-inv-x aria-label="${esc(T.close)}">×</button></div>`;
+    if (APP && !ss.get('wows-inv-x')) return `<div class="winv">${ICON_USER}<span>${esc(T.invite)}</span><button class="lnk" data-invite>${esc(T.inviteBtn)} →</button><button class="wx" data-inv-x aria-label="${esc(T.close)}">×</button></div>`;
     return '';
   }
   function viewMain() {
     const R = recommend(); st.res = R;
-    const { list, P } = R, prev = st.prev;
-    st.prev = new Map(list.map((x, i) => [x.s.id, i]));
+    const { list, P } = R;
     if (st.pin && !list.some((x) => x.s.id === st.focus)) st.pin = false;
     if (!st.pin) st.focus = list[0]?.s.id ?? null; // following first place unless an alternative was picked
     const fi = Math.max(0, list.findIndex((x) => x.s.id === st.focus));
-    const topNew = !!(prev && list[0] && prev.get(list[0].s.id) !== 0);
-    if (topNew) say(tr(T.newTop, { n: list[0].s.n }));
-    const anim = st.shown !== st.focus ? ' enter' : topNew ? ' bump' : '';
+    if (st.ordLast && list[0] && st.ordLast.get(list[0].s.id) !== 0) say(tr(T.newTop, { n: list[0].s.n }));
+    flashFrom = st.ordLast; st.ordLast = new Map(list.map((x, i) => [x.s.id, i]));
+    const anim = st.shown !== st.focus ? ' enter' : '';
     st.shown = st.focus;
-    const ex = ans('exp'), show = st.more || fi >= 3 ? list : list.slice(0, 3);
+    const ex = ans('exp');
     return `${viewOwn(R)}
       ${R.widened ? `<p class="note sm">${esc(T.widened)}</p>` : ''}
-      ${list.length ? shipCard(list[fi], fi, list[0], P, anim) + rankList(list, show, fi, prev)
+      ${list.length ? picks(list, fi) + `<p class="wdiff" id="wdiff" aria-hidden="true"></p>` + shipCard(list[fi], fi, list[0], P, anim) + moreList(list, fi)
         : `<div class="note">${esc(T.noRes)} <button class="lnk" data-reset-filters>${esc(T.resetFilters)}</button></div>`}
       ${ex !== null && ex < 0.5 ? `<p class="note tip sm">${esc(T.newbieTip)}</p>` : ''}`;
   }
-  const topLine = (x) => (x ? `${esc(T.nowTop)} <b>${esc(x.s.n)}</b> <span>${ROMAN[x.s.t]} · ${esc(tr(T.pct, { p: pct(x.v) }))}</span>` : '');
+  const topLine = (x) => (x ? `<span class="wb-l">${esc(T.nowTop)}</span> <b>${esc(x.s.n)}</b> <span class="wb-m">${ROMAN[x.s.t]} · ${esc(tr(T.pct, { p: pct(x.v) }))}</span>` : '');
+  function qRow(i) {
+    const q = QS[i], open = st.openQ.has(i), chg = qChanged(i);
+    return `<div class="qrow${open ? ' open' : ''}${chg ? ' chg' : ''}" data-k="q${i}">
+      <button class="qr-h" data-qopen="${i}" data-f="qo${i}" aria-expanded="${open}" aria-controls="qb${i}"><span class="qr-l">${esc(q.s)}</span><output>${esc(valText(i))}</output></button>
+      <div class="qr-b" id="qb${i}"${open ? '' : ' hidden'}>${open ? ctl(i, true) : ''}</div></div>`;
+  }
   function viewTune() {
     const n = changes();
     const natOut = st.nat.size ? (st.nat.size <= 2 ? [...st.nat].map((x) => T.nat[x]).join(', ') : tr(T.nationsN, { n: st.nat.size })) : T.nationsAll;
     return `<div class="wt-h"><h2 id="wt-h" tabindex="-1">${ICON_TUNE}${esc(T.tune)}</h2>
         <button class="lnk xs" data-reset data-f="reset"${n ? '' : ' disabled'}>${esc(T.reset)}</button>
-        <button class="wt-x" data-sheet-close aria-label="${esc(T.close)}">×</button></div>
-      <p class="wt-top" id="wttop">${topLine(st.res?.list[0])}</p>
-      <h3 class="wt-s">${esc(T.tuneProfile)}</h3>
-      ${QS.map((q, i) => ctl(i, true)).join('')}
-      <h3 class="wt-s">${esc(T.tuneFilter)}</h3>
-      <div class="fs${st.cls.size ? ' chg' : ''}" data-k="cls"><div class="fs-h"><span>${esc(T.classes)}</span></div><div class="chips">${Object.keys(T.cls).map((c) => chip('cls', c, T.cls[c])).join('')}</div></div>
-      <details class="fs nat${st.nat.size ? ' chg' : ''}" data-k="nat"${st.natOpen ? ' open' : ''}><summary class="fs-h"><span>${esc(T.nations)}</span><output>${esc(natOut)}</output></summary><div class="chips">${NATS.map((x) => chip('nat', x, T.nat[x])).join('')}</div></details>
-      <label class="fs chk${st.prem ? '' : ' chg'}" data-k="prem"><input type="checkbox" data-prem data-f="prem"${st.prem ? ' checked' : ''}><span>${esc(T.inclPrem)}</span></label>
+        <button class="wt-x" data-sheet-close data-f="sx" aria-label="${esc(T.close)}">×</button></div>
+      <div class="wt-f">
+        <div class="fs${st.cls.size ? ' chg' : ''}" data-k="cls"><div class="fs-h"><span>${esc(T.classes)}</span></div><div class="chips">${Object.keys(T.cls).map((c) => chip('cls', c, T.cls[c])).join('')}</div></div>
+        <div class="fs${st.prem ? '' : ' chg'}" data-k="prem"><div class="fs-h"><span>${esc(T.premLbl)}</span></div><div class="seg" role="group" aria-label="${esc(T.premLbl)}">${[false, true].map((o) => `<button data-prem="${o ? 1 : 0}" data-f="prem${o ? 1 : 0}" aria-pressed="${st.prem === o}"${st.prem === o ? ' class="on"' : ''}>${esc(o ? T.premAll : T.premTree)}</button>`).join('')}</div></div>
+        <details class="fs nat${st.nat.size ? ' chg' : ''}" data-k="nat"${st.natOpen ? ' open' : ''}><summary class="fs-h" data-f="natsum"><span>${esc(T.nations)}</span><output>${esc(natOut)}</output></summary><div class="chips">${NATS.map((x) => chip('nat', x, T.nat[x])).join('')}</div></details>
+      </div>
+      <h3 class="wt-s">${esc(T.tuneQs)}</h3>
+      <div class="qrows">${QS.map((q, i) => qRow(i)).join('')}</div>
       <p class="keys">${esc(T.keysRes)}</p>`;
   }
   function viewResults() {
     const main = viewMain(), n = changes();
     return `<section class="wres">
-      <div class="wres-head"><div><p class="kicker">${esc(T.kicker)}</p><h1 tabindex="-1">${esc(T.resTitle)}</h1></div>
-        <div class="wres-acts"><button class="btn ghost" data-share data-f="share">${esc(T.share)}</button><button class="btn ghost" data-restart>↺ ${esc(T.restart)}</button></div></div>
-      <div class="wres-grid"><div class="wres-main" id="wrm">${main}</div>
+      <div class="wbar" id="wbar"><p class="wb-top" id="wbtop">${topLine(st.res?.list[0])}</p>
+        <button class="wsheet-tg" data-sheet data-f="sheet" aria-expanded="${st.sheet}" aria-controls="wtune">${ICON_TUNE}<span>${esc(T.tune)}</span><em id="wtcount"${n ? '' : ' hidden'}>${n}</em></button></div>
+      <div class="wres-grid">
+        <div class="wres-col">
+          <div class="wres-head"><h1 tabindex="-1">${esc(T.resTitle)}</h1>
+            <div class="wres-acts"><button class="btn ghost" data-share data-f="share">${esc(T.share)}</button><button class="btn ghost" data-restart title="${esc(T.restart)}" aria-label="${esc(T.restart)}">↺<span class="rs-l"> ${esc(T.restart)}</span></button></div></div>
+          <div class="wres-main" id="wrm">${main}</div></div>
         <aside class="wtune${st.sheet ? ' open' : ''}" id="wtune" aria-labelledby="wt-h">${viewTune()}</aside></div>
-      <button class="wsheet-tg" data-sheet aria-expanded="${st.sheet}" aria-controls="wtune">${ICON_TUNE}<span>${esc(T.tune)}</span><em id="wtcount"${n ? '' : ' hidden'}>${esc(tr(T.changed, { n }))}</em></button>
       <div class="wscrim" data-sheet-close></div>
     </section>`;
   }
@@ -358,7 +438,7 @@
     const msg = `${st.busy ? `<p class="note sm">${esc(T.loading)}</p>` : ''}${st.err ? `<p class="note sm bad" role="alert">${esc(st.err)}</p>` : ''}`;
     const body = a ? `<h2>${esc(tr(T.linkedAs, { nick: a.nick, reg }))}</h2>
         <p><b>${esc(tr(T.linkedOf, { n: ownCount(), total: SHIPS.length }))}</b> · ${esc(a.src === 'garage' ? T.linkedGarage : T.linkedPlayed)}</p>
-        <p class="hint sm">${esc(T.linkedTip)}</p>${msg}<button class="btn ghost" data-unlink data-f="unlink">${esc(T.unlink)}</button>`
+        <p class="hint sm">${esc(tr(T.linkedTip, { modes: Object.values(ownLbls()).join(' / ') }))}</p>${msg}<button class="btn ghost" data-unlink data-f="unlink">${esc(T.unlink)}</button>`
       : `<h2>${esc(T.acct)} <small>${esc(T.acctOpt)}</small></h2><p class="hint sm">${esc(T.acctLead)}</p>
         <div class="prow"><span>${esc(T.region)}</span><div class="seg" role="group" aria-label="${esc(T.region)}">${Object.entries(REG).map(([k, [, l]]) => `<button data-reg="${k}" data-f="reg-${k}" aria-pressed="${st.reg === k}"${st.reg === k ? ' class="on"' : ''}>${l}</button>`).join('')}</div></div>
         <button class="btn pri wide" data-login data-f="login"${st.busy ? ' disabled' : ''}>${esc(T.login)}</button><small>${esc(T.loginNote)}</small>
@@ -388,9 +468,10 @@
     app.innerHTML = st.step < 0 ? viewIntro() : st.step < N ? viewQuestion() : viewResults();
     document.body.classList.toggle('wf-res', st.step >= N);
     document.body.classList.toggle('wf-sheet', st.step >= N && st.sheet);
-    if (st.step >= N) syncHash();
+    if (st.step >= N) { syncHash(); sheetAttrs(); }
     if (focus) app.querySelector('h1,h2')?.focus({ preventScroll: true });
   }
+  // Full results refresh (main column + sidebar), e.g. after a click.
   function renderRes() {
     if (st.step < N) return;
     cancelAnimationFrame(raf); raf = 0;
@@ -399,19 +480,28 @@
       $('#wrm').innerHTML = viewMain();
       side.innerHTML = viewTune(); side.scrollTop = sc;
     });
-    paintCount(); syncHash();
+    paintBar(); syncHash(); settle();
   }
+  // Main column only (live while a slider moves); the sidebar keeps the dragged control.
   function renderMain() {
     keepFocus(() => { $('#wrm').innerHTML = viewMain(); });
     const side = $('#wtune');
-    side.querySelectorAll('.fs[data-k^="q"]').forEach((el) => el.classList.toggle('chg', qChanged(+el.dataset.k.slice(1))));
+    side.querySelectorAll('.qrow').forEach((el) => {
+      const i = +el.dataset.k.slice(1);
+      el.classList.toggle('chg', qChanged(i));
+      const o = el.querySelector('.qr-h output'); if (o) o.textContent = valText(i);
+    });
     side.querySelector('[data-reset]').disabled = !changes();
-    $('#wttop').innerHTML = topLine(st.res?.list[0]);
-    paintCount(); syncHash();
+    paintBar(); syncHash();
   }
-  function paintCount() {
-    const n = changes(), el = $('#wtcount');
-    if (el) { el.hidden = !n; el.textContent = tr(T.changed, { n }); }
+  function paintBar() {
+    const n = changes(), el = $('#wtcount'), top = $('#wbtop');
+    if (el) { el.hidden = !n; el.textContent = n; }
+    if (top) {
+      const x = st.res?.list[0], was = top.dataset.id;
+      top.innerHTML = topLine(x); top.dataset.id = x?.s.id || '';
+      if (was && x && was !== String(x.s.id)) { top.classList.remove('bump'); void top.offsetWidth; top.classList.add('bump'); }
+    }
   }
   let raf = 0;
   const schedule = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; renderMain(); }); };
@@ -420,11 +510,18 @@
     app.querySelectorAll('.opt').forEach((b) => { const s = optState(i, +b.dataset.a); b.classList.toggle('on', s === 'on'); b.classList.toggle('near', s === 'near'); b.setAttribute('aria-checked', s === 'on'); });
     const nx = $('[data-next]', app); if (nx) nx.disabled = false;
   }
+  const isSheet = () => matchMedia('(max-width: 959px)').matches;
+  function sheetAttrs() {
+    const el = $('#wtune');
+    if (!el) return;
+    if (st.sheet && isSheet()) { el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); } else { el.removeAttribute('role'); el.removeAttribute('aria-modal'); }
+  }
   function setSheet(open) {
     st.sheet = open;
     $('#wtune')?.classList.toggle('open', open);
     $('[data-sheet]')?.setAttribute('aria-expanded', open);
     document.body.classList.toggle('wf-sheet', open);
+    sheetAttrs();
     if (open) $('#wt-h')?.focus({ preventScroll: true }); else $('[data-sheet]')?.focus({ preventScroll: true });
   }
 
@@ -464,7 +561,7 @@
   // ---------- Wargaming API ----------
   const api = (reg, method, params) => fetch(`https://api.worldofwarships.${REG[reg][0]}/wows/${method}/?${new URLSearchParams({ application_id: APP, ...params })}`)
     .then((r) => r.json()).then((j) => { if (j.status !== 'ok') throw new Error(j.error?.message || 'api'); return j.data; });
-  function acctChanged() { renderAcct(); if (st.step >= N) renderRes(); else if (st.step < 0) render(false); }
+  function acctChanged() { quiet(); renderAcct(); if (st.step >= N) renderRes(); else if (st.step < 0) render(false); }
   async function loadShips(reg, accountId, nick, token) {
     st.busy = true; st.err = ''; renderAcct();
     try {
@@ -524,18 +621,21 @@
     go(i + 1);
   }
   function restart() {
-    Object.assign(st, { v: Array(N).fill(undefined), w: Array(N).fill(1), exact: null, nat: new Set(), cls: new Set(), prem: true, own: 'all', sheet: false });
+    Object.assign(st, { v: Array(N).fill(undefined), w: Array(N).fill(1), exact: null, nat: new Set(), cls: new Set(), prem: true, sheet: false, openQ: new Set() });
     history.replaceState(null, '', location.pathname);
     go(-1);
+  }
+  function focusShip(id, i) {
+    st.focus = id; st.pin = i > 0;
+    if (i >= 3) st.more = true;
+    renderMain();
   }
   function cycle(dir) {
     const L = st.res?.list || [];
     if (L.length < 2) return;
     const fi = Math.max(0, L.findIndex((x) => x.s.id === st.focus)), i = (fi + dir + L.length) % L.length;
-    st.focus = L[i].s.id; st.pin = i > 0;
-    if (i >= 3) st.more = true;
-    renderMain();
-    $(`[data-f="rr${st.focus}"]`)?.focus({ preventScroll: true });
+    focusShip(L[i].s.id, i);
+    $(`[data-f="${i < 3 ? 'pk' : 'rr'}${st.focus}"]`)?.focus({ preventScroll: true });
   }
   function share(b) {
     syncHash();
@@ -543,6 +643,7 @@
     if (navigator.clipboard?.writeText) navigator.clipboard.writeText(location.href).then(() => done(T.copied), () => done(T.copyFail));
     else done(T.copyFail);
   }
+  const setOwn = (o) => { st.own = o; if (o === 'all') ss.del('wows-own'); else ss.set('wows-own', o); };
   document.addEventListener('click', (e) => {
     const t = e.target;
     if (st.pop && !t.closest('#wfa')) setPop(false, false);
@@ -557,19 +658,21 @@
     if ('restart' in d) return restart();
     if ('share' in d) return share(b);
     if (d.focus !== undefined) {
-      st.focus = +d.focus; st.pin = +d.i > 0; renderMain();
-      const card = $('.ship', app); // small screens: the card sits above the list, bring it back into view
-      if (card && card.getBoundingClientRect().top < 70) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      focusShip(+d.focus, +d.i);
+      const card = $('.ship', app); // the card sits below the tabs / above places 4-10: bring it into view when needed
+      if (card && card.getBoundingClientRect().top < 100) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
       return;
     }
-    if ('more' in d) { st.more = !(st.more || $('.rl', app)?.children.length > 3); if (!st.more) st.pin = st.pin && st.res.list.slice(0, 3).some((x) => x.s.id === st.focus); return renderMain(); }
-    if (d.tier !== undefined) { st.exact = null; st.v[QI.tier] = d.tier === 'x' ? null : +d.tier; return renderRes(); }
-    if ('tierClear' in d) { st.exact = null; if (st.step < N) return keepFocus(() => render(false)); return renderRes(); }
-    if (d.cat !== undefined) { const i = +d.cat, o = +d.o; st.v[i] = num(st.v[i]) === o ? null : o; return renderRes(); }
-    if (d.chip) { const set = st[d.chip], v = d.val; set.has(v) ? set.delete(v) : set.add(v); return renderRes(); }
-    if (d.own) { st.own = d.own; return renderRes(); }
-    if ('reset' in d) { Object.assign(st, { v: st.base.v.slice(), w: st.base.w.slice(), exact: st.base.exact, nat: new Set(), cls: new Set(), prem: true, pin: false }); return renderRes(); }
-    if ('resetFilters' in d) { Object.assign(st, { nat: new Set(), cls: new Set(), prem: true, own: 'all' }); return renderRes(); }
+    if ('more' in d) { const open = st.more || $('.rl', app); st.more = !open; if (!st.more && st.pin) st.pin = st.res.list.slice(0, 3).some((x) => x.s.id === st.focus); return renderMain(); }
+    if (d.qopen !== undefined) { const i = +d.qopen; st.openQ.has(i) ? st.openQ.delete(i) : st.openQ.add(i); return keepFocus(() => { const r = b.closest('.qrow'); r.outerHTML = qRow(i); }); }
+    if (d.tier !== undefined) { mark(QS[QI.tier].s); st.exact = null; st.v[QI.tier] = d.tier === 'x' ? null : +d.tier; return renderRes(); }
+    if ('tierClear' in d) { if (st.step < N) { st.exact = null; return keepFocus(() => render(false)); } mark(QS[QI.tier].s); st.exact = null; return renderRes(); }
+    if (d.cat !== undefined) { const i = +d.cat, o = +d.o; mark(QS[i].s); st.v[i] = num(st.v[i]) === o ? null : o; return renderRes(); }
+    if (d.chip) { const set = st[d.chip], v = d.val; mark(d.chip === 'cls' ? T.classes : T.nations); set.has(v) ? set.delete(v) : set.add(v); return renderRes(); }
+    if (d.prem !== undefined) { if (st.prem === (d.prem === '1')) return; mark(T.premLbl); st.prem = d.prem === '1'; return renderRes(); }
+    if (d.own) { quiet(); setOwn(d.own); return renderRes(); }
+    if ('reset' in d) { quiet(); Object.assign(st, { v: st.base.v.slice(), w: st.base.w.slice(), exact: st.base.exact, nat: new Set(), cls: new Set(), prem: true, pin: false }); return renderRes(); }
+    if ('resetFilters' in d) { quiet(); Object.assign(st, { nat: new Set(), cls: new Set(), prem: true }); setOwn('all'); return renderRes(); }
     if ('sheet' in d) return setSheet(!st.sheet);
     if ('sheetClose' in d) return setSheet(false);
     if ('pop' in d) return setPop(!st.pop);
@@ -577,19 +680,21 @@
     if ('invX' in d) { ss.set('wows-inv-x', true); return renderMain(); }
     if (d.reg) { st.reg = d.reg; ss.set('wows-reg', st.reg); return renderAcct(); }
     if ('login' in d) return login();
-    if ('unlink' in d) { st.acct = null; st.own = 'all'; st.pop = false; ss.del('wows-acct'); acctChanged(); return slot.querySelector('[data-pop]')?.focus(); }
+    if ('unlink' in d) { st.acct = null; setOwn('all'); st.pop = false; ss.del('wows-acct'); acctChanged(); return slot.querySelector('[data-pop]')?.focus(); }
   });
+  const fill = (t) => t.style.setProperty('--p', `${((t.value - t.min) / (t.max - t.min)) * 100}%`);
   document.addEventListener('input', (e) => {
     const t = e.target, d = t.dataset;
     if (!app.contains(t)) return;
-    let txt;
-    if (d.v !== undefined) { const i = +d.v; st.v[i] = +t.value; txt = tickLbl(i, st.v[i]); }
-    else if (d.w !== undefined) { const i = +d.w; st.w[i] = +t.value; txt = wLbl(st.w[i]); }
+    let txt, qi;
+    if (d.v !== undefined) { qi = +d.v; st.v[qi] = +t.value; txt = tickLbl(qi, st.v[qi]); }
+    else if (d.w !== undefined) { qi = +d.w; st.w[qi] = +t.value; txt = wLbl(st.w[qi]); }
     else if ('exact' in d) {
-      st.exact = +t.value; st.v[QI.tier] = st.exact <= 5 ? 0 : st.exact <= 8 ? 1 : 2; txt = ROMAN[st.exact];
+      qi = QI.tier; st.exact = +t.value; st.v[qi] = st.exact <= 5 ? 0 : st.exact <= 8 ? 1 : 2; txt = ROMAN[st.exact];
       t.closest('.fs').querySelectorAll('.seg .on').forEach((b) => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
     } else return;
-    t.classList.remove('unset'); t.setAttribute('aria-valuetext', txt);
+    if (st.step >= N) mark(QS[qi].s);
+    t.classList.remove('unset'); t.setAttribute('aria-valuetext', txt); fill(t);
     const out = t.previousElementSibling?.querySelector('output');
     if (out) out.textContent = txt;
     if (st.step < N) paintQuiz(); else schedule();
@@ -597,8 +702,7 @@
   document.addEventListener('change', (e) => {
     const t = e.target;
     if (!app.contains(t) || st.step < N) return;
-    if (t.matches('[data-prem]')) st.prem = t.checked;
-    if (t.matches('[data-prem], input[type=range]')) renderRes(); // slider released: refresh markers and the clear button
+    if (t.matches('input[type=range]')) renderRes(); // slider released: refresh markers, clear button and diff line
   });
   document.addEventListener('toggle', (e) => {
     if (e.target.matches?.('details.nat')) st.natOpen = e.target.open;
@@ -615,6 +719,13 @@
       if (st.pop) { setPop(false, false); slot.querySelector('[data-pop]')?.focus(); return; }
       if (st.sheet) return setSheet(false);
     }
+    // Bottom sheet is modal on small screens: keep Tab inside it.
+    if (e.key === 'Tab' && st.sheet && isSheet()) {
+      const f = [...$('#wtune').querySelectorAll('button:not([disabled]), input, summary, [tabindex="0"]')].filter((x) => x.offsetParent !== null);
+      if (f.length && (e.shiftKey ? document.activeElement === f[0] : document.activeElement === f[f.length - 1])) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+      else if (f.length && !$('#wtune').contains(document.activeElement)) { e.preventDefault(); f[0].focus(); }
+      return;
+    }
     if (e.target.matches('input, select, textarea') || e.target.closest?.('#wfa, .wtune') || e.altKey || e.ctrlKey || e.metaKey) return;
     if (st.step >= 0 && st.step < N) {
       if (/^[1-3]$/.test(e.key)) { e.preventDefault(); answer(+e.key - 1); }
@@ -622,6 +733,12 @@
       else if (e.key === 'ArrowRight' && (st.v[st.step] !== undefined || st.step === N - 1)) go(st.step + 1);
     } else if (st.step >= N && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); cycle(e.key === 'ArrowRight' ? 1 : -1); }
   });
+  // A pasted share link in the same tab opens its result.
+  window.addEventListener('hashchange', () => {
+    if (!decode(location.hash.slice(1))) return;
+    st.step = N; enterResults(); render(false);
+  });
+  matchMedia('(max-width: 959px)').addEventListener?.('change', () => { if (st.sheet && !isSheet()) setSheet(false); else sheetAttrs(); });
 
   renderAcct();
   if (!handleReturn()) {

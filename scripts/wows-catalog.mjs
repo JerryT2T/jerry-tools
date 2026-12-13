@@ -36,8 +36,46 @@ function z(v, values) {
   return 2 * ((lo + eq / 2) / values.length) - 1;
 }
 
-export function buildCatalog(all, curated) {
+// Collab and skin copies the fetch did not link (ARP, HSF, AL with another base name, renamed skins such as
+// "Danu" for Duke of York) share the exact stock stats of their base ship. Group identical hulls of one
+// nation, tier and class and link every copy to one representative, so each hull is recommended once.
+// Representative: curated > researchable > plain name (no collab prefix or skin suffix) > oldest (highest id).
+const COPY = /^(?:ARP|AL|HSF|BA|STAR|GQ)\s|\s(?:B|Golden|BF|CLR|TE|VL|ST|Lima|R)$/;
+export function mergeCopies(all, curatedIds) {
+  const byId = new Map(all.map((s) => [s.id, s]));
+  const groups = new Map();
+  for (const s of all) {
+    if (s.v) continue;
+    const key = `${s.nat}|${s.t}|${s.c}|${JSON.stringify(s.st)}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(s);
+  }
+  const link = new Map();
+  const rank = (s) => [curatedIds.has(s.id) ? 0 : 1, s.p ? 1 : 0, COPY.test(s.n) ? 1 : 0, -s.id];
+  const cmp = (a, b) => { const x = rank(a), y = rank(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
+  for (const L of groups.values()) {
+    if (L.length < 2) continue;
+    L.sort(cmp);
+    for (const s of L.slice(1)) if (!curatedIds.has(s.id)) link.set(s.id, L[0].id); // two curated hulls both stay
+  }
+  const out = all.map((s) => {
+    let v = link.get(s.id) || s.v || 0;
+    while (v && (link.get(v) || byId.get(v)?.v)) v = link.get(v) || byId.get(v).v; // resolve chains to the final base
+    return v ? { ...s, v } : s;
+  });
+  // A collab-prefixed name that stands alone while its plain name exists at the same tier and class is probably a missed copy.
+  // ARP Kongō is a stronger premium hull than the researchable Kongō, not a copy.
+  const DISTINCT = new Set(['ARP Kongō']);
+  const plain = new Map(out.filter((s) => !s.v).map((s) => [`${s.n}|${s.t}|${s.c}`, s]));
+  const missed = out.filter((s) => !s.v && !DISTINCT.has(s.n) && /^(?:ARP|AL|HSF|BA|STAR|GQ)\s/.test(s.n)
+    && plain.has(`${s.n.replace(/^\S+\s+/, '')}|${s.t}|${s.c}`));
+  if (missed.length) console.warn(`wows catalog: possible unmerged copies: ${missed.map((s) => s.n).join(', ')}`);
+  return out;
+}
+
+export function buildCatalog(allIn, curated) {
   const cur = new Map(curated.map((s) => [s.id, s]));
+  const all = mergeCopies(allIn, new Set(cur.keys()));
   // Curated class averages anchor the derived scale (same 0-2 meaning as the hand-set profiles).
   const mean = {};
   for (const c of ['DD', 'CA', 'BB', 'CV', 'SS']) {

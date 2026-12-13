@@ -121,7 +121,7 @@ kept = [...seen.values()];
 
 // Same ship, other skin or collab: link to the base so recommendations show each hull once.
 const byKey = new Map(kept.map((s) => [`${s.name}|${s.tier}|${s.type}`, s]));
-const VARIANT = [/^(?:AL|BA|STAR|GQ)\s+(.+)$/, /^(.+?)\s+(?:B|Golden|BF|CLR|TE)$/];
+const VARIANT = [/^(?:AL|BA|STAR|GQ|ARP|HSF)\s+(.+)$/, /^(.+?)\s+(?:B|Golden|BF|CLR|TE)$/];
 function baseOf(s) {
   for (const re of VARIANT) {
     const m = s.name.match(re);
