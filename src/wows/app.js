@@ -18,6 +18,10 @@
   const BY_ID = new Map(SHIPS.map((s) => [s.id, s]));
   const VAR = D.variants || {}; // skin / collab copies (AL, ARP, B, Golden, renamed skins, ...) -> base ship id
   const baseId = (id) => VAR[id] || id;
+  // Tech tree: ship id -> the ship it is researched from (one predecessor per ship), so "next step" follows the real branch.
+  const PRED = new Map();
+  const NX = D.next || [];
+  for (let i = 0; i + 1 < NX.length; i += 2) PRED.set(SHIPS[NX[i + 1]].id, SHIPS[NX[i]].id);
   const MAXT = 11; // tier XI = superships
   const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
   const TIERS = [[1, 5], [6, 8], [9, MAXT]];
@@ -65,19 +69,26 @@
   const say = (m) => { live.textContent = ''; setTimeout(() => { live.textContent = m; }, 60); };
 
   // ---------- ownership (owning a copy like "AL Bismarck" counts as owning the base ship) ----------
-  let ownKey = null, ownSet = new Set(), ownTop = new Map();
+  let ownKey = null, ownSet = new Set(), lineCache = new Map();
   function ownSync() {
     const ids = st.acct?.ids || null;
     if (ownKey === ids) return;
-    ownKey = ids; ownSet = new Set((ids || []).map(baseId).filter((id) => BY_ID.has(id))); ownTop = new Map();
-    for (const id of ownSet) { const s = BY_ID.get(id), k = s.nat + s.c; if (!s.p) ownTop.set(k, Math.max(ownTop.get(k) || 0, s.t)); } // tech-tree progress only
+    ownKey = ids; ownSet = new Set((ids || []).map(baseId).filter((id) => BY_ID.has(id))); lineCache = new Map();
   }
   const owned = (s) => { if (!st.acct) return false; ownSync(); return ownSet.has(s.id); };
   const ownCount = () => { ownSync(); return ownSet.size; };
   const garage = () => st.acct?.src === 'garage';
   const haveLbl = () => (garage() ? T.have : T.played);
-  // Researchable ship one tier above the best one you have in that nation + class line.
-  const nextStep = (s) => { if (!st.acct || s.p || owned(s)) return false; ownSync(); return ownTop.get(s.nat + s.c) === s.t - 1; };
+  // Nearest owned ship up this ship's tech-tree branch: { from, k } with k = tiers still to research, or null.
+  function lineOf(s) {
+    if (!st.acct || s.p || owned(s)) return null;
+    if (lineCache.has(s.id)) return lineCache.get(s.id);
+    let id = PRED.get(s.id), k = 1, out = null;
+    while (id && k < 12) { if (ownSet.has(id)) { out = { from: BY_ID.get(id), k }; break; } id = PRED.get(id); k++; }
+    lineCache.set(s.id, out);
+    return out;
+  }
+  const nextStep = (s) => lineOf(s)?.k === 1;
   const ownLbls = () => ({ all: T.ownAll, have: garage() ? T.ownHave : T.ownPlayed, new: T.ownNew });
 
   // ---------- profile + scoring ----------
@@ -118,34 +129,49 @@
     let n = 0, d = 0;
     for (const ax of AX) if (P.w[ax]) { n += P.w[ax] * (1 - Math.abs(s[ax] - P.t[ax]) / 2); d += P.w[ax]; }
     let v = d ? n / d : 0.5;
-    const ex = ans('exp'), has = owned(s);
-    if (s.p && !has) v -= PREM + (ex !== null && ex < 1 ? 0.06 * (1 - ex) : 0); // newcomers: even more towards researchable lines
-    if (st.exact) v -= 0.03 * Math.abs(s.t - st.exact);                        // exact tier wins ties
-    if (s.cu) v += 0.015;                                                       // hand-checked profile wins ties over an estimated one
-    if (nextStep(s)) v += st.own === 'new' ? 0.05 : 0.025;                      // linked account: continue a line you already climb
+    const ex = ans('exp'), has = owned(s), rookie = ex !== null && ex < 1 ? 1 - ex : 0;
+    if (s.p && !has) v -= PREM + 0.06 * rookie;                    // newcomers: even more towards researchable lines
+    if (!s.cu) v -= 0.02 + (s.p && !has ? 0.04 * rookie : 0);       // estimated profile loses ties; estimated paid ships rarely suit newcomers
+    if (st.exact) v -= 0.03 * Math.abs(s.t - st.exact);            // exact tier wins ties
+    if (nextStep(s)) v += st.own === 'new' ? 0.05 : 0.025;         // linked account: the real next ship of a branch you climb
     return Math.max(0, Math.min(1, v));
   }
-  const pct = (v) => Math.round(100 * Math.pow(v, 0.6));
-  // Place 1 = best score. Places 2-3 may prefer another class or nation (real alternatives), but never
-  // over a ship that shows 4 or more points more; such a pick is labelled. Places 4-10 strictly by score.
+  // How much the answers say (0-1): answered questions (tier excluded, it only filters), each counted by its weight up to 1.
+  function coverage() {
+    let n = 0;
+    QS.forEach((q, i) => { if (KIND[q.id] !== 'tier' && num(st.v[i]) !== null) n += Math.min(1, st.w[i]); });
+    return n / (N - 1);
+  }
+  const answeredN = () => QS.filter((q, i) => KIND[q.id] !== 'tier' && num(st.v[i]) !== null).length;
+  // Shown match: linear around 50 % and shrunk by coverage, so few answers never look certain. Never 100 %.
+  let cov = 1;
+  const pct = (v) => Math.max(1, Math.min(98, Math.round(50 + 50 * (2 * v - 1) * cov)));
+  // Place 1 = best score. Places 2-3 prefer another class or nation (real alternatives) within 0.05 of the best remaining
+  // score. One ship per nation + class in the top 3 (Bismarck / Tirpitz or Hatsuharu / Kagero play alike), and no
+  // submarine unless the SS chip is on or the goal is Ranked: those start at place 4. If filters leave nothing else,
+  // the rule gives way. Places 4-10 strictly by score.
   function recommend() {
     const P = profile();
+    cov = coverage();
     let pad = 0, pool = candidates(0);
     while (pool.length < 3 && pad < 2) pool = candidates(++pad);
     const scored = pool.map((s) => ({ s, v: score(s, P) })).sort((a, b) => b.v - a.v);
-    const picks = scored.length ? [scored.shift()] : [];
-    while (picks.length && picks.length < 3 && scored.length) {
-      const top = pct(scored[0].v);
-      let bi = 0, bv = -1;
-      for (let i = 0; i < scored.length && top - pct(scored[i].v) < 4; i++) {
+    const g = ans('goal'), subOK = st.cls.has('SS') || (g !== null && Math.round(g) === 2 && st.w[QI.goal] > 0);
+    const picks = [];
+    const fits = (x) => (subOK || x.s.c !== 'SS') && !picks.some((p) => p.s.c === x.s.c && p.s.nat === x.s.nat);
+    while (picks.length < 3 && scored.length) {
+      let idx = scored.map((x, i) => (fits(x) ? i : -1)).filter((i) => i >= 0);
+      if (!idx.length) idx = scored.map((x, i) => i); // tiny pool: take what there is
+      const top = scored[idx[0]].v;
+      let bi = idx[0], bv = -1;
+      if (picks.length) for (const i of idx) {
         const x = scored[i];
-        const pen = picks.reduce((m, p) => m + (p.s.c === x.s.c ? 0.03 : 0) + (p.s.nat === x.s.nat ? 0.02 : 0) + (p.s.c === x.s.c && p.s.nat === x.s.nat ? 0.04 : 0)
+        if (top - x.v >= 0.05) break;
+        const pen = picks.reduce((m, p) => m + (p.s.c === x.s.c ? 0.03 : 0) + (p.s.nat === x.s.nat ? 0.02 : 0) + (p.s.c === x.s.c && p.s.nat === x.s.nat ? 0.06 : 0)
           + (p.s.p && x.s.p && !owned(x.s) ? 0.02 : 0), 0); // at most one paid ship in the top 3 when it is close
         if (x.v - pen > bv) { bv = x.v - pen; bi = i; }
       }
-      const x = scored.splice(bi, 1)[0];
-      if (bi > 0) x.sp = picks.every((p) => p.s.c !== x.s.c) ? 'cls' : picks.every((p) => p.s.nat !== x.s.nat) ? 'nat' : '';
-      picks.push(x);
+      picks.push(scored.splice(bi, 1)[0]);
     }
     if (picks.length === 3 && picks[2].v > picks[1].v) picks.push(picks.splice(1, 1)[0]);
     return { list: picks.concat(scored.slice(0, 10 - picks.length)), P, pad, widened: pad > 0 };
@@ -160,15 +186,21 @@
     }
     return out.sort((a, b) => b.k - a.k).slice(0, 3).map((x) => x.txt);
   }
-  // Account-aware line: owned -> ready to play; next tier of a line you climb; researchable and partly owned -> how far you are.
+  // Account-aware line: owned -> ready to play; on a branch you climb -> from which of your ships and how far.
   function ownNote(s) {
     if (!st.acct) return null;
     if (owned(s)) return { c: 'own', txt: garage() ? T.haveWhy : T.playedWhy };
-    if (s.p) return null;
-    ownSync();
-    const top = ownTop.get(s.nat + s.c) || 0, v = { cls: T.clsP[s.c], nat: T.nat[s.nat], t: ROMAN[top] };
-    if (nextStep(s)) return { c: 'line', txt: tr(T.nextStepWhy, v) };
-    return top && top < s.t ? { c: 'line', txt: tr(garage() ? T.lineHint : T.lineHintP, v) } : null;
+    const L = lineOf(s);
+    if (!L) return null;
+    const v = { prev: L.from.n, t: ROMAN[L.from.t], k: L.k };
+    return { c: 'line', txt: tr(L.k === 1 ? T.nextStepWhy : garage() ? T.lineHint : T.lineHintP, v) };
+  }
+  // How to get a ship you do not own: the ship it is researched from, a starter, or a premium source.
+  function getNote(s) {
+    if (s.p) return T.getPrem;
+    const pr = BY_ID.get(PRED.get(s.id)), v = { nation: T.nat[s.nat] || s.nat, cls: T.cls[s.c] };
+    if (pr) return tr(T.getTree, { ...v, prev: pr.n, t: ROMAN[pr.t] });
+    return s.t === 1 ? T.getTreeStart : tr(T.getTreeX, v);
   }
   // Curated ships have a hand-written line; estimated ones get a generic one from their strongest axes.
   function highlight(s) {
@@ -188,7 +220,7 @@
   }
 
   // ---------- tuning state ----------
-  const snap = () => ({ v: st.v.slice(), w: st.w.slice(), exact: st.exact });
+  const snap = () => ({ v: st.v.slice(), w: st.w.slice(), exact: st.exact, prem: st.prem });
   function qChanged(i) {
     const b = st.base;
     if (!b) return false;
@@ -196,7 +228,7 @@
     return (a === null) !== (c === null) || (a !== null && Math.abs(a - c) > 0.001) || Math.abs(st.w[i] - b.w[i]) > 0.001
       || (KIND[QS[i].id] === 'tier' && st.exact !== b.exact);
   }
-  const changes = () => QS.reduce((n, q, i) => n + (qChanged(i) ? 1 : 0), 0) + (st.nat.size ? 1 : 0) + (st.cls.size ? 1 : 0) + (st.prem ? 0 : 1);
+  const changes = () => QS.reduce((n, q, i) => n + (qChanged(i) ? 1 : 0), 0) + (st.nat.size ? 1 : 0) + (st.cls.size ? 1 : 0) + (st.base && st.prem !== st.base.prem ? 1 : 0);
   function enterResults() { quiet(); Object.assign(st, { base: snap(), focus: null, pin: false, shown: null, more: false, ordLast: null }); }
   // Start of a tuning gesture: remember order and place 1, so markers and the diff line compare against it.
   let clearT = 0;
@@ -249,15 +281,32 @@
   }
   // Range input with a filled track (--p) and a hollow thumb while unset.
   const rng = (attrs, val, min, max, unset, label, txt) => `<input type="range" class="rng${unset ? ' unset' : ''}" min="${min}" max="${max}" value="${val}" style="--p:${((val - min) / (max - min)) * 100}%" ${attrs} aria-label="${esc(label)}" aria-valuetext="${esc(txt)}">`;
-  // One question's fine control. side = in the tuning sidebar (also shows the quick answers).
+  // Quick answers as a segmented control in the sidebar: the three answers plus "don't mind".
+  // 'near' = a fine value whose closest answer is this one.
+  function seg(i) {
+    const q = QS[i], v = num(st.v[i]), ord = KIND[q.id] === 'ord';
+    return `<div class="seg" role="group" aria-label="${esc(q.s)}">${[0, 1, 2, null].map((o) => {
+      const on = o === null ? v === null : v !== null && Math.abs(v - o) < 0.001;
+      const near = !on && o !== null && ord && v !== null && Math.round(v) === o;
+      return `<button data-q="${i}" data-o="${o ?? 'x'}" data-f="s${i}-${o ?? 'x'}" aria-pressed="${on}"${on ? ' class="on"' : near ? ' class="near"' : ''}>${esc(o === null ? T.any : q.t[o])}</button>`;
+    }).join('')}</div>`;
+  }
+  function paintSeg(i) {
+    const v = num(st.v[i]);
+    app.querySelectorAll(`[data-q="${i}"]`).forEach((b) => {
+      const o = b.dataset.o === 'x' ? null : +b.dataset.o;
+      const on = o === null ? v === null : v !== null && Math.abs(v - o) < 0.001;
+      b.classList.toggle('on', on); b.classList.toggle('near', !on && o !== null && v !== null && Math.round(v) === o); b.setAttribute('aria-pressed', on);
+    });
+  }
+  // One question's fine control. side = in the tuning sidebar (with the quick answers on top, same as the quiz).
   function ctl(i, side) {
     const q = QS[i], k = KIND[q.id], v = num(st.v[i]);
     if (k === 'ord') {
       const lb = tickLbl(i, v);
-      return `<div class="fs" data-k="q${i}">${side ? '' : `<div class="fs-h"><span>${esc(T.fineTitle)}</span><output>${esc(lb)}</output></div>`}
-        ${rng(`step="0.05" data-v="${i}" data-f="v${i}"`, v ?? 1, 0, 2, v === null, q.s, lb)}
-        <div class="ticks" aria-hidden="true">${q.t.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
-        ${side ? '' : `<small class="hint sm">${esc(T.fineHint)}</small>`}</div>`;
+      return `<div class="fs" data-k="q${i}">${side ? seg(i) : `<div class="fs-h"><span>${esc(T.fineTitle)}</span><output>${esc(lb)}</output></div>`}
+        ${rng(`step="0.1" data-v="${i}" data-f="v${i}"`, v ?? 1, 0, 2, v === null, q.s, lb)}
+        ${side ? '' : `<div class="ticks" aria-hidden="true">${q.t.map((x) => `<span>${esc(x)}</span>`).join('')}</div><small class="hint sm">${esc(T.fineHint)}</small>`}</div>`;
     }
     if (k === 'tier') {
       const a = v === null ? null : Math.round(v), ex = tierLbl();
@@ -265,16 +314,15 @@
         <div class="fs-h sub"><span>${esc(T.tierExact)}</span><span><output>${esc(ex)}</output>${st.exact ? ` <button class="lnk xs" data-tier-clear data-f="tc">${esc(T.tierClear)}</button>` : ''}</span></div>
         ${rng('step="1" data-exact data-f="ex"', st.exact || (a === null ? 6 : [3, 7, 10][a]), 1, MAXT, !st.exact, T.tierExact, ex)}
         <div class="ticks" aria-hidden="true"><span>I</span><span>VI</span><span>XI</span></div>
-        <small class="hint sm">${esc(T.tierTol)}</small></div>`;
+        <small class="hint sm tol"${st.exact ? '' : ' hidden'}>${esc(T.tierTol)}</small></div>`;
     }
     const a = v === null ? null : Math.round(v), wv = st.w[i];
-    const seg = side ? `<div class="seg" role="group" aria-label="${esc(q.s)}">${[0, 1, 2].map((o) => `<button data-cat="${i}" data-o="${o}" data-f="c${i}-${o}" aria-pressed="${a === o}"${a === o ? ' class="on"' : ''}>${esc(q.t[o])}</button>`).join('')}</div>` : '';
-    const body = a === null ? (side ? '' : `<p class="hint sm">${esc(T.pickFirst)}</p>`)
-      : !Object.keys(ANCH[q.id][a]).length ? `<p class="hint sm">${esc(tr(T.noWeight, { a: q.o[a][0] }))}</p>`
+    const body = side && a === null ? ''
+      : a !== null && !Object.keys(ANCH[q.id][a]).length ? `<p class="hint sm">${esc(tr(T.noWeight, { a: q.o[a][0] }))}</p>`
         : `<div class="fs-h sub"><span>${esc(T.weight)}</span><output>${esc(wLbl(wv))}</output></div>
       ${rng(`step="0.1" data-w="${i}" data-f="w${i}"`, wv, 0, 2, false, q.s + ': ' + T.weight, wLbl(wv))}
-      <div class="ticks" aria-hidden="true">${T.wt.map((x) => `<span>${esc(x)}</span>`).join('')}</div>`;
-    return `<div class="fs" data-k="q${i}">${seg}${body}</div>`;
+      <div class="ticks" aria-hidden="true">${T.wt.map((x) => `<span>${esc(x)}</span>`).join('')}</div>${side ? '' : `<small class="hint sm">${esc(T.fineHint)}</small>`}`;
+    return `<div class="fs" data-k="q${i}">${side ? seg(i) : ''}${body}</div>`;
   }
   const chip = (kind, val, label) => { const on = st[kind].has(val); return `<button class="wchip-f${on ? ' on' : ''}" data-chip="${kind}" data-val="${esc(val)}" data-f="${kind}-${esc(val)}" aria-pressed="${on}">${esc(label)}</button>`; };
 
@@ -311,9 +359,9 @@
     return `<ul class="bars${ref ? ' cmp' : ''}">${AXB.map(row).join('')}</ul>
       <p class="lg" aria-hidden="true"><span><i class="b"></i>${esc(s.n)}</span>${ref ? `<span><i class="g"></i>${esc(ref.n)}</span>` : ''}<span><i class="m"></i>${esc(T.lgYou)}</span></p>`;
   }
-  const spLbl = (x) => (x.sp === 'cls' ? T.spreadCls : x.sp === 'nat' ? T.spreadNat : '');
   function shipCard(x, i, best, P, anim) {
-    const s = x.s, ref = i > 0 ? best.s : null, why = reasons(s, P), on = ownNote(s), dif = ref ? diffs(s, ref, P) : [], has = owned(s), sp = spLbl(x);
+    const s = x.s, ref = i > 0 ? best.s : null, why = reasons(s, P), on = ownNote(s), dif = ref ? diffs(s, ref, P) : [], has = owned(s);
+    const sp = ref && ref.c !== s.c ? T.spreadCls : ''; // the alternative that matters: another class than place 1
     return `<article class="ship${anim}" id="wship" role="tabpanel" style="--h:${HUE[s.c]}" aria-labelledby="ship-n">
       <header class="ship-h"><span class="rank${i ? '' : ' best'}">${esc(i ? tr(T.rank, { i: i + 1 }) : T.best)}</span>${sp ? `<span class="flag">${esc(sp)}</span>` : ''}${nextStep(s) ? `<span class="flag nx">${esc(T.nextStep)}</span>` : ''}<span class="pct">${esc(tr(T.match, { p: pct(x.v) }))}</span></header>
       <h2 id="ship-n" class="ship-n"><span class="tier">${ROMAN[s.t]}</span>${esc(s.n)}</h2>
@@ -323,7 +371,7 @@
         <div class="ship-why">${on ? `<p class="own-n ${on.c}">${esc(on.txt)}</p>` : ''}
           ${why.length ? `<h3>${esc(T.why)}</h3><ul class="why">${why.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
           ${dif.length ? `<h3>${esc(tr(T.vs, { b: ref.n }))}</h3><p class="dif">${esc(dif.join(' · '))}</p>` : ''}
-          ${has ? '' : `<p class="get">${esc(s.p ? T.getPrem : tr(T.getTree, { nation: T.nat[s.nat], cls: T.cls[s.c] }))}</p>`}</div>
+          ${has || on ? '' : `<p class="get">${esc(getNote(s))}</p>`}</div>
         <details class="ship-bars"${st.bars ? ' open' : ''}><summary data-f="bars"><h3>${esc(ref ? T.compare : T.profile)}</h3></summary>${bars(s, ref, P)}</details>
       </div>
     </article>`;
@@ -343,10 +391,10 @@
   // Top 3 as tabs above the card: one click swaps a pick into focus.
   function picks(list, fi) {
     return `<div class="picks" role="tablist" aria-label="${esc(T.picks)}">${list.slice(0, 3).map((x, i) => {
-      const s = x.s, d = delta(s.id, i), sp = spLbl(x);
-      return `<button class="pk${i === fi ? ' on' : ''}${moved(s.id, i) ? ' flash' : ''}" role="tab" aria-selected="${i === fi}" aria-controls="wship" data-focus="${s.id}" data-i="${i}" data-f="pk${s.id}" style="--h:${HUE[s.c]}">
+      const s = x.s, d = delta(s.id, i), sel = i === fi || (fi >= 3 && i === 0); // roving tabindex: one tab stop for the tablist
+      return `<button class="pk${i === fi ? ' on' : ''}${moved(s.id, i) ? ' flash' : ''}" role="tab" aria-selected="${i === fi}" tabindex="${sel ? 0 : -1}" aria-controls="wship" data-focus="${s.id}" data-i="${i}" data-f="pk${s.id}" style="--h:${HUE[s.c]}">
         <span class="pk-r" aria-hidden="true">${i + 1}</span>
-        <span class="pk-n"><b>${esc(s.n)}</b><small>${ROMAN[s.t]} · ${esc(T.cls[s.c])}${sp ? ` · ${esc(sp)}` : ''}</small></span>
+        <span class="pk-n"><b>${esc(s.n)}</b><small>${ROMAN[s.t]} · ${esc(T.cls[s.c])}</small></span>
         <span class="pk-p">${owned(s) ? `<span class="rr-o"><span aria-hidden="true">✓</span><span class="sr-only">${esc(haveLbl())}</span></span> ` : ''}${esc(tr(T.pct, { p: pct(x.v) }))}</span>${d}</button>`;
     }).join('')}</div>`;
   }
@@ -368,10 +416,17 @@
   function viewOwn(R) {
     if (st.acct) {
       const lbl = ownLbls();
-      return `<div class="wown"><span class="wown-l">${esc(T.ownLbl)}</span><div class="seg" role="group" aria-label="${esc(T.ownLbl)}">${['all', 'have', 'new'].map((o) => `<button data-own="${o}" data-f="own-${o}" aria-pressed="${st.own === o}"${st.own === o ? ' class="on"' : ''}>${esc(lbl[o])} <small>${candidates(R.pad, o).length}</small></button>`).join('')}</div></div>`;
+      return `<div class="wown"><span class="wown-l">${esc(T.ownLbl)}</span><div class="seg" role="group" aria-label="${esc(T.ownLbl)}">${['all', 'have', 'new'].map((o) => `<button data-own="${o}" data-f="own-${o}" aria-pressed="${st.own === o}"${st.own === o ? ' class="on"' : ''}>${esc(lbl[o])} <small>${candidates(R.pad, o).length}</small></button>`).join('')}</div></div>${ownBest(R)}`;
     }
     if (APP && !ss.get('wows-inv-x')) return `<div class="winv">${ICON_USER}<span>${esc(T.invite)}</span><button class="lnk" data-invite>${esc(T.inviteBtn)} →</button><button class="wx" data-inv-x aria-label="${esc(T.close)}">×</button></div>`;
     return '';
+  }
+  // Linked account, but nothing you own in the top 3: name the best ship you could sail right now (one click shows it).
+  function ownBest(R) {
+    if (st.own === 'have' || R.list.slice(0, 3).some((x) => owned(x.s))) return '';
+    let b = null;
+    for (const s of candidates(R.pad, 'have')) { const v = score(s, R.P); if (!b || v > b.v) b = { s, v }; }
+    return b ? `<p class="wbest"><span>${esc(T.ownBest)}</span> <button class="lnk" data-own-best="${b.s.id}" data-f="ownbest"><b>${esc(b.s.n)}</b> ${ROMAN[b.s.t]} · ${esc(tr(T.pct, { p: pct(b.v) }))} →</button></p>` : '';
   }
   function viewMain() {
     const R = recommend(); st.res = R;
@@ -386,6 +441,7 @@
     const ex = ans('exp');
     return `${viewOwn(R)}
       ${R.widened ? `<p class="note sm">${esc(T.widened)}</p>` : ''}
+      ${list.length && answeredN() < 3 ? `<p class="note sm">${esc(T.lowInfo)}</p>` : ''}
       ${list.length ? picks(list, fi) + `<p class="wdiff" id="wdiff" aria-hidden="true"></p>` + shipCard(list[fi], fi, list[0], P, anim) + moreList(list, fi)
         : `<div class="note">${esc(T.noRes)} <button class="lnk" data-reset-filters>${esc(T.resetFilters)}</button></div>`}
       ${ex !== null && ex < 0.5 ? `<p class="note tip sm">${esc(T.newbieTip)}</p>` : ''}`;
@@ -401,11 +457,11 @@
     const n = changes();
     const natOut = st.nat.size ? (st.nat.size <= 2 ? [...st.nat].map((x) => T.nat[x]).join(', ') : tr(T.nationsN, { n: st.nat.size })) : T.nationsAll;
     return `<div class="wt-h"><h2 id="wt-h" tabindex="-1">${ICON_TUNE}${esc(T.tune)}</h2>
-        <button class="lnk xs" data-reset data-f="reset"${n ? '' : ' disabled'}>${esc(T.reset)}</button>
+        <button class="lnk xs" data-reset data-f="reset"${n ? '' : ' hidden'}>${esc(T.reset)}</button>
         <button class="wt-x" data-sheet-close data-f="sx" aria-label="${esc(T.close)}">×</button></div>
       <div class="wt-f">
         <div class="fs${st.cls.size ? ' chg' : ''}" data-k="cls"><div class="fs-h"><span>${esc(T.classes)}</span></div><div class="chips">${Object.keys(T.cls).map((c) => chip('cls', c, T.cls[c])).join('')}</div></div>
-        <div class="fs${st.prem ? '' : ' chg'}" data-k="prem"><div class="fs-h"><span>${esc(T.premLbl)}</span></div><div class="seg" role="group" aria-label="${esc(T.premLbl)}">${[false, true].map((o) => `<button data-prem="${o ? 1 : 0}" data-f="prem${o ? 1 : 0}" aria-pressed="${st.prem === o}"${st.prem === o ? ' class="on"' : ''}>${esc(o ? T.premAll : T.premTree)}</button>`).join('')}</div></div>
+        <div class="fs${st.base && st.prem !== st.base.prem ? ' chg' : ''}" data-k="prem"><div class="fs-h"><span>${esc(T.premLbl)}</span></div><div class="seg" role="group" aria-label="${esc(T.premLbl)}">${[false, true].map((o) => `<button data-prem="${o ? 1 : 0}" data-f="prem${o ? 1 : 0}" aria-pressed="${st.prem === o}"${st.prem === o ? ' class="on"' : ''}>${esc(o ? T.premAll : T.premTree)}</button>`).join('')}</div>${st.base?.prem === false && !st.prem && st.premAuto ? `<small class="hint sm">${esc(T.premHint)}</small>` : ''}</div>
         <details class="fs nat${st.nat.size ? ' chg' : ''}" data-k="nat"${st.natOpen ? ' open' : ''}><summary class="fs-h" data-f="natsum"><span>${esc(T.nations)}</span><output>${esc(natOut)}</output></summary><div class="chips">${NATS.map((x) => chip('nat', x, T.nat[x])).join('')}</div></details>
       </div>
       <h3 class="wt-s">${esc(T.tuneQs)}</h3>
@@ -438,7 +494,9 @@
     const msg = `${st.busy ? `<p class="note sm">${esc(T.loading)}</p>` : ''}${st.err ? `<p class="note sm bad" role="alert">${esc(st.err)}</p>` : ''}`;
     const body = a ? `<h2>${esc(tr(T.linkedAs, { nick: a.nick, reg }))}</h2>
         <p><b>${esc(tr(T.linkedOf, { n: ownCount(), total: SHIPS.length }))}</b> · ${esc(a.src === 'garage' ? T.linkedGarage : T.linkedPlayed)}</p>
-        <p class="hint sm">${esc(tr(T.linkedTip, { modes: Object.values(ownLbls()).join(' / ') }))}</p>${msg}<button class="btn ghost" data-unlink data-f="unlink">${esc(T.unlink)}</button>`
+        <p class="hint sm">${esc(tr(T.linkedTip, { modes: Object.values(ownLbls()).join(' / ') }))}</p>${msg}
+        ${a.src === 'garage' ? '' : `<button class="lnk" data-login data-f="login">${esc(T.loginGarage)} →</button>`}
+        <button class="btn ghost" data-unlink data-f="unlink">${esc(T.unlink)}</button>`
       : `<h2>${esc(T.acct)} <small>${esc(T.acctOpt)}</small></h2><p class="hint sm">${esc(T.acctLead)}</p>
         <div class="prow"><span>${esc(T.region)}</span><div class="seg" role="group" aria-label="${esc(T.region)}">${Object.entries(REG).map(([k, [, l]]) => `<button data-reg="${k}" data-f="reg-${k}" aria-pressed="${st.reg === k}"${st.reg === k ? ' class="on"' : ''}>${l}</button>`).join('')}</div></div>
         <button class="btn pri wide" data-login data-f="login"${st.busy ? ' disabled' : ''}>${esc(T.login)}</button><small>${esc(T.loginNote)}</small>
@@ -491,7 +549,7 @@
       el.classList.toggle('chg', qChanged(i));
       const o = el.querySelector('.qr-h output'); if (o) o.textContent = valText(i);
     });
-    side.querySelector('[data-reset]').disabled = !changes();
+    side.querySelector('[data-reset]').hidden = !changes();
     paintBar(); syncHash();
   }
   function paintBar() {
@@ -508,7 +566,7 @@
   function paintQuiz() {
     const i = st.step;
     app.querySelectorAll('.opt').forEach((b) => { const s = optState(i, +b.dataset.a); b.classList.toggle('on', s === 'on'); b.classList.toggle('near', s === 'near'); b.setAttribute('aria-checked', s === 'on'); });
-    const nx = $('[data-next]', app); if (nx) nx.disabled = false;
+    const nx = $('[data-next]', app); if (nx && st.v[i] !== undefined) nx.disabled = false;
   }
   const isSheet = () => matchMedia('(max-width: 959px)').matches;
   function sheetAttrs() {
@@ -522,7 +580,12 @@
     $('[data-sheet]')?.setAttribute('aria-expanded', open);
     document.body.classList.toggle('wf-sheet', open);
     sheetAttrs();
-    if (open) $('#wt-h')?.focus({ preventScroll: true }); else $('[data-sheet]')?.focus({ preventScroll: true });
+    if (open) {
+      // The sheet covers the lower part only: bring the top 3 and the "what changed" line up under the sticky bar.
+      const pk = $('.picks', app), bar = $('#wbar');
+      if (pk && bar) window.scrollTo({ top: Math.max(0, pk.getBoundingClientRect().top + scrollY - bar.getBoundingClientRect().bottom - 8), behavior: 'smooth' });
+      $('#wt-h')?.focus({ preventScroll: true });
+    } else $('[data-sheet]')?.focus({ preventScroll: true });
   }
 
   // ---------- share link: #p=0.10.20.x.15.0.20&w=10.15&t=8&n=germany&c=BB&pr=0 (values in tenths) ----------
@@ -587,7 +650,9 @@
   function login() {
     ss.set('wows-return', { h: encode(), step: st.step, reg: st.reg });
     const back = location.origin + location.pathname;
-    location.href = `https://api.worldoftanks.${REG[st.reg][0]}/wot/auth/login/?${new URLSearchParams({ application_id: APP, redirect_uri: back, display: 'page' })}`;
+    // The token is used once to read the port and never stored; a 15-minute expiry limits it if it ends up in a log.
+    const exp = Math.floor(Date.now() / 1000) + 900;
+    location.href = `https://api.worldoftanks.${REG[st.reg][0]}/wot/auth/login/?${new URLSearchParams({ application_id: APP, redirect_uri: back, display: 'page', expires_at: exp })}`;
   }
   // Coming back from the Wargaming sign-in: read the token once, then drop it from the URL.
   function handleReturn() {
@@ -610,18 +675,22 @@
   function go(n) {
     const was = st.step;
     st.step = Math.max(-1, Math.min(N, n)); st.err = '';
-    if (st.step >= N && was < N) enterResults();
+    if (st.step >= N && was < N) {
+      const ex = ans('exp');
+      st.prem = !(ex !== null && ex < 0.75); st.premAuto = !st.prem; // newcomers start with researchable ships only (visible in the sidebar)
+      enterResults();
+    }
     render(); window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+  // A quick answer always moves on (also with the fine slider open); only slider moves stay on the question.
   function answer(o) {
     const i = st.step;
     st.v[i] = o;
     if (KIND[QS[i].id] === 'tier') st.exact = null;
-    if (st.fine) return keepFocus(() => render(false)); // fine sliders open: stay and adjust, "Next" moves on
     go(i + 1);
   }
   function restart() {
-    Object.assign(st, { v: Array(N).fill(undefined), w: Array(N).fill(1), exact: null, nat: new Set(), cls: new Set(), prem: true, sheet: false, openQ: new Set() });
+    Object.assign(st, { v: Array(N).fill(undefined), w: Array(N).fill(1), exact: null, nat: new Set(), cls: new Set(), prem: true, premAuto: false, sheet: false, openQ: new Set() });
     history.replaceState(null, '', location.pathname);
     go(-1);
   }
@@ -667,19 +736,20 @@
     if (d.qopen !== undefined) { const i = +d.qopen; st.openQ.has(i) ? st.openQ.delete(i) : st.openQ.add(i); return keepFocus(() => { const r = b.closest('.qrow'); r.outerHTML = qRow(i); }); }
     if (d.tier !== undefined) { mark(QS[QI.tier].s); st.exact = null; st.v[QI.tier] = d.tier === 'x' ? null : +d.tier; return renderRes(); }
     if ('tierClear' in d) { if (st.step < N) { st.exact = null; return keepFocus(() => render(false)); } mark(QS[QI.tier].s); st.exact = null; return renderRes(); }
-    if (d.cat !== undefined) { const i = +d.cat, o = +d.o; mark(QS[i].s); st.v[i] = num(st.v[i]) === o ? null : o; return renderRes(); }
+    if (d.q !== undefined) { const i = +d.q; mark(QS[i].s); st.v[i] = d.o === 'x' ? null : +d.o; return renderRes(); }
     if (d.chip) { const set = st[d.chip], v = d.val; mark(d.chip === 'cls' ? T.classes : T.nations); set.has(v) ? set.delete(v) : set.add(v); return renderRes(); }
     if (d.prem !== undefined) { if (st.prem === (d.prem === '1')) return; mark(T.premLbl); st.prem = d.prem === '1'; return renderRes(); }
     if (d.own) { quiet(); setOwn(d.own); return renderRes(); }
-    if ('reset' in d) { quiet(); Object.assign(st, { v: st.base.v.slice(), w: st.base.w.slice(), exact: st.base.exact, nat: new Set(), cls: new Set(), prem: true, pin: false }); return renderRes(); }
+    if ('reset' in d) { quiet(); Object.assign(st, { v: st.base.v.slice(), w: st.base.w.slice(), exact: st.base.exact, nat: new Set(), cls: new Set(), prem: st.base.prem, pin: false }); renderRes(); return $('#wt-h')?.focus({ preventScroll: true }); }
     if ('resetFilters' in d) { quiet(); Object.assign(st, { nat: new Set(), cls: new Set(), prem: true }); setOwn('all'); return renderRes(); }
+    if (d.ownBest) { quiet(); setOwn('have'); Object.assign(st, { focus: +d.ownBest, pin: true }); return renderRes(); }
     if ('sheet' in d) return setSheet(!st.sheet);
     if ('sheetClose' in d) return setSheet(false);
     if ('pop' in d) return setPop(!st.pop);
     if ('invite' in d) { e.stopPropagation(); window.scrollTo({ top: 0, behavior: 'smooth' }); return setPop(true); }
     if ('invX' in d) { ss.set('wows-inv-x', true); return renderMain(); }
     if (d.reg) { st.reg = d.reg; ss.set('wows-reg', st.reg); return renderAcct(); }
-    if ('login' in d) return login();
+    if ('login' in d) { if (st.acct?.reg in REG) st.reg = st.acct.reg; return login(); }
     if ('unlink' in d) { st.acct = null; setOwn('all'); st.pop = false; ss.del('wows-acct'); acctChanged(); return slot.querySelector('[data-pop]')?.focus(); }
   });
   const fill = (t) => t.style.setProperty('--p', `${((t.value - t.min) / (t.max - t.min)) * 100}%`);
@@ -687,11 +757,12 @@
     const t = e.target, d = t.dataset;
     if (!app.contains(t)) return;
     let txt, qi;
-    if (d.v !== undefined) { qi = +d.v; st.v[qi] = +t.value; txt = tickLbl(qi, st.v[qi]); }
+    if (d.v !== undefined) { qi = +d.v; st.v[qi] = +t.value; txt = tickLbl(qi, st.v[qi]); paintSeg(qi); }
     else if (d.w !== undefined) { qi = +d.w; st.w[qi] = +t.value; txt = wLbl(st.w[qi]); }
     else if ('exact' in d) {
       qi = QI.tier; st.exact = +t.value; st.v[qi] = st.exact <= 5 ? 0 : st.exact <= 8 ? 1 : 2; txt = ROMAN[st.exact];
       t.closest('.fs').querySelectorAll('.seg .on').forEach((b) => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+      const tol = t.closest('.fs').querySelector('.tol'); if (tol) tol.hidden = false;
     } else return;
     if (st.step >= N) mark(QS[qi].s);
     t.classList.remove('unset'); t.setAttribute('aria-valuetext', txt); fill(t);
@@ -715,6 +786,14 @@
     if (/^[\w-]{3,24}$/.test(nick)) byNick(nick); else { st.err = T.notFound; renderAcct(); }
   });
   document.addEventListener('keydown', (e) => {
+    // Fine sliders: Page Up / Down jump half an answer (arrows move 0.1).
+    if ((e.key === 'PageUp' || e.key === 'PageDown') && e.target.matches?.('.rng[data-v], .rng[data-w]')) {
+      e.preventDefault();
+      const t = e.target;
+      t.value = Math.max(0, Math.min(2, +t.value + (e.key === 'PageUp' ? 0.5 : -0.5)));
+      t.dispatchEvent(new Event('input', { bubbles: true })); t.dispatchEvent(new Event('change', { bubbles: true }));
+      return;
+    }
     if (e.key === 'Escape') {
       if (st.pop) { setPop(false, false); slot.querySelector('[data-pop]')?.focus(); return; }
       if (st.sheet) return setSheet(false);
@@ -731,7 +810,13 @@
       if (/^[1-3]$/.test(e.key)) { e.preventDefault(); answer(+e.key - 1); }
       else if (e.key === 'ArrowLeft') go(st.step - 1);
       else if (e.key === 'ArrowRight' && (st.v[st.step] !== undefined || st.step === N - 1)) go(st.step + 1);
-    } else if (st.step >= N && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); cycle(e.key === 'ArrowRight' ? 1 : -1); }
+    } else if (st.step >= N && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      e.preventDefault();
+      const pk = e.target.closest?.('.pk'), dir = e.key === 'ArrowRight' ? 1 : -1;
+      if (!pk) return cycle(dir);
+      const L = st.res?.list || [], n = Math.min(3, L.length), i = (+pk.dataset.i + dir + n) % n; // tablist: move within the top 3
+      focusShip(L[i].s.id, i); $(`[data-f="pk${L[i].s.id}"]`)?.focus({ preventScroll: true });
+    }
   });
   // A pasted share link in the same tab opens its result.
   window.addEventListener('hashchange', () => {

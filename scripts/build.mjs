@@ -329,8 +329,8 @@ function pagePath(page) {
 }
 function renderWows() {
   const W = WOWS_T[LANG];
-  const { rows, variants } = compactCatalog(WOWS_CATALOG, LANG);
-  const data = JSON.stringify({ lang: LANG, t: W, ships: rows, variants, appId: WG_APP_ID }).replace(/</g, '\\u003c');
+  const { rows, variants, next } = compactCatalog(WOWS_CATALOG, LANG);
+  const data = JSON.stringify({ lang: LANG, t: W, ships: rows, variants, next, appId: WG_APP_ID }).replace(/</g, '\\u003c');
   const alt = WOWS_LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${l === 'de' ? '' : '/' + l}/wows/">`).join('');
   return `<!doctype html><html lang="${LANG}" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

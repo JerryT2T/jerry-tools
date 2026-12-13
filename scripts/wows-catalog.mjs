@@ -119,16 +119,18 @@ export function buildCatalog(allIn, curated) {
     if (ship.t < 5) t.o = Math.min(t.o, 0.5);                            // no Operations below tier V
     if (ship.t < 6 || ship.t > 10) t.m = Math.min(t.m, 0.5);             // Ranked/Clan Battles run VI-X
     if (ship.t > 10) t.o = Math.min(t.o, 0.5);                           // superships: Randoms only
+    t.u = Math.min(t.u, 1.5);                                            // stats show AA only, not radar/smoke/hydro: top team value stays curated
+    if (ship.c === 'SS') { t.u = Math.min(t.u, 1); t.e = Math.min(t.e, 0.5); } // no radar/smoke/AA for the team, hard to learn
     return Object.fromEntries(AX.map((a) => [a, round(t[a])]));
   }
 
   const curatedRow = (c) => ({ id: c.id, n: c.n, nat: c.nat, t: c.t, c: c.c, p: c.p, ...Object.fromEntries(AX.map((a) => [a, c[a]])), cu: 1, hd: c.hd, he: c.he });
   const out = all.map((s) => {
     const c = cur.get(s.id);
-    if (c) return curatedRow(c); // curated wins: traits, name spelling, premium flag, highlight
-    const o = { id: s.id, n: s.n, nat: s.nat, t: s.t, c: s.c, p: s.p };
-    if (s.v) o.v = s.v;
-    return { ...o, ...derive(s) };
+    // curated wins: traits, name spelling, premium flag, highlight; tech-tree successors always come from the encyclopedia
+    const o = c ? curatedRow(c) : { id: s.id, n: s.n, nat: s.nat, t: s.t, c: s.c, p: s.p, ...(s.v ? { v: s.v } : {}), ...derive(s) };
+    if (s.nx?.length) o.nx = s.nx;
+    return o;
   });
   // A curated ship the encyclopedia no longer lists stays in the finder.
   const known = new Set(all.map((s) => s.id));
@@ -139,13 +141,17 @@ export function buildCatalog(allIn, curated) {
 // Compact rows for the page: [id, name, nation, tier, class, premium, traits, highlight?].
 // traits = ten digits, each axis x2 (0-4), in AX order. highlight only for curated ships (current language).
 // Variants are not rows: `variants` maps their id to the base id for the account match.
+// `next` = tech-tree links as a flat list of row-index pairs [from, to, from, to, ...] (branch-aware "next step";
+// indices instead of 10-digit ids keep it at a few KB).
 export function compact(catalog, lang) {
-  const rows = [], variants = {};
+  const rows = [], variants = {}, next = [];
+  const idx = new Map(catalog.filter((s) => !s.v).map((s, i) => [s.id, i]));
   for (const s of catalog) {
     if (s.v) { variants[s.id] = s.v; continue; }
+    for (const id of s.nx || []) if (idx.has(id)) next.push(idx.get(s.id), idx.get(id));
     const row = [s.id, s.n, s.nat, s.t, s.c, s.p, AX.map((a) => Math.round(s[a] * 2)).join('')];
     if (s.cu) row.push(lang === 'de' ? s.hd : s.he);
     rows.push(row);
   }
-  return { rows, variants };
+  return { rows, variants, next };
 }

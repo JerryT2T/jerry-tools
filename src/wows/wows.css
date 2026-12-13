@@ -1,9 +1,10 @@
 /* WoWS ship finder, on top of site.css tokens */
 :root{--tx3:#868da4}
-@media (prefers-color-scheme:light){:root{--tx3:#656b87}}
+/* light theme: cyan text needs a darker shade for contrast on white (#0e7490 = 5.4:1) */
+@media (prefers-color-scheme:light){:root{--tx3:#656b87;--acc2:#0e7490}}
 .wf,.wtune{scrollbar-color:var(--line-h) transparent}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.wf{padding:28px 0 56px;display:flex;flex-direction:column;gap:18px}
+.wf{padding:28px 0 56px;display:flex;flex-direction:column;gap:18px;z-index:2} /* above the footer, so the mobile sheet covers it */
 .wf h1:focus,.wf h2:focus{outline:none}
 .wf .kicker{color:var(--acc2);margin:0}
 .wcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow)}
@@ -25,6 +26,7 @@
 .lnk:hover{color:var(--tx)}
 .lnk.xs{font-size:12px;padding:2px 4px}
 .lnk[disabled]{opacity:.4;cursor:default;text-decoration:none}
+.lnk[hidden],.hint[hidden]{display:none}
 .hint{color:var(--tx3);margin:0 0 14px;font-size:14px}
 .hint.sm,small.hint{font-size:12.5px;margin:0}
 .keys{margin:14px 0 0;color:var(--tx3);font-size:12px}
@@ -60,10 +62,13 @@
 .rng::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--acc) var(--p),var(--line-h) var(--p))}
 .rng::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6.5px;border-radius:50%;background:#fff;border:3px solid var(--acc);box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .rng::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--acc);box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.rng.unset::-webkit-slider-runnable-track{background:var(--line-h)}
-.rng.unset::-moz-range-track{background:var(--line-h)}
-.rng.unset::-webkit-slider-thumb{background:var(--bg2);border:2px dashed var(--tx3);box-shadow:none}
-.rng.unset::-moz-range-thumb{background:var(--bg2);border:2px dashed var(--tx3);box-shadow:none}
+/* unset ("don't mind"): dashed track, no thumb, so it never looks like a middle value */
+.rng.unset::-webkit-slider-runnable-track{background:repeating-linear-gradient(90deg,var(--line-h) 0 7px,transparent 7px 11px)}
+.rng.unset::-moz-range-track{background:repeating-linear-gradient(90deg,var(--line-h) 0 7px,transparent 7px 11px)}
+.rng.unset::-webkit-slider-thumb{opacity:0}
+.rng.unset::-moz-range-thumb{opacity:0}
+.rng.unset:focus-visible::-webkit-slider-thumb{opacity:.5}
+.rng.unset:focus-visible::-moz-range-thumb{opacity:.5}
 .ticks{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--tx2);line-height:1.25;margin-top:-2px}
 .ticks span{flex:1;text-align:center}
 .ticks span:first-child{text-align:start}
@@ -73,6 +78,11 @@
 .seg button:hover{color:var(--tx);background:var(--line)}
 .seg button.on{color:#fff;background:linear-gradient(100deg,#7c3aed,#4f46e5)}
 .seg button small{font-weight:500;opacity:.75}
+.seg button.near{color:var(--tx);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 70%,transparent)}
+.qr-b .seg button{flex:1 1 auto;font-size:12px;padding:6px 3px;hyphens:auto}
+.qr-b .seg button[data-o=x]{flex:0 0 auto;padding-inline:8px;color:var(--tx3)}
+.qr-b .seg button[data-o=x].on{color:#fff}
+.qr-b .seg+.rng{margin-top:4px}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
 .wchip-f{font:inherit;font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--line-h);background:var(--card-h);color:var(--tx2);cursor:pointer}
 .wchip-f:hover{border-color:var(--acc);color:var(--tx)}
@@ -120,6 +130,9 @@ details.fs[open] summary output::after{content:" ▴"}
 @keyframes wdiff{0%,75%{opacity:1}100%{opacity:0}}
 .wown-l{font-size:13px;font-weight:600;color:var(--tx3)}
 .wown .seg{flex:1;max-width:520px;margin:0}
+.wbest{margin:-4px 0 0;font-size:13px;color:var(--tx3)}
+.wbest .lnk{padding:2px 4px;color:var(--tx2)}
+.wbest .lnk b{color:var(--ok)}
 
 /* focus card */
 .ship{position:relative;display:flex;flex-direction:column;gap:5px;padding:16px 20px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--acc) 50%,transparent);background:linear-gradient(160deg,hsl(var(--h) 70% 55% / .11),transparent 50%),var(--card);box-shadow:0 0 0 3px rgba(139,92,246,.12),var(--shadow)}
@@ -240,6 +253,8 @@ details.fs[open] summary output::after{content:" ▴"}
 .wpop small{color:var(--tx3);font-size:12px}
 .wpop .btn{justify-content:center}
 .wpop .btn.wide{width:100%;padding:10px 14px}
+.wf .wpop button.btn.ghost,.wpop .btn.ghost{color:var(--tx);border-color:var(--line-h);background:transparent}
+.wpop .lnk{align-self:flex-start;padding-inline:0}
 .prow{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--tx2);font-size:13.5px}
 .prow .seg{flex:0 1 210px;margin:0}
 .wpop input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line-h);border-radius:10px;padding:8px 10px}
@@ -257,7 +272,7 @@ details.fs[open] summary output::after{content:" ▴"}
   .wb-top{flex:1;min-width:0;margin:0;font-size:13px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:8px}
   .wb-top b{color:var(--tx)}
   .wb-top.bump{animation:wflash 1.1s ease-out}
-  .wtune{position:fixed;inset:auto 0 0 0;top:auto;z-index:31;max-height:calc(100dvh - 130px);border-radius:20px 20px 0 0;background:var(--bg2);border-bottom:0;padding:12px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+  .wtune{position:fixed;inset:auto 0 0 0;top:auto;z-index:31;max-height:min(62dvh,calc(100dvh - 130px));border-radius:20px 20px 0 0;background:var(--bg2);border-bottom:0;padding:12px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
   .wtune.open{transform:none;visibility:visible;transition:transform .25s ease}
   .wtune::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line-h);margin:0 auto 8px}
   .wt-h{position:sticky;top:-12px;z-index:1;background:var(--bg2);padding:4px 0}
@@ -267,7 +282,7 @@ details.fs[open] summary output::after{content:" ▴"}
   .wsheet-tg[aria-expanded=true]{box-shadow:0 0 0 2px var(--acc2)}
   .wsheet-tg em{font-style:normal;font-size:11.5px;font-weight:700;min-width:18px;text-align:center;padding:0 5px;border-radius:999px;background:rgba(255,255,255,.25)}
   .wsheet-tg em[hidden]{display:none}
-  body.wf-sheet .wscrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(5,7,14,.4)}
+  body.wf-sheet .wscrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(5,7,14,.18)}
   .keys:not(.wtune .keys){display:none}
 }
 @media (max-width:680px){
