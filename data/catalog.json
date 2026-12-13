@@ -91,6 +91,11 @@
       "description": "Geführte Dehn- und Mobilisationsübungen mit Sprachansagen.",
       "icon": "/crawled/stretchtimer-icon.png"
     },
+    "kinetiq": {
+      "id": "kinetiq",
+      "title": "Kinetiq",
+      "icon": "/crawled/kinetiq-icon.png"
+    },
     "astro-profile-switcher": {
       "id": "astro-profile-switcher",
       "repoUrl": "https://github.com/JerryT2T/astro-profile-switcher-releases",
@@ -678,7 +683,7 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-12-12T22:44:07Z",
+      "pushed": "2026-12-13T17:59:57Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.430.0",

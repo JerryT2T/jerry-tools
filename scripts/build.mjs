@@ -2,6 +2,8 @@
 // data/*.json (crawled). No framework, no runtime, no serverless functions.
 // Usage: node scripts/build.mjs [--all]   (--all renders unapproved items too, local preview only)
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildCatalog, compact as compactCatalog } from './wows-catalog.mjs';
@@ -34,6 +36,9 @@ const fmtSize = (b) => b > 1e6 ? `${(b / 1e6).toLocaleString(T.locale, { maximum
 const monthOf = (it) => it.since || (it.created ? it.created.slice(0, 7) : '');
 
 // ---------- merge owned + crawled ----------
+const bust = (url) => {
+  try { return `${url}?v=${createHash('sha256').update(readFileSync(path.join(ROOT, ALL ? '.preview' : 'public', url))).digest('hex').slice(0, 10)}`; } catch { return url; }
+};
 const items = allow.items.filter((i) => ALL || i.approved === true).map((i) => {
   const c = crawled[i.id] || {};
   const st = status[i.id] || { state: 'none' };
@@ -42,6 +47,9 @@ const items = allow.items.filter((i) => ALL || i.approved === true).map((i) => {
   const nm = it.description.match(/\s*(Not affiliated with[^.]*\.?)/i);
   if (nm) { it.note = nm[1].trim(); it.description = it.description.replace(nm[0], '').trim(); }
   it.month = monthOf(it);
+  // Crawled images keep a stable file name, so the URL carries a content hash: a changed icon is never served from a stale cache.
+  if (it.icon) it.icon = bust(it.icon);
+  if (it.image) it.image = bust(it.image);
   // Maturity: explicit "stage" in the allowlist wins, else derived from the crawled release.
   const major = +((c.version || '').match(/^v?(\d+)/)?.[1] ?? -1);
   it.stage = i.stage || (c.prerelease ? 'alpha' : major >= 1 ? 'stable' : major === 0 ? 'beta' : '');
@@ -57,8 +65,8 @@ const items = allow.items.filter((i) => ALL || i.approved === true).map((i) => {
 });
 const cats = allow.categories.filter((c) => c.id !== 'featured');
 const isPublic = (i) => !i.isPrivate;
-// Category grids show usable items; featured ones live in the highlight row, private ones in a compact list.
-const byCat = (id) => items.filter((i) => i.category === id && isPublic(i) && !i.featured);
+// Category grids show every usable item (featured ones too, so the full list is complete); private ones live in a compact list.
+const byCat = (id) => items.filter((i) => i.category === id && isPublic(i));
 const privateItems = items.filter((i) => i.isPrivate);
 const DAY = 864e5;
 const recentReleases = items.reduce((n, i) => n + (i.releases || []).filter((r) => Date.now() - new Date(r.date) < 90 * DAY).length, 0);
@@ -76,10 +84,12 @@ const perItem = {};
 const hubNews = news.filter((n) => n.type === 'status' || (perItem[n.it.id] = (perItem[n.it.id] || 0) + 1) <= 2);
 
 // ---------- icons ----------
+let monoN = 0; // unique gradient ids: the same monogram appears in news, cards and the CV
 function monogram(it, size = 56) {
   const h = hue(it.id);
+  const gid = `g-${it.id}-${++monoN}`;
   const letters = it.name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
-  return `<svg class="mono" viewBox="0 0 56 56" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="g-${it.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h} 80% 62%)"/><stop offset="1" stop-color="hsl(${(h + 50) % 360} 75% 45%)"/></linearGradient></defs><rect width="56" height="56" rx="14" fill="url(#g-${it.id})"/><text x="28" y="35.5" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="system-ui,Segoe UI,sans-serif">${esc(letters)}</text></svg>`;
+  return `<svg class="mono" viewBox="0 0 56 56" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h} 80% 62%)"/><stop offset="1" stop-color="hsl(${(h + 50) % 360} 75% 45%)"/></linearGradient></defs><rect width="56" height="56" rx="14" fill="url(#${gid})"/><text x="28" y="35.5" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="system-ui,Segoe UI,sans-serif">${esc(letters)}</text></svg>`;
 }
 const gameTag = (it) => (it.game ? `<span class="game" dir="ltr">${ICONS.pad}${esc(it.game)}</span>` : '');
 const stageChip = (it) => it.stage ? `<span class="stage stage-${it.stage}" title="${esc(T[it.stage + 'Tip'])}">${esc(T[it.stage])}</span>` : '';
@@ -142,7 +152,7 @@ function card(it) {
 function featured(it) {
   const h = hue(it.id);
   const bg = it.image ? `<img class="fbg" src="${esc(it.image)}" alt="" loading="eager" decoding="async">` : `<div class="fbg fgrad" style="--h:${h}"></div>`;
-  return `<article class="feat" id="${esc(it.id)}" data-cat="${esc(it.category)}" data-q="${esc((it.name + ' ' + (it.game || '') + ' ' + it.description).toLowerCase())}">
+  return `<article class="feat" id="top-${esc(it.id)}" data-cat="${esc(it.category)}" data-q="${esc((it.name + ' ' + (it.game || '') + ' ' + it.description).toLowerCase())}">
   ${bg}<div class="fshade"></div>
   <div class="fbody">
     <div class="fhead">${icon(it, 64)}<div><span class="kicker">${esc(T.cats[it.category] || '')}</span>${gameTag(it)}<h3>${esc(it.name)}</h3></div><div class="badges">${stageChip(it)}${statusBadge(it)}</div></div>
@@ -204,7 +214,7 @@ function renderHub() {
 </section>
 ${feats.length ? `<section class="wrap feats" aria-label="Highlights">${feats.map(featured).join('')}</section>` : ''}
 <section class="wrap split" id="neu">
-  <div class="panel"><div class="ph"><h2>${esc(T.newsTitle)}</h2><a href="/feed.xml" class="rss" title="${esc(T.feedTip)}">Feed</a></div>${newsList(hubNews, 8)}</div>
+  <div class="panel"><div class="ph"><h2>${esc(T.newsTitle)}</h2><a href="/feed.xml" class="rss" title="${esc(T.feedTip)}">Feed</a></div>${newsList(hubNews, 7)}</div>
   <div class="panel howto"><div class="ph"><h2>${esc(T.howTitle)}</h2></div>
     <ul class="how">
       <li><b>${ICONS.open}${esc(T.howOpen)}</b><span>${esc(T.howOpenD)}</span></li>
@@ -215,7 +225,7 @@ ${feats.length ? `<section class="wrap feats" aria-label="Highlights">${feats.ma
 </section>
 <section class="wrap" id="alle">
   <div class="filters" role="toolbar" aria-label="Filter">
-    <button class="on" data-f="all">${esc(T.filterAll)} <i>${items.filter((i) => isPublic(i) && !i.featured).length}</i></button>
+    <button class="on" data-f="all">${esc(T.filterAll)} <i>${items.filter(isPublic).length}</i></button>
     ${cats.filter((c) => byCat(c.id).length).map((c) => `<button data-f="${c.id}">${esc(T.cats[c.id] || c.de)} <i>${byCat(c.id).length}</i></button>`).join('')}
     <label class="search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" placeholder="${esc(T.search)}" aria-label="${esc(T.searchAria)}"></label>
   </div>

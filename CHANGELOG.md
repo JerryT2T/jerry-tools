@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here.
 
+## [0.11.0] — 2026-12-13
+
+### Added
+- Kinetiq (installable personal-training web app) in "Apps für Freunde".
+
+### Changed
+- The full list ("Alle Projekte") also shows the highlighted projects, so HatchIt and Verse Companion appear in their category.
+- "Neu & Updates" shows at most 7 entries.
+
+### Fixed
+- Crawled icons carry a content hash in their URL, so an updated icon is never served from the one-day cache.
+- The crawler requests HTML, so sites behind a sign-in wall still provide their icon.
+- Duplicate element ids on the hub page.
+
 ## [0.10.0] — 2026-12-13
 
 ### Added

@@ -198,7 +198,8 @@ function pickIcon(html, pageUrl) {
 async function check(url) {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const res = await fetchT(url, { method: 'GET' }, 15000);
+      // Ask for HTML like a browser: sites behind a sign-in wall redirect pages to their public login page (icon, title) instead of a 401.
+      const res = await fetchT(url, { method: 'GET', headers: { accept: 'text/html,application/xhtml+xml' } }, 15000);
       if (res.status < 400) return { up: true, code: res.status, res };
       if (attempt === 1) return { up: false, code: res.status };
     } catch (e) {
