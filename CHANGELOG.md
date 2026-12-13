@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [0.11.1] — 2026-12-13
+
+### Changed
+- Verse Companion and HatchIt are marked as Alpha.
+
 ## [0.11.0] — 2026-12-13
 
 ### Added
