@@ -236,7 +236,7 @@ function renderHub() {
   <p class="lead">${esc(T.lead)}</p>
   <div class="stats"><div><b>${counts.live}</b><span>${esc(T.statUse)}</span></div><div><b>${counts.recent}</b><span>${esc(T.statRecent)}</span></div><div><b>${counts.items}</b><span>${esc(T.statTotal)}</span></div></div>
 </section>
-${feats.length ? `<section class="wrap feats" aria-label="Highlights">${feats.map(featured).join('')}</section>` : ''}
+${feats.length ? `<section class="wrap hl" aria-labelledby="hl-h"><h2 class="sec-h" id="hl-h">${esc(T.featTitle)}</h2><div class="feats">${feats.map(featured).join('')}</div></section>` : ''}
 <section class="wrap split" id="neu">
   <div class="panel"><div class="ph"><h2>${esc(T.newsTitle)}</h2><a href="/feed.xml" class="rss" title="${esc(T.feedTip)}">Feed</a></div>${newsList(hubNews, 7)}</div>
   <div class="panel howto"><div class="ph"><h2>${esc(T.howTitle)}</h2></div>

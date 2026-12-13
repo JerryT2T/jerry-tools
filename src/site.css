@@ -224,3 +224,4 @@ h1{font-size:clamp(27px,3.3vw,42px);line-height:1.06;letter-spacing:-.03em;margi
 .drel time{color:rgba(238,240,248,.45);font-size:12px}
 body.modal{overflow:hidden}
 @media (max-width:560px){.thumb img{width:72px;height:38px}.dbody{padding:14px}.drel time{display:none}}
+.hl{margin-top:16px}.sec-h{font-size:17px;margin:0;letter-spacing:-.015em}.hl .feats{margin-top:10px}
