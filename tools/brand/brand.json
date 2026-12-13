@@ -18,7 +18,7 @@
     },
     {
       "id": "hatchit", "repoDir": "hatchit",
-      "icon": { "file": "jerry-tools/public/crawled/hatchit-icon.png" },
+      "icon": { "file": "hatchit/.claude/design-system/project/assets/icon-512.png" },
       "accent": "#fb7a4a", "accent2": "#8b5cf6",
       "kicker": "For friend groups · Web app",
       "title": "Hatch it!",
@@ -33,7 +33,7 @@
     },
     {
       "id": "stretchtimer", "repoDir": "StretchTimer",
-      "icon": { "file": "jerry-tools/public/crawled/stretchtimer-icon.png" },
+      "icon": { "file": "StretchTimer/public/icons/icon-512.png" },
       "accent": "#34d399", "accent2": "#eab308",
       "kicker": "Mobility · Web app",
       "title": "StretchTimer",
@@ -48,7 +48,7 @@
     },
     {
       "id": "kinetiq", "repoDir": "kinetiq",
-      "icon": { "file": "jerry-tools/public/crawled/kinetiq-icon.png" },
+      "icon": { "file": "kinetiq/public/pwa-512.png" },
       "accent": "#c6f135", "accent2": "#22d3ee",
       "kicker": "Training · Web app",
       "title": "Kinetiq",
