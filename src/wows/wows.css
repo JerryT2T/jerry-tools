@@ -315,6 +315,11 @@ details.fs[open] summary output::after{content:" ▴"}
   .wres-acts{flex-wrap:nowrap}
   .wres-acts .rs-l{display:none}
 }
+/* phones: the chip is not at the screen edge, so pin the popover to the header width
+   (.top has backdrop-filter, which makes it the containing block for fixed children) */
+@media (max-width:600px){
+  .wpop{position:fixed;top:70px;left:16px;right:16px;inset-inline-end:16px;width:auto;max-height:calc(100dvh - 86px);overflow:auto}
+}
 /* touch: bigger hit areas, no keyboard hints */
 @media (pointer:coarse){
   .opt em,.keys{display:none}
