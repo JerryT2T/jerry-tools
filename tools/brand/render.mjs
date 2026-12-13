@@ -50,7 +50,7 @@ function iconSvg(it) {
 
 const CHECK = (c) => `<svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11" fill="${c}" fill-opacity=".18"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-function promoHtml(it, iconUrl) {
+function promoHtml(it, iconUrl, badgeUrl = '') {
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}
 body{width:1200px;height:630px;overflow:hidden;font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;color:#eef2ff;background:#070a14}
@@ -76,13 +76,14 @@ li span{display:block;font-size:17px;color:#9aa6c2;margin-top:1px}
 .r1{inset:-40px}.r2{inset:-90px;border-color:${it.accent}22}
 .halo{position:absolute;inset:20px;border-radius:30%;background:${it.accent};filter:blur(60px);opacity:.45}
 .ic{position:relative;width:300px;height:300px;border-radius:66px;box-shadow:0 30px 80px #000a,0 0 0 1px #ffffff14;object-fit:cover}
-.hand{position:absolute;right:48px;bottom:42px;font-size:15px;color:#8b95b0;font-weight:600;letter-spacing:.02em}
+.badge{position:absolute;right:40px;bottom:28px;width:112px;height:112px;object-fit:contain}
+.hand{position:absolute;right:${badgeUrl ? 172 : 48}px;bottom:42px;font-size:15px;color:#8b95b0;font-weight:600;letter-spacing:.02em}
 </style></head><body><div class="bg"></div><div class="grid"></div>
 <div class="l"><div class="kick">${esc(it.kicker)}</div><h1>${esc(it.title)}</h1><p class="tag">${esc(it.tagline)}</p>
 <ul>${it.features.map(([b, s]) => `<li>${CHECK(it.accent)}<div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join('')}</ul></div>
 <div class="chips">${(it.chips || []).map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>
 <div class="r"><div class="ring r2"></div><div class="ring r1"></div><div class="halo"></div><img class="ic" src="${iconUrl}"></div>
-<div class="hand">jerry-tools · JerryT2T</div>
+${badgeUrl ? `<img class="badge" src="${badgeUrl}">` : ''}<div class="hand">jerry-tools · JerryT2T</div>
 </body></html>`;
 }
 
@@ -104,7 +105,8 @@ for (const it of kit.items) {
   }
   await writeFile(path.join(dir, 'icon.png'), iconPng);
   await page.setViewportSize({ width: 1200, height: 630 });
-  await page.setContent(promoHtml(it, `data:image/png;base64,${iconPng.toString('base64')}`), { waitUntil: 'load' });
+  const badge = it.badge ? `data:image/png;base64,${(await readFile(path.join(PROJECTS, it.badge))).toString('base64')}` : '';
+  await page.setContent(promoHtml(it, `data:image/png;base64,${iconPng.toString('base64')}`, badge), { waitUntil: 'load' });
   await page.screenshot({ path: path.join(dir, 'promo.jpg'), type: 'jpeg', quality: 88 });
   console.log('rendered', it.id);
 }

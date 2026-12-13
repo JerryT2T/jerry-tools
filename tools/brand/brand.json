@@ -3,7 +3,7 @@
   "items": [
     {
       "id": "verse-companion", "repoDir": "Verse-Companion-Web",
-      "icon": { "file": "jerry-tools/public/crawled/verse-companion-icon.png" },
+      "icon": { "file": "Verse-Companion-Web/public/icons/brand/vc-512.png" }, "badge": "Verse-Companion-Web/public/icons/made-by-community.png",
       "accent": "#38bdf8", "accent2": "#0ea5e9",
       "kicker": "Star Citizen · Web app & desktop",
       "title": "Verse Companion",
@@ -12,7 +12,7 @@
         ["Verse News", "Comm-Link, Spectrum and server status in one feed"],
         ["Codex", "Ships, items and locations, searchable in seconds"],
         ["Hangar & loadouts", "Your fleet and fittings, always at hand"],
-        ["Desktop app", "Game overlay and local tools for Windows"]
+        ["Desktop app", "The verse on your Windows PC too"]
       ],
       "chips": ["Free", "Fan-made", "Alpha"]
     },
