@@ -3,10 +3,21 @@
 // No secrets here: the application_id of a Wargaming client app is public by design.
 (() => {
   const D = JSON.parse(document.getElementById('wows-data').textContent);
-  const T = D.t, SHIPS = D.ships, APP = D.appId || '';
+  const T = D.t, APP = D.appId || '';
   const AX = ['r', 'k', 's', 'a', 'd', 'u', 'e', 'pc', 'o', 'm'];
-  const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
-  const TIERS = [[1, 5], [6, 8], [9, 10]];
+  // Compact rows from the build: [id, name, nation, tier, class, premium, traits (10 digits, axis x2), curated highlight?].
+  // Rows without a highlight are derived from game stats (cu = 0); curated ones carry hand-written text.
+  const SHIPS = D.ships.map(([id, n, nat, t, c, p, tr, h]) => {
+    const s = { id, n, nat, t, c, p, cu: h ? 1 : 0, h: h || '' };
+    AX.forEach((a, i) => { s[a] = +tr[i] / 2; });
+    return s;
+  });
+  const BY_ID = new Map(SHIPS.map((s) => [s.id, s]));
+  const VAR = D.variants || {}; // skin / collab copies (AL, B, Golden, ...) -> base ship id
+  const baseId = (id) => VAR[id] || id;
+  const MAXT = 11; // tier XI = superships
+  const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+  const TIERS = [[1, 5], [6, 8], [9, MAXT]];
   const REG = { eu: ['eu', 'EU'], com: ['com', 'NA'], asia: ['asia', 'Asia'] };
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -35,12 +46,20 @@
     return { t, w };
   }
   function tierWindow(pad = 0) {
-    if (st.exact) return [Math.max(1, st.exact - 1 - pad), Math.min(10, st.exact + 1 + pad)];
+    if (st.exact) return [Math.max(1, st.exact - 1 - pad), Math.min(MAXT, st.exact + 1 + pad)];
     const a = st.ans[2];
-    const [lo, hi] = a === undefined || a === null ? [1, 10] : TIERS[a];
-    return [Math.max(1, lo - pad), Math.min(10, hi + pad)];
+    const [lo, hi] = a === undefined || a === null ? [1, MAXT] : TIERS[a];
+    return [Math.max(1, lo - pad), Math.min(MAXT, hi + pad)];
   }
-  const owned = (s) => !!st.acct?.ids?.includes(s.id);
+  // Owning a variant (e.g. "AL Bismarck") counts as owning the base ship.
+  let ownSet = null, ownKey = null;
+  const owned = (s) => {
+    const ids = st.acct?.ids;
+    if (!ids) return false;
+    if (ownKey !== ids) { ownKey = ids; ownSet = new Set(ids.map(baseId)); }
+    return ownSet.has(s.id);
+  };
+  const matched = (ids = []) => new Set(ids.map(baseId).filter((id) => BY_ID.has(id))).size;
   function candidates(pad) {
     const [lo, hi] = tierWindow(pad);
     return SHIPS.filter((s) => s.t >= lo && s.t <= hi
@@ -54,6 +73,7 @@
     let v = den ? num / den : 0.5;
     if (st.ans[0] === 0 && s.p) v -= 0.06;            // newcomers: prefer researchable lines
     if (st.exact) v -= 0.03 * Math.abs(s.t - st.exact); // exact tier wins ties
+    if (s.cu) v += 0.015;                               // hand-checked profile wins ties over a derived one
     return Math.max(0, Math.min(1, v));
   }
   function recommend() {
@@ -85,6 +105,12 @@
     }
     return out.sort((a, b) => b.k - a.k).slice(0, 3).map((x) => x.txt);
   }
+  // Curated ships have a hand-written line; derived ones get a generic one from their strongest axes.
+  function highlight(s) {
+    if (s.h) return s.h;
+    const top = ['r', 'k', 's', 'a', 'd', 'u'].filter((a) => s[a] >= 1.5).sort((x, y) => s[y] - s[x]).slice(0, 2);
+    return tr(T.gen.hl, { list: top.length ? top.map((a) => T.gen.hs[a]).join(T.gen.and) : T.gen.even });
+  }
   function diffs(s, best, P) {
     const out = [];
     if (s.c !== best.c) out.push(tr(T.d.cls, { cls: T.cls[s.c] }));
@@ -114,7 +140,7 @@
       <div class="opts" role="radiogroup">${q.o.map(([l, d], i) => `<button class="opt${a === i && !(tierQ && st.exact) ? ' on' : ''}" role="radio" aria-checked="${a === i}" data-a="${i}"><b>${esc(l)}</b><span>${esc(d)}</span><em>${i + 1}</em></button>`).join('')}</div>
       ${tierQ ? `<details class="exact"${st.exact ? ' open' : ''}><summary>${esc(T.precise)}</summary>
         <label>${esc(T.tierExact)}: <output>${st.exact ? ROMAN[st.exact] : '–'}</output>
-        <input type="range" min="1" max="10" step="1" value="${st.exact || 6}" data-exact></label><small>${esc(T.tierTol)}</small></details>` : ''}
+        <input type="range" min="1" max="${MAXT}" step="1" value="${st.exact || 6}" data-exact></label><small>${esc(T.tierTol)}</small></details>` : ''}
       <div class="wnav"><button class="btn ghost" data-go="${st.step - 1}">← ${esc(T.prev)}</button>
         <button class="lnk" data-skip>${esc(T.skip)}</button>
         ${st.step === N - 1 ? `<button class="btn pri" data-go="${N}">${esc(T.show)}</button>` : `<button class="btn sec" data-go="${st.step + 1}"${a === undefined && !(tierQ && st.exact) ? ' disabled' : ''}>${esc(T.next)} →</button>`}</div>
@@ -127,8 +153,8 @@
     return `<article class="ship${i ? '' : ' top'}" style="--h:${{ DD: 190, CA: 260, BB: 220, CV: 30, SS: 160 }[s.c]}">
       <header><span class="rank">${i ? `${esc(T.alt)} ${i}` : esc(T.best)}</span><span class="pct">${esc(tr(T.match, { p: Math.round(100 * Math.pow(v, 0.6)) }))}</span></header>
       <h3><span class="tier">${ROMAN[s.t]}</span>${esc(s.n)}</h3>
-      <p class="tags"><span>${esc(T.nat[s.nat])}</span><span>${esc(T.cls[s.c])}</span><span>${esc(T.tierLabel)} ${ROMAN[s.t]}</span><span class="${s.p ? 'prem' : 'tree'}">${esc(s.p ? T.premium : T.research)}</span>${has ? `<span class="have">✓ ${esc(T.have)}</span>` : ''}</p>
-      <p class="hl" dir="auto">${esc(D.lang === 'de' ? s.hd : s.he)}</p>
+      <p class="tags"><span>${esc(T.nat[s.nat] || s.nat)}</span><span>${esc(T.cls[s.c])}</span><span>${esc(T.tierLabel)} ${ROMAN[s.t]}</span><span class="${s.p ? 'prem' : 'tree'}">${esc(s.p ? T.premium : T.research)}</span>${s.cu ? '' : `<span class="auto" title="${esc(T.autoTip)}">${esc(T.auto)}</span>`}${has ? `<span class="have">✓ ${esc(T.have)}</span>` : ''}</p>
+      <p class="hl" dir="auto">${esc(highlight(s))}</p>
       ${why.length ? `<h4>${esc(T.why)}</h4><ul class="why">${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       ${dif.length ? `<h4>${esc(T.diff)}</h4><p class="dif">${esc(dif.join(' · '))}</p>` : ''}
       <p class="get">${esc(s.p ? T.getPrem : tr(T.getTree, { nation: T.nat[s.nat], cls: T.cls[s.c] }))}</p>
@@ -145,7 +171,7 @@
       ${picks.length ? `<div class="ships">${picks.map((p, i) => shipCard(p, i, picks[0], P)).join('')}</div>` : `<p class="note">${esc(T.noRes)}</p>`}
       <details class="wcard refine"${st.nat.size || st.cls.size || !st.prem || st.exact || st.own !== 'all' ? ' open' : ''}><summary>${esc(T.refine)}</summary>
         <p class="hint">${esc(T.refineHint)}</p>
-        <label class="row">${esc(T.tierExact)}: <output>${st.exact ? ROMAN[st.exact] : '–'}</output><input type="range" min="1" max="10" value="${st.exact || 6}" data-exact></label>
+        <label class="row">${esc(T.tierExact)}: <output>${st.exact ? ROMAN[st.exact] : '–'}</output><input type="range" min="1" max="${MAXT}" value="${st.exact || 6}" data-exact></label>
         <div class="row"><b>${esc(T.nations)}</b><div class="chips">${nats.map((n) => chip('nat', n, T.nat[n])).join('')}</div></div>
         <div class="row"><b>${esc(T.classes)}</b><div class="chips">${Object.keys(T.cls).map((c) => chip('cls', c, T.cls[c])).join('')}</div></div>
         <label class="row chk"><input type="checkbox" data-prem${st.prem ? ' checked' : ''}> ${esc(T.inclPrem)}</label>
@@ -156,7 +182,7 @@
   }
   function viewAccount() {
     if (!APP) return '';
-    if (st.acct) return `<section class="wcard acct linked"><p><b>${esc(tr(T.linked, { nick: st.acct.nick, n: st.acct.ids.length }))}</b> · ${esc(st.acct.src === 'garage' ? T.linkedGarage : T.linkedPlayed)} · ${REG[st.acct.reg]?.[1] || ''}</p><button class="lnk" data-unlink>${esc(T.unlink)}</button>${st.busy ? `<p class="note">${esc(T.loading)}</p>` : ''}${st.err ? `<p class="note bad">${esc(st.err)}</p>` : ''}</section>`;
+    if (st.acct) return `<section class="wcard acct linked"><p><b>${esc(tr(T.linked, { nick: st.acct.nick, n: matched(st.acct.ids) }))}</b> · ${esc(st.acct.src === 'garage' ? T.linkedGarage : T.linkedPlayed)} · ${REG[st.acct.reg]?.[1] || ''}</p><button class="lnk" data-unlink>${esc(T.unlink)}</button>${st.busy ? `<p class="note">${esc(T.loading)}</p>` : ''}${st.err ? `<p class="note bad">${esc(st.err)}</p>` : ''}</section>`;
     return `<details class="wcard acct"${st.err || st.busy ? ' open' : ''}><summary>${esc(T.acct)} <small>${esc(T.acctOpt)}</small></summary>
       <p class="hint">${esc(T.acctLead)}</p>
       <label class="row">${esc(T.region)} <select data-reg>${Object.entries(REG).map(([k, [, l]]) => `<option value="${k}"${st.reg === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
@@ -183,7 +209,7 @@
     if (a.length !== N) return false;
     st.ans = a.map((v) => (/^[0-2]$/.test(v) ? +v : null));
     const t = +p.get('t');
-    st.exact = t >= 1 && t <= 10 ? t : null;
+    st.exact = t >= 1 && t <= MAXT ? t : null;
     st.step = N;
     return true;
   }

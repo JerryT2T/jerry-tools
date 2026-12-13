@@ -4,6 +4,7 @@
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildCatalog, compact as compactCatalog } from './wows-catalog.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -311,7 +312,12 @@ function renderCv() {
 
 // ---------- internal subpages (WoWS ship finder) ----------
 const WOWS_T = JSON.parse(await readFile(path.join(ROOT, 'src/wows/i18n.json'), 'utf8'));
-const WOWS_SHIPS = JSON.parse(await readFile(path.join(ROOT, 'src/wows/ships.json'), 'utf8')).ships;
+// Full catalog: every playable ship from the encyclopedia (refreshed by hand with scripts/wows-ships-fetch.mjs),
+// curated profiles win, the rest get traits derived from their stats.
+const WOWS_CATALOG = buildCatalog(
+  JSON.parse(await readFile(path.join(ROOT, 'src/wows/ships-all.json'), 'utf8')).ships,
+  JSON.parse(await readFile(path.join(ROOT, 'src/wows/ships.json'), 'utf8')).ships,
+);
 const WOWS_JS = await readFile(path.join(ROOT, 'src/wows/app.js'), 'utf8');
 const WOWS_CSS = await readFile(path.join(ROOT, 'src/wows/wows.css'), 'utf8');
 // Public Wargaming client app id (set WG_APP_ID in Vercel). Not a secret: browsers send it with every API call.
@@ -323,7 +329,8 @@ function pagePath(page) {
 }
 function renderWows() {
   const W = WOWS_T[LANG];
-  const data = JSON.stringify({ lang: LANG, t: W, ships: WOWS_SHIPS, appId: WG_APP_ID }).replace(/</g, '\\u003c');
+  const { rows, variants } = compactCatalog(WOWS_CATALOG, LANG);
+  const data = JSON.stringify({ lang: LANG, t: W, ships: rows, variants, appId: WG_APP_ID }).replace(/</g, '\\u003c');
   const alt = WOWS_LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${l === 'de' ? '' : '/' + l}/wows/">`).join('');
   return `<!doctype html><html lang="${LANG}" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

@@ -49,6 +49,7 @@ output{font-weight:800;min-width:2.4em;display:inline-block}
 .tags .prem{border-color:color-mix(in srgb,var(--warn) 50%,transparent)}
 .tags .tree{border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
 .tags .have{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.tags .auto{border-style:dashed;cursor:help}
 .ship .hl{margin:4px 0 0;font-size:15px}
 .ship.top .hl{font-size:16.5px}
 .ship h4{margin:8px 0 0;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3)}
