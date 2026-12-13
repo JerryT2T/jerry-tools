@@ -46,7 +46,7 @@ Per item the crawler reads all release pages of `release.repo` (paginated, draft
 
 ## WoWS ship finder (`/wows/`, `/en/wows/`)
 
-A static subpage (tile `wows-ship-finder`, `"page": "wows"`): seven playstyle questions, then the best-matching World of Warships ship plus two alternatives with reasons. Sources in `src/wows/`: `ships-all.json` (every playable ship, tiers I-XI, with stock stats), `ships.json` (curated trait profiles, 0-2 per axis, with Wargaming `ship_id`), `i18n.json` (German and English; the other hub languages link to English), `app.js` (scoring, share link `#a=…&t=…`), `wows.css`.
+A static subpage (tile `wows-ship-finder`, `"page": "wows"`): seven playstyle questions (three quick answers each, plus an optional fine slider), then the best-matching World of Warships ship, two alternatives and places 4-10, each with reasons and trait bars. The result sits next to a live tuning sidebar (a bottom sheet on small screens) that re-ranks on every change. Sources in `src/wows/`: `ships-all.json` (every playable ship, tiers I-XI, with stock stats), `ships.json` (curated trait profiles, 0-2 per axis, with Wargaming `ship_id`), `i18n.json` (German and English; the other hub languages link to English), `app.js` (scoring, share link `#p=…&w=…&t=…&n=…&c=…&pr=0` with values in tenths; the older `#a=…` links still open), `wows.css`.
 
 Catalog: `scripts/wows-catalog.mjs` merges both files at build time. Curated ships keep their hand-set traits and highlight sentence; every other ship gets its ten trait axes derived from its stats relative to the same class within one tier, anchored on the curated class averages (shown as "Auto-Profil" with a generic highlight). Skin and collab copies (`AL`, `B`, `Golden`, …) are not recommended separately but count as the base ship for a linked account. The page carries compact rows only, no images.
 
@@ -58,7 +58,7 @@ node scripts/wows-ships-fetch.mjs   # EU encyclopedia, uses WG_APP_ID or the pub
 
 The script keeps tiers I-XI and drops non-playable entries: `[bracketed]` Clan/Ranked rentals, ships with a demo (test) profile, internal `… 2` duplicate hulls, unpriced 9xx entries, any type outside DD/CA/BB/CV/SS, and duplicate name+tier+class entries.
 
-Optional account link uses the public Wargaming API straight from the browser (no serverless function): OpenID sign-in for the exact port contents (`ships/stats` with `in_garage`), or a player name for ships with battles on a public profile. It appears only when the Vercel environment variable `WG_APP_ID` holds a Wargaming application id of type *Mobile/Standalone* (register at developers.wargaming.net). That id is public by design, it is sent with every request; the sign-in token stays in the tab and is removed from the URL at once. The CSP allows `connect-src` to `api.worldofwarships.{eu,com,asia}` for this.
+Optional account link (a chip in the page header) uses the public Wargaming API straight from the browser (no serverless function): OpenID sign-in for the exact port contents (`ships/stats` with `in_garage`), or a player name for ships with battles on a public profile. It appears only when the Vercel environment variable `WG_APP_ID` holds a Wargaming application id of type *Mobile/Standalone* (register at developers.wargaming.net). That id is public by design, it is sent with every request; the sign-in token stays in the tab and is removed from the URL at once. The CSP allows `connect-src` to `api.worldofwarships.{eu,com,asia}` for this.
 
 ## Local
 

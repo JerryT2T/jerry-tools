@@ -342,9 +342,10 @@ function renderWows() {
 <div class="aurora" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
   <a class="brand" href="${langPath(LANG)}#wows-ship-finder">${LOGO}<span>${HANDLE}<small>${esc(W.back)}</small></span></a>
+  <div class="wacct" id="wfa" hidden></div>
   <nav>${WOWS_LANGS.map((l) => `<a href="${l === 'de' ? '' : '/' + l}/wows/" hreflang="${l}" lang="${l}"${l === LANG ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</nav>
 </div></header>
-<main class="wrap wf" id="wf" aria-live="polite"></main>
+<main class="wrap wf" id="wf"></main>
 <footer class="wrap foot wfoot"><p>${esc(W.foot)}</p></footer>
 <script type="application/json" id="wows-data">${data}</script>
 <script>${WOWS_JS}</script>
