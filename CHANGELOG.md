@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here.
 
+## [0.10.0] — 2026-12-13
+
+### Added
+- WoWS Ship Finder v2: all 1000 playable ships (tiers I–XI) from the Wargaming encyclopedia; ships without a hand-made profile get traits derived from their stats (`scripts/wows-ships-fetch.mjs`, `scripts/wows-catalog.mjs`).
+- Fine sliders per question; result view with top 3, detail card and a sticky tuning sidebar (bottom sheet on phones) that re-ranks live; compare alternatives and show places 4–10.
+- Linked account: owned ships marked (copies count as the base ship), All / Played / New toggle, account chip in the header.
+- Project rule `.claude/rules/mobile.md`: what mobile-ready means for hub pages.
+
+### Changed
+- Share link carries sliders and filters; "Only researchable" keeps premium ships you own.
+
 ## [0.9.0] — 2026-12-12
 
 ### Added
