@@ -215,7 +215,7 @@ details.fs[open] summary output::after{content:" ▴"}
 .ship.enter{animation:wenter .28s ease-out}
 
 /* tuning sidebar (desktop) / bottom sheet (mobile) */
-.wtune{position:sticky;top:78px;max-height:calc(100dvh - 106px);overflow:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px 16px;box-shadow:var(--shadow);scrollbar-width:thin}
+.wtune{position:sticky;top:70px;max-height:calc(100dvh - 98px);overflow:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px 16px;box-shadow:var(--shadow);scrollbar-width:thin}
 .wt-h{display:flex;align-items:center;gap:8px}
 .wt-h h2{flex:1;display:flex;align-items:center;gap:8px;margin:0;font-size:16px;letter-spacing:-.01em}
 .wt-x{display:none}
@@ -269,7 +269,7 @@ details.fs[open] summary output::after{content:" ▴"}
 @media (max-width:959px){
   .wres-grid{grid-template-columns:1fr}
   /* slim sticky bar under the header: live place 1 + the sheet button, stays visible above the open sheet */
-  .wbar{display:flex;align-items:center;gap:10px;position:sticky;top:62px;z-index:32;margin:-28px -16px 0;padding:7px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .wbar{display:flex;align-items:center;gap:10px;position:sticky;top:54px;z-index:32;margin:-28px -16px 0;padding:7px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .wb-top{flex:1;min-width:0;margin:0;font-size:13px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:8px}
   .wb-top b{color:var(--tx)}
   .wb-top.bump{animation:wflash 1.1s ease-out}
