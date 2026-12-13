@@ -5,7 +5,7 @@
       "title": "Verse Companion – unofficial fan tool for Star Citizen",
       "description": "Verse Companion – unofficial fan tool for Star Citizen: Verse News, codex, hangar and loadout tools. Not affiliated with the Cloud Imperium group of companies.",
       "icon": "/crawled/verse-companion-icon.png",
-      "image": "/crawled/verse-companion-og.png",
+      "image": "/crawled/verse-companion-og.jpg",
       "version": "v0.111.0",
       "released": "2026-11-29T10:08:30Z",
       "prerelease": false,
@@ -83,7 +83,8 @@
       "id": "hatchit",
       "title": "Hatch it!",
       "description": "Hatch it! — Plan vacations, LAN parties, and hangouts with your crew.",
-      "icon": "/crawled/hatchit-icon.png"
+      "icon": "/crawled/hatchit-icon.png",
+      "image": "/crawled/hatchit-og.jpg"
     },
     "stretchtimer": {
       "id": "stretchtimer",
@@ -169,7 +170,7 @@
       "license": "MIT",
       "stars": 0,
       "created": "2026-09-18T14:40:28Z",
-      "pushed": "2026-11-29T13:29:38Z",
+      "pushed": "2026-12-13T22:02:19Z",
       "hacs": false,
       "intro": "Task-Manager-style disk activity monitor for Windows and Linux: see how busy each physical disk is — requests per second and throughput — and which processes and files are causing it. Not a capacity tool; it never counts gigabytes.",
       "version": "v0.3.0",
@@ -208,7 +209,9 @@
           "summary": ""
         }
       ],
-      "channel": "stable"
+      "channel": "stable",
+      "icon": "/crawled/disk-performance-analyzer-icon.png",
+      "image": "/crawled/disk-performance-analyzer-promo.jpg"
     },
     "auto-unpack-downloads": {
       "id": "auto-unpack-downloads",
@@ -371,7 +374,7 @@
       "license": "MIT",
       "stars": 1,
       "created": "2026-03-09T18:16:22Z",
-      "pushed": "2026-12-03T23:54:23Z",
+      "pushed": "2026-12-13T22:05:22Z",
       "hacs": true,
       "intro": "Home Assistant integration that turns chat or voice (\"disco like the music, but dark colors\") into a validated light plan and plays it with a local effect engine on the lights of your rooms. You just say what you want and where; the AI works out the rooms,…",
       "version": "v1.3.1",
@@ -437,7 +440,9 @@
           "summary": "All reusable patterns (LLM JSON parsing, panel registration, config helpers, entity serialization) now come from the ha-customapps shared…"
         }
       ],
-      "channel": "stable"
+      "channel": "stable",
+      "icon": "/crawled/ha-lightcompanion-icon.png",
+      "image": "/crawled/ha-lightcompanion-promo.jpg"
     },
     "ha-youtube-music": {
       "id": "ha-youtube-music",
@@ -448,7 +453,7 @@
       "license": "MIT",
       "stars": 1,
       "created": "2026-03-16T13:00:36Z",
-      "pushed": "2026-11-29T13:22:23Z",
+      "pushed": "2026-12-13T22:07:41Z",
       "hacs": true,
       "intro": "Custom Home Assistant integration for browsing YouTube Music, playing results on compatible media players, and controlling playback from a sidebar app and Lovelace widget.",
       "icon": "/crawled/ha-youtube-music-icon.png",
@@ -515,7 +520,8 @@
           "summary": "Each target media player now gets its own independent playback stream with separate queue, history, autoplay, shuffle, and repeat mode. P…"
         }
       ],
-      "channel": "stable"
+      "channel": "stable",
+      "image": "/crawled/ha-youtube-music-promo.jpg"
     },
     "ha-customapps": {
       "id": "ha-customapps",
@@ -526,7 +532,7 @@
       "license": "MIT",
       "stars": 0,
       "created": "2026-04-07T17:18:03Z",
-      "pushed": "2026-11-29T13:18:38Z",
+      "pushed": "2026-12-13T21:50:22Z",
       "hacs": false,
       "intro": "Shared framework for building Home Assistant custom integrations, companion add-ons, and sidebar dashboard panels.",
       "version": "v0.3.0",
@@ -564,7 +570,9 @@
           "summary": "In your HA integration manifest.json:"
         }
       ],
-      "channel": "stable"
+      "channel": "stable",
+      "icon": "/crawled/ha-customapps-icon.png",
+      "image": "/crawled/ha-customapps-promo.jpg"
     },
     "ha-finance": {
       "id": "ha-finance",
@@ -581,10 +589,10 @@
       "license": "MIT",
       "stars": 1,
       "created": "2026-03-24T15:31:35Z",
-      "pushed": "2026-12-10T22:51:48Z",
+      "pushed": "2026-12-13T22:06:08Z",
       "hacs": true,
       "intro": "Your personal finance command center — right inside Home Assistant.",
-      "icon": "/crawled/ha-finance-icon.svg",
+      "icon": "/crawled/ha-finance-icon.png",
       "version": "v0.41.0",
       "released": "2026-11-08T18:27:45Z",
       "prerelease": false,
@@ -648,7 +656,8 @@
           "summary": "The Household tab runs on the household cycle instead of the calendar month (cycle starts at the highest income, or another person's high…"
         }
       ],
-      "channel": "stable"
+      "channel": "stable",
+      "image": "/crawled/ha-finance-promo.jpg"
     },
     "ha-bcontroller": {
       "id": "ha-bcontroller",
@@ -666,7 +675,7 @@
       "license": "MIT",
       "stars": 0,
       "created": "2026-04-09T19:21:43Z",
-      "pushed": "2026-11-29T13:15:01Z",
+      "pushed": "2026-12-13T21:52:27Z",
       "hacs": true,
       "intro": "Autonomous crypto spot trading for Home Assistant using Claude AI.",
       "icon": "/crawled/ha-bcontroller-icon.png",
@@ -684,7 +693,8 @@
           "summary": "Initial release — autonomous crypto spot trading integration for Home Assistant."
         }
       ],
-      "channel": "stable"
+      "channel": "stable",
+      "image": "/crawled/ha-bcontroller-promo.jpg"
     },
     "dotclaude": {
       "id": "dotclaude",
@@ -695,7 +705,7 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-12-13T17:59:57Z",
+      "pushed": "2026-12-13T21:58:50Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.430.0",
@@ -761,7 +771,9 @@
           "summary": "The session title now shows the finger whenever the user has to allow something, also while a background agent waits on a tool permission…"
         }
       ],
-      "channel": "stable"
+      "channel": "stable",
+      "icon": "/crawled/dotclaude-icon.png",
+      "image": "/crawled/dotclaude-promo.jpg"
     }
   }
 }
