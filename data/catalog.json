@@ -103,7 +103,7 @@
       "topics": [],
       "stars": 0,
       "created": "2026-10-28T15:35:20Z",
-      "pushed": "2026-11-29T11:41:58Z",
+      "pushed": "2026-12-13T21:34:01Z",
       "hacs": false,
       "version": "v0.4.0",
       "released": "2026-11-24T22:21:12Z",
@@ -156,7 +156,9 @@
         }
       ],
       "channel": "stable",
-      "intro": "Download repository for Astro Profile Switcher. It contains only release builds, no source code (source: private repository). Releases here are immutable: once published, files never change."
+      "intro": "Download repository for Astro Profile Switcher. It contains only release builds, no source code (source: private repository). Releases here are immutable: once published, files never change.",
+      "icon": "/crawled/astro-profile-switcher-icon.png",
+      "image": "/crawled/astro-profile-switcher-promo.jpg"
     },
     "disk-performance-analyzer": {
       "id": "disk-performance-analyzer",
@@ -232,7 +234,9 @@
           "summary": "AutoUnpackDownloads 1.0.0 (stable)"
         }
       ],
-      "channel": "stable"
+      "channel": "stable",
+      "icon": "/crawled/auto-unpack-downloads-icon.png",
+      "image": "/crawled/auto-unpack-downloads-promo.jpg"
     },
     "onedrive-linker": {
       "id": "onedrive-linker",
@@ -258,7 +262,9 @@
           "summary": "OneDriveLinker 1.1.0 (stable)"
         }
       ],
-      "channel": "stable"
+      "channel": "stable",
+      "icon": "/crawled/onedrive-linker-icon.png",
+      "image": "/crawled/onedrive-linker-promo.jpg"
     },
     "anno-multiplayer-mod": {
       "id": "anno-multiplayer-mod",
@@ -284,7 +290,9 @@
           "summary": "Unofficial Anno 1800 multiplayer mod, test build. Unzip the folder into Documents\\Anno 1800\\mods."
         }
       ],
-      "channel": "prerelease"
+      "channel": "prerelease",
+      "icon": "/crawled/anno-multiplayer-mod-icon.png",
+      "image": "/crawled/anno-multiplayer-mod-promo.jpg"
     },
     "paladins-macros": {
       "id": "paladins-macros",
@@ -310,7 +318,9 @@
           "summary": "Paladins Macros 0.1.0 (stable)"
         }
       ],
-      "channel": "stable"
+      "channel": "stable",
+      "icon": "/crawled/paladins-macros-icon.png",
+      "image": "/crawled/paladins-macros-promo.jpg"
     },
     "hll-overlay": {
       "id": "hll-overlay",
@@ -336,7 +346,9 @@
           "summary": "HLL Overlay 0.15.0 (alpha)"
         }
       ],
-      "channel": "alpha"
+      "channel": "alpha",
+      "icon": "/crawled/hll-overlay-icon.png",
+      "image": "/crawled/hll-overlay-promo.jpg"
     },
     "squadline": {
       "id": "squadline"
