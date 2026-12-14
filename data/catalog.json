@@ -662,43 +662,6 @@
       "channel": "stable",
       "image": "/crawled/ha-finance-promo.jpg"
     },
-    "ha-bcontroller": {
-      "id": "ha-bcontroller",
-      "repoUrl": "https://github.com/JerryT2T/homeassistant-bcontroller",
-      "description": "Home Assistant custom integration for autonomous crypto spot trading on Binance using Claude Haiku AI",
-      "language": "Python",
-      "topics": [
-        "binance",
-        "crypto",
-        "custom-integration",
-        "hacs",
-        "homeassistant",
-        "trading"
-      ],
-      "license": "MIT",
-      "stars": 0,
-      "created": "2026-04-09T19:21:43Z",
-      "pushed": "2026-12-13T21:52:27Z",
-      "hacs": true,
-      "intro": "Autonomous crypto spot trading for Home Assistant using Claude AI.",
-      "icon": "/crawled/ha-bcontroller-icon.png",
-      "version": "v0.1.0",
-      "released": "2026-04-09T22:22:09Z",
-      "prerelease": false,
-      "releaseUrl": "https://github.com/JerryT2T/homeassistant-bcontroller/releases/tag/v0.1.0",
-      "releaseCount": 1,
-      "releases": [
-        {
-          "tag": "v0.1.0",
-          "date": "2026-04-09T22:22:09Z",
-          "url": "https://github.com/JerryT2T/homeassistant-bcontroller/releases/tag/v0.1.0",
-          "pre": false,
-          "summary": "Initial release — autonomous crypto spot trading integration for Home Assistant."
-        }
-      ],
-      "channel": "stable",
-      "image": "/crawled/ha-bcontroller-promo.jpg"
-    },
     "dotclaude": {
       "id": "dotclaude",
       "repoUrl": "https://github.com/JerryT2T/dotclaude",
