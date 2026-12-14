@@ -230,14 +230,6 @@
       "risk": true
     },
     {
-      "id": "ha-bcontroller",
-      "approved": true,
-      "category": "smarthome",
-      "name": "B-Controller",
-      "repo": "JerryT2T/homeassistant-bcontroller",
-      "risk": true
-    },
-    {
       "id": "dotclaude",
       "approved": true,
       "category": "ai",

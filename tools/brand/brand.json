@@ -257,21 +257,6 @@
       "chips": ["Free", "HACS", "Open source"]
     },
     {
-      "id": "ha-bcontroller", "repoDir": "homeassistant-bcontroller",
-      "icon": { "glyph": "candles" },
-      "accent": "#f7931a", "accent2": "#facc15",
-      "kicker": "Home Assistant · Experiment",
-      "title": "B-Controller",
-      "tagline": "An AI trading experiment, inside Home Assistant.",
-      "features": [
-        ["BTC spot trading", "Via the Binance API"],
-        ["AI analysis", "Market reads and trade decisions by Claude"],
-        ["Stop-loss cascade", "Risk rules before every trade"],
-        ["Dashboard card", "Portfolio as Home Assistant sensors"]
-      ],
-      "chips": ["Open source", "At your own risk"]
-    },
-    {
       "id": "dotclaude", "repoDir": "dotclaude",
       "icon": { "glyph": "terminal" },
       "accent": "#f97316", "accent2": "#fb7185",

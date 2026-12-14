@@ -117,13 +117,6 @@
       "repo": true
     }
   },
-  "ha-bcontroller": {
-    "state": "up",
-    "since": "2026-11-28T23:49:11.902Z",
-    "checks": {
-      "repo": true
-    }
-  },
   "dotclaude": {
     "state": "up",
     "since": "2026-11-28T23:49:11.902Z",
