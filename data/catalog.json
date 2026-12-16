@@ -671,15 +671,22 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-12-15T21:39:09Z",
+      "pushed": "2026-12-16T20:16:39Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
-      "version": "v0.430.0",
-      "released": "2026-12-06T18:34:11Z",
+      "version": "v0.441.2",
+      "released": "2026-12-16T20:17:00Z",
       "prerelease": false,
-      "releaseUrl": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.430.0",
-      "releaseCount": 303,
+      "releaseUrl": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.441.2",
+      "releaseCount": 304,
       "releases": [
+        {
+          "tag": "v0.441.2",
+          "date": "2026-12-16T20:17:00Z",
+          "url": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.441.2",
+          "pre": false,
+          "summary": "Session title: work finished by a headless resume shows its real result in the sidebar instead of staying on the hourglass or reading Int…"
+        },
         {
           "tag": "v0.430.0",
           "date": "2026-12-06T18:34:11Z",
@@ -728,13 +735,6 @@
           "url": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.330.7",
           "pre": false,
           "summary": "On the variant overview of a design round, the feedback dock now offers the note of the variant in the centre (and follows the carousel),…"
-        },
-        {
-          "tag": "v0.320.0",
-          "date": "2026-10-26T16:44:02Z",
-          "url": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.320.0",
-          "pre": false,
-          "summary": "The session title now shows the finger whenever the user has to allow something, also while a background agent waits on a tool permission…"
         }
       ],
       "channel": "stable",
