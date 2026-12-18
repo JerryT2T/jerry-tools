@@ -671,15 +671,22 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-12-17T21:01:09Z",
+      "pushed": "2026-12-17T22:25:40Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
-      "version": "v0.441.2",
-      "released": "2026-12-16T20:17:00Z",
+      "version": "v0.441.3",
+      "released": "2026-12-17T22:25:59Z",
       "prerelease": false,
-      "releaseUrl": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.441.2",
-      "releaseCount": 304,
+      "releaseUrl": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.441.3",
+      "releaseCount": 305,
       "releases": [
+        {
+          "tag": "v0.441.3",
+          "date": "2026-12-17T22:25:59Z",
+          "url": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.441.3",
+          "pre": false,
+          "summary": "Stable gate: the MCP criterion counts only tool calls that were really blocked, so reading the gate's docs or code no longer fails a prom…"
+        },
         {
           "tag": "v0.441.2",
           "date": "2026-12-16T20:17:00Z",
@@ -728,13 +735,6 @@
           "url": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.360.0",
           "pre": false,
           "summary": "Concept analysis chat: a \"you are here\" tag beside the collapsed table of contents always names the open question, and the expanded list…"
-        },
-        {
-          "tag": "v0.330.7",
-          "date": "2026-10-29T19:22:56Z",
-          "url": "https://github.com/JerryT2T/dotclaude/releases/tag/v0.330.7",
-          "pre": false,
-          "summary": "On the variant overview of a design round, the feedback dock now offers the note of the variant in the centre (and follows the carousel),…"
         }
       ],
       "channel": "stable",
