@@ -150,6 +150,16 @@
       }
     },
     {
+      "id": "wardogs-companion",
+      "approved": true,
+      "game": "WARDOGS",
+      "category": "games",
+      "name": "WARDOGS Companion",
+      "since": "2026-12",
+      "about": "Tiny Windows companion for WARDOGS: mutes Discord while you hold an in-game push-to-talk key and unmutes when you let go. Starts and exits with the game, near-zero footprint. Early alpha, work in progress.",
+      "stage": "alpha"
+    },
+    {
       "id": "paladins-macros",
       "approved": true,
       "game": "Paladins",
