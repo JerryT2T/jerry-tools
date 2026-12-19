@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [0.14.0] — 2026-12-19
+
+### Added
+- WARDOGS Companion is listed under Games, marked as Alpha.
+
 ## [0.13.0] — 2026-12-14
 
 ### Removed
