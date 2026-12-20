@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [0.14.1] — 2026-12-20
+
+### Added
+- WARDOGS Companion: download link (Windows exe, alpha 0.4.1).
+
 ## [0.14.0] — 2026-12-19
 
 ### Added

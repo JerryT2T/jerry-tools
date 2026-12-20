@@ -157,7 +157,13 @@
       "name": "WARDOGS Companion",
       "since": "2026-12",
       "about": "Tiny Windows companion for WARDOGS: mutes Discord while you hold an in-game push-to-talk key and unmutes when you let go. Starts and exits with the game, near-zero footprint. Early alpha, work in progress.",
-      "stage": "alpha"
+      "stage": "alpha",
+      "release": {
+        "repo": "JerryT2T/jerry-tools-downloads",
+        "tag": "^wardogs-companion-v",
+        "asset": "^WardogsCompanion-x64\\.exe$",
+        "prerelease": true
+      }
     },
     {
       "id": "paladins-macros",
