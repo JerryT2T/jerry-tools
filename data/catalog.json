@@ -301,7 +301,30 @@
       "image": "/crawled/anno-multiplayer-mod-promo.jpg"
     },
     "wardogs-companion": {
-      "id": "wardogs-companion"
+      "id": "wardogs-companion",
+      "version": "v0.4.1",
+      "released": "2026-12-20T13:47:02Z",
+      "prerelease": true,
+      "channel": "prerelease",
+      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/wardogs-companion-v0.4.1",
+      "releaseCount": 1,
+      "download": {
+        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/wardogs-companion-v0.4.1/WardogsCompanion-x64.exe",
+        "name": "WardogsCompanion-x64.exe",
+        "size": 482304,
+        "label": "",
+        "channel": "prerelease",
+        "sha256": "5096160801ace4c8790f7df44e874cfc8b9d4d18df7fb88fea9a52c14763c1a6"
+      },
+      "releases": [
+        {
+          "tag": "v0.4.1",
+          "date": "2026-12-20T13:47:02Z",
+          "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/wardogs-companion-v0.4.1",
+          "pre": true,
+          "summary": "Tiny Windows tray companion for WARDOGS: mutes Discord while you hold an in-game push-to-talk key and unmutes when you let go."
+        }
+      ]
     },
     "paladins-macros": {
       "id": "paladins-macros",
@@ -674,7 +697,7 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-12-20T03:36:36Z",
+      "pushed": "2026-12-20T13:46:47Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.441.3",

@@ -66,9 +66,11 @@
     }
   },
   "wardogs-companion": {
-    "state": "none",
-    "since": "2026-12-19T12:28:56.028Z",
-    "checks": {}
+    "state": "up",
+    "since": "2026-12-20T13:47:37.163Z",
+    "checks": {
+      "download": true
+    }
   },
   "paladins-macros": {
     "state": "up",
@@ -130,6 +132,6 @@
     }
   },
   "_meta": {
-    "crawledAt": "2026-12-20T12:12:23.218Z"
+    "crawledAt": "2026-12-20T13:47:37.165Z"
   }
 }
