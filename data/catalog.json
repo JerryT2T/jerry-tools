@@ -302,21 +302,28 @@
     },
     "wardogs-companion": {
       "id": "wardogs-companion",
-      "version": "v0.6.0",
-      "released": "2026-12-20T18:18:01Z",
+      "version": "v0.7.1",
+      "released": "2026-12-21T21:16:16Z",
       "prerelease": true,
       "channel": "prerelease",
-      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/wardogs-companion-v0.6.0",
-      "releaseCount": 4,
+      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/wardogs-companion-v0.7.1",
+      "releaseCount": 5,
       "download": {
-        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/wardogs-companion-v0.6.0/WardogsCompanion-x64.exe",
+        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/wardogs-companion-v0.7.1/WardogsCompanion-x64.exe",
         "name": "WardogsCompanion-x64.exe",
-        "size": 569344,
+        "size": 571904,
         "label": "",
         "channel": "prerelease",
-        "sha256": "d5490b36e3c190dd0d8a226c96097906a8794a99232bfee45e20ceae8237e677"
+        "sha256": "2a894c1f0ffb90bf617fd0609ba641657f54a21c3d2801b57fee43e6ca8450ac"
       },
       "releases": [
+        {
+          "tag": "v0.7.1",
+          "date": "2026-12-21T21:16:16Z",
+          "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/wardogs-companion-v0.7.1",
+          "pre": true,
+          "summary": "Tiny Windows tray companion for WARDOGS: mutes Discord while you hold an in-game push-to-talk key and unmutes when you let go."
+        },
         {
           "tag": "v0.6.0",
           "date": "2026-12-20T18:18:01Z",
