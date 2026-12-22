@@ -302,21 +302,28 @@
     },
     "wardogs-companion": {
       "id": "wardogs-companion",
-      "version": "v0.7.1",
-      "released": "2026-12-21T21:16:16Z",
+      "version": "v0.7.2",
+      "released": "2026-12-22T16:41:47Z",
       "prerelease": true,
       "channel": "prerelease",
-      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/wardogs-companion-v0.7.1",
-      "releaseCount": 5,
+      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/wardogs-companion-v0.7.2",
+      "releaseCount": 6,
       "download": {
-        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/wardogs-companion-v0.7.1/WardogsCompanion-x64.exe",
+        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/wardogs-companion-v0.7.2/WardogsCompanion-x64.exe",
         "name": "WardogsCompanion-x64.exe",
         "size": 571904,
         "label": "",
         "channel": "prerelease",
-        "sha256": "2a894c1f0ffb90bf617fd0609ba641657f54a21c3d2801b57fee43e6ca8450ac"
+        "sha256": "bc2b87c73ecd4fada1c673db8d4eba320791e821b05d77a924da12aff446308b"
       },
       "releases": [
+        {
+          "tag": "v0.7.2",
+          "date": "2026-12-22T16:41:47Z",
+          "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/wardogs-companion-v0.7.2",
+          "pre": true,
+          "summary": "Tiny Windows tray companion for WARDOGS: mutes Discord while you hold an in-game push-to-talk key and unmutes when you let go."
+        },
         {
           "tag": "v0.7.1",
           "date": "2026-12-21T21:16:16Z",
@@ -725,7 +732,7 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-12-22T13:50:13Z",
+      "pushed": "2026-12-22T16:40:18Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.441.3",
