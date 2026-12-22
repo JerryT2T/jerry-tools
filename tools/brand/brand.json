@@ -32,21 +32,6 @@
       "chips": ["Free", "Installable", "Alpha"]
     },
     {
-      "id": "stretchtimer", "repoDir": "StretchTimer",
-      "icon": { "file": "StretchTimer/public/icons/icon-512.png" },
-      "accent": "#34d399", "accent2": "#eab308",
-      "kicker": "Mobility · Web app",
-      "title": "StretchTimer",
-      "tagline": "Guided stretching that keeps you going.",
-      "features": [
-        ["Big countdown", "Colour-coded phases, beeps and voice cues"],
-        ["Daily plan", "Today's due exercises as a traffic light"],
-        ["Streaks & rings", "Progress you can see every week"],
-        ["Fully offline", "Installable PWA, no account needed"]
-      ],
-      "chips": ["Free", "Offline", "Beta"]
-    },
-    {
       "id": "kinetiq", "repoDir": "kinetiq",
       "icon": { "file": "kinetiq/public/pwa-512.png" },
       "accent": "#c6f135", "accent2": "#22d3ee",

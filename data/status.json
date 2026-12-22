@@ -14,13 +14,6 @@
       "website": true
     }
   },
-  "stretchtimer": {
-    "state": "down",
-    "since": "2026-12-22T00:33:28.974Z",
-    "checks": {
-      "website": false
-    }
-  },
   "kinetiq": {
     "state": "up",
     "since": "2026-12-13T19:57:05.625Z",
