@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [0.15.0] — 2026-12-22
+
+### Removed
+- StretchTimer is no longer listed in the hub or the CV view.
+
 ## [0.14.1] — 2026-12-20
 
 ### Added

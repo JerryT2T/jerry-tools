@@ -57,15 +57,6 @@
       "stage": "alpha"
     },
     {
-      "id": "stretchtimer",
-      "approved": true,
-      "category": "friends",
-      "name": "StretchTimer",
-      "website": "https://stretchtimer-one.vercel.app",
-      "since": "2026-09",
-      "stage": "beta"
-    },
-    {
       "id": "kinetiq",
       "approved": true,
       "category": "friends",

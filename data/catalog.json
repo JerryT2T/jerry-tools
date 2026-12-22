@@ -86,13 +86,6 @@
       "icon": "/crawled/hatchit-icon.png",
       "image": "/crawled/hatchit-og.jpg"
     },
-    "stretchtimer": {
-      "id": "stretchtimer",
-      "title": "StretchTimer",
-      "description": "Geführte Dehn- und Mobilisationsübungen mit Sprachansagen.",
-      "icon": "/crawled/stretchtimer-icon.png",
-      "image": "/crawled/stretchtimer-og.jpg"
-    },
     "kinetiq": {
       "id": "kinetiq",
       "title": "Kinetiq",
