@@ -15,10 +15,10 @@
     }
   },
   "stretchtimer": {
-    "state": "up",
-    "since": "2026-11-28T23:49:11.902Z",
+    "state": "down",
+    "since": "2026-12-22T00:33:28.974Z",
     "checks": {
-      "website": true
+      "website": false
     }
   },
   "kinetiq": {
@@ -132,6 +132,6 @@
     }
   },
   "_meta": {
-    "crawledAt": "2026-12-21T21:16:39.053Z"
+    "crawledAt": "2026-12-22T00:33:28.974Z"
   }
 }
