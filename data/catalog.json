@@ -302,21 +302,28 @@
     },
     "wardogs-companion": {
       "id": "wardogs-companion",
-      "version": "v0.7.2",
-      "released": "2026-12-22T16:41:47Z",
+      "version": "v0.8.0",
+      "released": "2026-12-22T17:03:08Z",
       "prerelease": true,
       "channel": "prerelease",
-      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/wardogs-companion-v0.7.2",
-      "releaseCount": 6,
+      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/wardogs-companion-v0.8.0",
+      "releaseCount": 7,
       "download": {
-        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/wardogs-companion-v0.7.2/WardogsCompanion-x64.exe",
+        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/wardogs-companion-v0.8.0/WardogsCompanion-x64.exe",
         "name": "WardogsCompanion-x64.exe",
-        "size": 571904,
+        "size": 720896,
         "label": "",
         "channel": "prerelease",
-        "sha256": "bc2b87c73ecd4fada1c673db8d4eba320791e821b05d77a924da12aff446308b"
+        "sha256": "42738cb76e3d9f60f7160778133282b543d83f18b5eed2614a001e2cd42f7794"
       },
       "releases": [
+        {
+          "tag": "v0.8.0",
+          "date": "2026-12-22T17:03:08Z",
+          "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/wardogs-companion-v0.8.0",
+          "pre": true,
+          "summary": "Tiny Windows tray companion for WARDOGS: mutes Discord while you hold an in-game push-to-talk key and unmutes when you let go."
+        },
         {
           "tag": "v0.7.2",
           "date": "2026-12-22T16:41:47Z",
@@ -732,7 +739,7 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-12-22T16:40:18Z",
+      "pushed": "2026-12-22T16:55:23Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.441.3",
