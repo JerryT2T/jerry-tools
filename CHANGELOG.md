@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [0.16.0] — 2026-12-23
+
+### Changed
+- WARDOGS Companion is listed as Stable with the stable download; its beta and alpha versions are never offered here.
+
 ## [0.15.0] — 2026-12-22
 
 ### Removed
