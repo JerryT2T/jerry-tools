@@ -147,13 +147,12 @@
       "category": "games",
       "name": "WARDOGS Companion",
       "since": "2026-12",
-      "about": "Tiny Windows companion for WARDOGS: mutes Discord while you hold an in-game push-to-talk key and unmutes when you let go. Starts and exits with the game, near-zero footprint. Early alpha, work in progress.",
-      "stage": "alpha",
+      "about": "Tiny Windows companion for WARDOGS: mutes Discord while you hold an in-game push-to-talk key and unmutes when you let go. Includes a helicopter flight preview and joystick profiles. Near-zero footprint while you play.",
+      "stage": "stable",
       "release": {
         "repo": "JerryT2T/jerry-tools-downloads",
         "tag": "^wardogs-companion-v",
-        "asset": "^WardogsCompanion-x64\\.exe$",
-        "prerelease": true
+        "asset": "^WardogsCompanion-x64\\.exe$"
       }
     },
     {
