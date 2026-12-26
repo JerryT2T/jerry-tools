@@ -10,7 +10,7 @@
       "released": "2026-11-29T10:08:30Z",
       "prerelease": false,
       "releaseUrl": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.111.0",
-      "releaseCount": 14,
+      "releaseCount": 15,
       "download": {
         "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/download/v0.111.0/SCC-Standalone-Setup-v0.111.0.exe",
         "name": "SCC-Standalone-Setup-v0.111.0.exe",
@@ -20,6 +20,13 @@
         "sha256": "bbd51d616500cd3713bb7d6642ecd98270d9a9f5a7fc26d2981d2c0801e33eff"
       },
       "releases": [
+        {
+          "tag": "v0.118.1",
+          "date": "2026-12-26T10:10:20Z",
+          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.118.1",
+          "pre": true,
+          "summary": "\"Restart now\" after an update closes the app only once the restart is ready."
+        },
         {
           "tag": "v0.115.0",
           "date": "2026-12-04T16:09:41Z",
@@ -68,13 +75,6 @@
           "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.99.0-alpha.1",
           "pre": true,
           "summary": ""
-        },
-        {
-          "tag": "v0.96.0",
-          "date": "2026-11-01T17:36:59Z",
-          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.96.0",
-          "pre": false,
-          "summary": "Settings → Updates now defaults to Automatic: the app follows the highest ring your account unlocks (admin: Alpha, collaborator: Beta, ev…"
         }
       ],
       "channel": "stable"
