@@ -10,7 +10,7 @@
       "released": "2026-11-29T10:08:30Z",
       "prerelease": false,
       "releaseUrl": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.111.0",
-      "releaseCount": 15,
+      "releaseCount": 16,
       "download": {
         "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/download/v0.111.0/SCC-Standalone-Setup-v0.111.0.exe",
         "name": "SCC-Standalone-Setup-v0.111.0.exe",
@@ -20,6 +20,13 @@
         "sha256": "bbd51d616500cd3713bb7d6642ecd98270d9a9f5a7fc26d2981d2c0801e33eff"
       },
       "releases": [
+        {
+          "tag": "v0.119.0",
+          "date": "2026-12-26T20:36:57Z",
+          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.119.0",
+          "pre": true,
+          "summary": "Headquarters: your whole operation in the app, with Start, Storage, Now, Plan and Stats. Place, ship, gauges and mission come live from t…"
+        },
         {
           "tag": "v0.118.1",
           "date": "2026-12-26T10:10:20Z",
@@ -68,13 +75,6 @@
           "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.100.0",
           "pre": false,
           "summary": "New Companion view: your companion as a small robot with the core in its chest. Everything fits on one page, and only the current answer…"
-        },
-        {
-          "tag": "v0.99.0-alpha.1",
-          "date": "2026-11-05T16:47:06Z",
-          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.99.0-alpha.1",
-          "pre": true,
-          "summary": ""
         }
       ],
       "channel": "stable"
@@ -690,7 +690,7 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-12-26T02:20:55Z",
+      "pushed": "2026-12-26T21:47:17Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.441.3",
