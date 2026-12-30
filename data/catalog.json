@@ -396,15 +396,22 @@
       "license": "MIT",
       "stars": 1,
       "created": "2026-03-09T18:16:22Z",
-      "pushed": "2026-12-29T11:38:33Z",
+      "pushed": "2026-12-30T02:32:18Z",
       "hacs": true,
       "intro": "Home Assistant integration that turns chat or voice (\"disco like the music, but dark colors\") into a validated light plan and plays it with a local effect engine on the lights of your rooms. You just say what you want and where; the AI works out the rooms,…",
-      "version": "v1.3.1",
-      "released": "2026-11-29T00:45:27Z",
+      "version": "v1.5.0",
+      "released": "2026-12-30T00:59:13Z",
       "prerelease": false,
-      "releaseUrl": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v1.3.1",
-      "releaseCount": 8,
+      "releaseUrl": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v1.5.0",
+      "releaseCount": 9,
       "releases": [
+        {
+          "tag": "v1.5.0",
+          "date": "2026-12-30T00:59:13Z",
+          "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v1.5.0",
+          "pre": false,
+          "summary": "Card layout, context suggestions and voice via Assist"
+        },
         {
           "tag": "v1.3.1",
           "date": "2026-11-29T00:45:27Z",
@@ -453,13 +460,6 @@
           "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v0.4.1",
           "pre": false,
           "summary": "Fix panel height overflow when embedded in Home Assistant shell"
-        },
-        {
-          "tag": "v0.4.0",
-          "date": "2026-04-10T16:36:40Z",
-          "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v0.4.0",
-          "pre": false,
-          "summary": "All reusable patterns (LLM JSON parsing, panel registration, config helpers, entity serialization) now come from the ha-customapps shared…"
         }
       ],
       "channel": "stable",
@@ -611,7 +611,7 @@
       "license": "MIT",
       "stars": 1,
       "created": "2026-03-24T15:31:35Z",
-      "pushed": "2026-12-29T11:29:41Z",
+      "pushed": "2026-12-29T23:27:30Z",
       "hacs": true,
       "intro": "Your personal finance command center — right inside Home Assistant.",
       "icon": "/crawled/ha-finance-icon.png",
@@ -690,7 +690,7 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-12-29T19:20:30Z",
+      "pushed": "2026-12-30T01:47:15Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.441.3",
