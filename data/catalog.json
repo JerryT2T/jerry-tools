@@ -10,7 +10,7 @@
       "released": "2026-11-29T10:08:30Z",
       "prerelease": false,
       "releaseUrl": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.111.0",
-      "releaseCount": 20,
+      "releaseCount": 21,
       "download": {
         "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/download/v0.111.0/SCC-Standalone-Setup-v0.111.0.exe",
         "name": "SCC-Standalone-Setup-v0.111.0.exe",
@@ -20,6 +20,13 @@
         "sha256": "bbd51d616500cd3713bb7d6642ecd98270d9a9f5a7fc26d2981d2c0801e33eff"
       },
       "releases": [
+        {
+          "tag": "v0.124.1",
+          "date": "2026-12-30T13:23:07Z",
+          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.124.1",
+          "pre": true,
+          "summary": "Ask in your own words to remember, forget or put something on a key, and the AI offers a button that does it. Buttons that would do nothi…"
+        },
         {
           "tag": "v0.122.1",
           "date": "2026-12-29T18:23:27Z",
@@ -68,13 +75,6 @@
           "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.115.0",
           "pre": true,
           "summary": "Combat simulator radar field shows the auto-aim & PIP range as a span (weakest radar at lowest power to strongest at full power)."
-        },
-        {
-          "tag": "v0.111.0",
-          "date": "2026-11-29T10:08:30Z",
-          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.111.0",
-          "pre": false,
-          "summary": "HQ: equipped gear (undersuit, helmet, weapons, tools) is read from Game.log (AttachmentReceived) and sent with the live state — no screen…"
         }
       ],
       "channel": "stable"
@@ -100,22 +100,29 @@
       "topics": [],
       "stars": 0,
       "created": "2026-10-28T15:35:20Z",
-      "pushed": "2026-12-13T21:34:01Z",
+      "pushed": "2026-12-30T12:23:41Z",
       "hacs": false,
-      "version": "v0.4.0",
-      "released": "2026-11-24T22:21:12Z",
+      "version": "v0.5.0",
+      "released": "2026-12-30T12:19:12Z",
       "prerelease": false,
-      "releaseUrl": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/tag/v0.4.0",
-      "releaseCount": 5,
+      "releaseUrl": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/tag/v0.5.0",
+      "releaseCount": 6,
       "download": {
-        "url": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/latest/download/astro-profile-switcher.exe",
+        "url": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/download/v0.5.0/astro-profile-switcher.exe",
         "name": "astro-profile-switcher.exe",
-        "size": 671232,
+        "size": 703488,
         "label": "",
-        "channel": "stable",
-        "sha256": "1dce4e28c22888e5442eabe0f0b377f5a5b1baa823466ab1f32031949000b55e"
+        "channel": "alpha",
+        "sha256": "7d389d79507c0286753b06cfb7fc4dd49bd6a95febb2b3c0ddac25c48d006d22"
       },
       "releases": [
+        {
+          "tag": "v0.5.0",
+          "date": "2026-12-30T12:19:12Z",
+          "url": "https://github.com/JerryT2T/astro-profile-switcher-releases/releases/tag/v0.5.0",
+          "pre": false,
+          "summary": "Astro Profile Switcher 0.5.0 (alpha)"
+        },
         {
           "tag": "v0.4.0",
           "date": "2026-11-24T22:21:12Z",
@@ -152,7 +159,7 @@
           "summary": ""
         }
       ],
-      "channel": "stable",
+      "channel": "alpha",
       "intro": "Download repository for Astro Profile Switcher. It contains only release builds, no source code (source: private repository). Releases here are immutable: once published, files never change.",
       "icon": "/crawled/astro-profile-switcher-icon.png",
       "image": "/crawled/astro-profile-switcher-promo.jpg"
@@ -396,15 +403,22 @@
       "license": "MIT",
       "stars": 1,
       "created": "2026-03-09T18:16:22Z",
-      "pushed": "2026-12-30T02:32:18Z",
+      "pushed": "2026-12-30T11:23:21Z",
       "hacs": true,
       "intro": "Home Assistant integration that turns chat or voice (\"disco like the music, but dark colors\") into a validated light plan and plays it with a local effect engine on the lights of your rooms. You just say what you want and where; the AI works out the rooms,…",
-      "version": "v1.5.0",
-      "released": "2026-12-30T00:59:13Z",
+      "version": "v1.6.1",
+      "released": "2026-12-30T11:23:39Z",
       "prerelease": false,
-      "releaseUrl": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v1.5.0",
-      "releaseCount": 9,
+      "releaseUrl": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v1.6.1",
+      "releaseCount": 10,
       "releases": [
+        {
+          "tag": "v1.6.1",
+          "date": "2026-12-30T11:23:39Z",
+          "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v1.6.1",
+          "pre": false,
+          "summary": "Stage and chat redesign, tiles, follow-ups (1.6.0)"
+        },
         {
           "tag": "v1.5.0",
           "date": "2026-12-30T00:59:13Z",
@@ -453,13 +467,6 @@
           "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v0.5.0",
           "pre": false,
           "summary": "Light Companion now works with any Home Assistant conversation agent — not just OpenAI. Supported providers:"
-        },
-        {
-          "tag": "v0.4.1",
-          "date": "2026-04-11T15:57:31Z",
-          "url": "https://github.com/JerryT2T/homeassistant-lightcompanion/releases/tag/v0.4.1",
-          "pre": false,
-          "summary": "Fix panel height overflow when embedded in Home Assistant shell"
         }
       ],
       "channel": "stable",
@@ -611,16 +618,23 @@
       "license": "MIT",
       "stars": 1,
       "created": "2026-03-24T15:31:35Z",
-      "pushed": "2026-12-29T23:27:30Z",
+      "pushed": "2026-12-30T12:54:52Z",
       "hacs": true,
       "intro": "Your personal finance command center — right inside Home Assistant.",
       "icon": "/crawled/ha-finance-icon.png",
-      "version": "v0.41.0",
-      "released": "2026-11-08T18:27:45Z",
+      "version": "v0.50.3",
+      "released": "2026-12-30T10:27:18Z",
       "prerelease": false,
-      "releaseUrl": "https://github.com/JerryT2T/homeassistant-finance/releases/tag/v0.41.0",
-      "releaseCount": 68,
+      "releaseUrl": "https://github.com/JerryT2T/homeassistant-finance/releases/tag/v0.50.3",
+      "releaseCount": 69,
       "releases": [
+        {
+          "tag": "v0.50.3",
+          "date": "2026-12-30T10:27:18Z",
+          "url": "https://github.com/JerryT2T/homeassistant-finance/releases/tag/v0.50.3",
+          "pre": false,
+          "summary": "Brand/icon.png and brand/promo.jpg: app icon and store-style promo image, shown on the jerry-tools hub."
+        },
         {
           "tag": "v0.41.0",
           "date": "2026-11-08T18:27:45Z",
@@ -669,13 +683,6 @@
           "url": "https://github.com/JerryT2T/homeassistant-finance/releases/tag/v0.20.1",
           "pre": false,
           "summary": "647 tests (own-transfer and own-name filters, owner kinds, freshness fallback, display name)"
-        },
-        {
-          "tag": "v0.20.0",
-          "date": "2026-10-28T18:24:20Z",
-          "url": "https://github.com/JerryT2T/homeassistant-finance/releases/tag/v0.20.0",
-          "pre": false,
-          "summary": "The Household tab runs on the household cycle instead of the calendar month (cycle starts at the highest income, or another person's high…"
         }
       ],
       "channel": "stable",
@@ -690,7 +697,7 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-12-30T01:47:15Z",
+      "pushed": "2026-12-30T19:23:34Z",
       "hacs": false,
       "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.441.3",
