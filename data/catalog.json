@@ -10,7 +10,7 @@
       "released": "2026-11-29T10:08:30Z",
       "prerelease": false,
       "releaseUrl": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.111.0",
-      "releaseCount": 21,
+      "releaseCount": 22,
       "download": {
         "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/download/v0.111.0/SCC-Standalone-Setup-v0.111.0.exe",
         "name": "SCC-Standalone-Setup-v0.111.0.exe",
@@ -20,6 +20,13 @@
         "sha256": "bbd51d616500cd3713bb7d6642ecd98270d9a9f5a7fc26d2981d2c0801e33eff"
       },
       "releases": [
+        {
+          "tag": "v0.124.2",
+          "date": "2026-12-31T10:34:40Z",
+          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.124.2",
+          "pre": true,
+          "summary": "Star Citizen patches are written the same way everywhere: 5.0 or 4.10. Point at the number on the home page to see the exact release and…"
+        },
         {
           "tag": "v0.124.1",
           "date": "2026-12-30T13:23:07Z",
@@ -68,13 +75,6 @@
           "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.118.1",
           "pre": true,
           "summary": "\"Restart now\" after an update closes the app only once the restart is ready."
-        },
-        {
-          "tag": "v0.115.0",
-          "date": "2026-12-04T16:09:41Z",
-          "url": "https://github.com/StarOrga/Verse-Companion-Binaries/releases/tag/v0.115.0",
-          "pre": true,
-          "summary": "Combat simulator radar field shows the auto-aim & PIP range as a span (weakest radar at lowest power to strongest at full power)."
         }
       ],
       "channel": "stable"
@@ -302,21 +302,28 @@
     },
     "wardogs-companion": {
       "id": "wardogs-companion",
-      "version": "v0.10.0",
-      "released": "2026-12-23T11:20:03Z",
+      "version": "v0.17.0",
+      "released": "2026-12-31T10:34:06Z",
       "prerelease": false,
       "channel": "stable",
-      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/wardogs-companion-v0.10.0",
-      "releaseCount": 1,
+      "releaseUrl": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/wardogs-companion-v0.17.0",
+      "releaseCount": 2,
       "download": {
-        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/wardogs-companion-v0.10.0/WardogsCompanion-x64.exe",
+        "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/download/wardogs-companion-v0.17.0/WardogsCompanion-x64.exe",
         "name": "WardogsCompanion-x64.exe",
-        "size": 855552,
+        "size": 9886720,
         "label": "",
         "channel": "stable",
-        "sha256": "0a711d8ee570797b8f36492482bcd369c6fc4999e6be6297d892a489f50b5999"
+        "sha256": "948b2290267de73a05b9cc44e0483d9faccab1a89353e52368fe54d9ef504a19"
       },
       "releases": [
+        {
+          "tag": "v0.17.0",
+          "date": "2026-12-31T10:34:06Z",
+          "url": "https://github.com/JerryT2T/jerry-tools-downloads/releases/tag/wardogs-companion-v0.17.0",
+          "pre": false,
+          "summary": "Tiny Windows companion for WARDOGS: mutes Discord while you hold an in-game push-to-talk key and unmutes when you let go."
+        },
         {
           "tag": "v0.10.0",
           "date": "2026-12-23T11:20:03Z",
@@ -697,9 +704,9 @@
       "license": "MIT",
       "stars": 6,
       "created": "2026-03-20T14:06:21Z",
-      "pushed": "2026-12-30T19:23:34Z",
+      "pushed": "2026-12-31T14:31:08Z",
       "hacs": false,
-      "intro": "DevOps automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
+      "intro": "The devops automation plugin for Claude Code: you say what you want, Claude builds, tests, ships and reports back on one card. Hooks, skills, agents and MCP tools keep git clean, block risky moves and stop context waste.",
       "version": "v0.441.3",
       "released": "2026-12-17T22:25:59Z",
       "prerelease": false,
